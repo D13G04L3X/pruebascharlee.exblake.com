@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
+import { AnimatePresence, motion, useMotionValue, useScroll, useTransform } from 'framer-motion'
 import { aboutPage, brand } from '../content'
 import { onlyEnabled } from '../site'
 import BookBar from '../components/BookBar'
 import Footer from '../components/Footer'
 import Lightbox from '../components/Lightbox'
 import { Band, Heading, Statement, Stats } from '../components/blocks'
-import { Chevron, EASE, FadeUp, Img, Roll, SiteLink, clamp01, ez, pad, useIsDesktop } from '../components/ui'
+import { Chevron, EASE, FadeUp, Img, Rich, Roll, SiteLink, clamp01, ez, pad, useIsDesktop } from '../components/ui'
 
 /* La página del hotel usa a propósito una arquitectura distinta a la de Habitaciones
    (allí hay portada a pantalla completa, carrusel horizontal y tarjeta oscura de reserva).
@@ -30,26 +30,33 @@ function HotelHero({ ready, image, eyebrow, title, ctas, meta, tagline }) {
   const PW = desktop ? 16 : 25
   const PH = desktop ? 9 : 14.5
 
-  // Distancia del hueco al centro de la pantalla (la cápsula arranca ahí)
-  const [off, setOff] = useState({ x: 0, y: 0 })
+  // Distancia del hueco al centro de la pantalla (la cápsula arranca ahí) y tamaño de la pantalla.
+  // Se guardan en una ref (no en estado): la animación los lee en cada cuadro sin volver a renderizar.
+  const stick = useRef(null)
+  const geo = useRef({ x: 0, y: 0, w: 1, h: 1 })
+  const tick = useMotionValue(0) // avisa a la animación que la geometría cambió
+  const [origin, setOrigin] = useState('50% 50%')
   useEffect(() => {
     const measure = () => {
       const el = gap.current
-      if (!el) return
+      if (!el || !stick.current) return
       const r = el.getBoundingClientRect()
-      const top = ref.current.getBoundingClientRect().top
-      setOff({ x: r.left + r.width / 2 - window.innerWidth / 2, y: r.top - top + r.height / 2 - window.innerHeight / 2 })
+      const box = stick.current.getBoundingClientRect()
+      const w = box.width
+      const h = box.height
+      const x = r.left - box.left + r.width / 2 - w / 2
+      const y = r.top - box.top + r.height / 2 - h / 2
+      geo.current = { x, y, w, h }
+      setOrigin(`${w / 2 + x}px ${h / 2 + y}px`)
+      tick.set(tick.get() + 1)
     }
     measure()
     const ro = new ResizeObserver(measure)
     ro.observe(gap.current)
-    window.addEventListener('resize', measure)
+    ro.observe(stick.current)
     document.fonts?.ready.then(measure)
-    return () => {
-      ro.disconnect()
-      window.removeEventListener('resize', measure)
-    }
-  }, [desktop])
+    return () => ro.disconnect()
+  }, [desktop, tick])
 
   // Progreso calculado directo del scroll: 0 arriba, 1 al soltarse la sección
   const { scrollY } = useScroll()
@@ -58,11 +65,19 @@ function HotelHero({ ready, image, eyebrow, title, ctas, meta, tagline }) {
     return el ? clamp01((y - el.offsetTop) / Math.max(1, el.offsetHeight - window.innerHeight)) : 0
   })
   const e = useTransform(p, (v) => ez.p2io(clamp01((v - 0.04) / 0.72)))
-  const width = useTransform(e, (v) => `${PW + (100 - PW) * v}vw`)
-  const height = useTransform(e, (v) => `calc(${PH * (1 - v)}vw + ${100 * v}svh)`)
-  const radius = useTransform(e, (v) => `calc(${((1 - v) * PH) / 2}vw)`)
-  const cx = useTransform(e, (v) => `calc(50% + ${(1 - v) * off.x}px)`)
-  const cy = useTransform(e, (v) => `calc(50% + ${(1 - v) * off.y}px)`)
+  // La cápsula se dibuja con un recorte (clip-path) sobre una capa a pantalla completa:
+  // antes se animaban ancho, alto, posición y bordes, lo que obligaba al navegador a recalcular
+  // el diseño en cada cuadro (se trababa en celular). El recorte solo repinta.
+  const clip = useTransform([e, tick], ([v]) => {
+    const { x, y, w: W, h: H } = geo.current
+    const w = ((PW + (100 - PW) * v) / 100) * W
+    const h = ((PH * (1 - v)) / 100) * W + v * H
+    const cx = W / 2 + (1 - v) * x
+    const cy = H / 2 + (1 - v) * y
+    const r = (((1 - v) * PH) / 2 / 100) * W
+    const f = (n) => Math.max(0, n).toFixed(1)
+    return `inset(${f(cy - h / 2)}px ${f(W - cx - w / 2)}px ${f(H - cy - h / 2)}px ${f(cx - w / 2)}px round ${f(r)}px)`
+  })
   const photoZoom = useTransform(e, [0, 1], [1.35, 1])
   const leftX = useTransform(e, (v) => `${-45 * v}vw`)
   const rightX = useTransform(e, (v) => `${45 * v}vw`)
@@ -80,12 +95,12 @@ function HotelHero({ ready, image, eyebrow, title, ctas, meta, tagline }) {
 
   return (
     <section ref={ref} className="relative z-20 h-[260svh] bg-bone text-ink">
-      <div className="sticky top-0 h-svh w-full overflow-hidden">
+      <div ref={stick} className="sticky top-0 h-svh w-full overflow-hidden">
         {/* Foto: cápsula (en el hueco del título) → pantalla completa (centrada) */}
         <motion.div
           aria-hidden
-          className="pointer-events-none absolute z-10 overflow-hidden bg-ink"
-          style={{ left: cx, top: cy, x: '-50%', y: '-50%', width, height, borderRadius: radius }}
+          className="pointer-events-none absolute inset-0 z-10 overflow-hidden bg-ink will-change-[clip-path]"
+          style={{ clipPath: clip, WebkitClipPath: clip, transformOrigin: origin }}
           initial={{ scale: 0 }}
           animate={{ scale: ready ? 1 : 0 }}
           transition={{ duration: 1.2, ease: EASE, delay: 0.35 }}
@@ -344,8 +359,15 @@ function History({ title, eyebrow, paragraphs }) {
         </div>
         <div className="col-span-12 flex flex-col gap-5 lg:col-span-6 lg:col-start-7 lg:pt-10">
           {paragraphs.map((t, i) => (
-            <FadeUp key={i} as="p" delay={i * 0.06} className="text-[15px] leading-[1.6] tracking-[-0.01em] text-ink/85 lg:text-lg lg:leading-[1.55]">
-              {t}
+            <FadeUp
+              key={i}
+              as="p"
+              delay={i * 0.06}
+              className={`text-[15px] leading-[1.6] tracking-[-0.01em] text-ink/85 lg:text-lg lg:leading-[1.55] ${
+                i === 0 ? 'first-letter:float-left first-letter:mr-2.5 first-letter:mt-1 first-letter:font-display first-letter:text-[3.6em] first-letter:leading-[0.8] first-letter:text-sage-deep' : ''
+              }`}
+            >
+              <Rich text={t} />
             </FadeUp>
           ))}
         </div>
@@ -369,7 +391,7 @@ function Offer({ title, intro, items }) {
             <span className="label tabular-nums tracking-[0.24em] text-sage-deep">{pad(i + 1)}</span>
             <h3 className="mt-4 text-[clamp(1.7rem,6vw,2.25rem)] leading-[1.05] lg:text-[2.2vw]">{it.title}</h3>
             <span aria-hidden className="mt-5 block h-px w-16 bg-ink/40" />
-            <p className="mt-5 text-[15px] leading-[1.6] tracking-[-0.01em] text-ink/80">{it.text}</p>
+            <p className="mt-5 text-[15px] leading-[1.6] tracking-[-0.01em] text-ink/80"><Rich text={it.text} /></p>
           </FadeUp>
         ))}
       </div>
@@ -390,7 +412,7 @@ function Location({ data }) {
         <div className="col-span-12 lg:col-span-6">
           <Heading eyebrow={data.eyebrow} title={data.title} />
           <FadeUp as="p" className="mt-8 max-w-md text-sm leading-[1.5] tracking-[-0.01em] lg:text-lg lg:leading-[1.4]">
-            {data.text}
+            <Rich text={data.text} />
           </FadeUp>
           <dl className="mt-10 lg:mt-14">
             {data.items.map((it, i) => (

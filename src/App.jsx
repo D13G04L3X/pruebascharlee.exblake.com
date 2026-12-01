@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import { MotionConfig, motion } from 'framer-motion'
 import Lenis from 'lenis'
@@ -7,13 +7,17 @@ import Nav from './components/Nav'
 import { INOUT } from './components/ui'
 import { brand } from './content'
 import { HOME, isEnabled } from './site'
-import Home from './pages/Home'
-import Rooms from './pages/Rooms'
-import Room from './pages/Room'
-import { EnvyRooftop, Restaurant } from './pages/Venue'
-import Experiences from './pages/Experiences'
-import Gallery from './pages/Gallery'
-import About from './pages/About'
+import { SeoManager } from './seo'
+// Cada página se descarga aparte (antes todo el sitio venía en un solo archivo de ~630 kB):
+// el celular solo baja y ejecuta el código de la página que abre.
+const Home = lazy(() => import('./pages/Home'))
+const Rooms = lazy(() => import('./pages/Rooms'))
+const Room = lazy(() => import('./pages/Room'))
+const Restaurant = lazy(() => import('./pages/Venue').then((m) => ({ default: m.Restaurant })))
+const EnvyRooftop = lazy(() => import('./pages/Venue').then((m) => ({ default: m.EnvyRooftop })))
+const Experiences = lazy(() => import('./pages/Experiences'))
+const Gallery = lazy(() => import('./pages/Gallery'))
+const About = lazy(() => import('./pages/About'))
 
 
 const scrollTo = (target, opts) => {
@@ -132,8 +136,10 @@ export default function App() {
       <BrowserRouter>
         <Preloader onDone={() => setReady(true)} />
         <ScrollManager />
+        <SeoManager />
         <Curtain />
         <Nav ready={ready} />
+        <Suspense fallback={null}>
         <Routes>
           {/* Solo las páginas activas (src/site.js); el resto redirige a HOME */}
           {PAGES.filter((pg) => isEnabled(pg.path)).map((pg) => (
@@ -141,6 +147,7 @@ export default function App() {
           ))}
           <Route path="*" element={<Navigate to={HOME} replace />} />
         </Routes>
+        </Suspense>
       </BrowserRouter>
     </MotionConfig>
   )

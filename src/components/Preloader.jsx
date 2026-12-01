@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { AnimatePresence, animate, motion } from 'framer-motion'
+import { AnimatePresence, animate, motion, useMotionValue, useMotionValueEvent, useTransform } from 'framer-motion'
 import { brand, cards, gallery, hero, rooftop, spaces } from '../content'
 import { EASE, INOUT, Picture, pad, useIsDesktop } from './ui'
 
@@ -11,24 +11,34 @@ const FRAMES = [gallery.items[0].src, spaces.items[2].src, cards.items[0].src, r
    Al llegar a 100 la ventana se abre a pantalla completa y deja ver la página. */
 export default function Preloader({ onDone }) {
   const desktop = useIsDesktop()
-  const [n, setN] = useState(0)
+  // El contador vive en un motion value: antes cambiaba el estado 60 veces por segundo y
+  // React volvía a dibujar todo el preloader en cada cuadro (pesado en celular).
+  const count = useMotionValue(0)
+  const label = useTransform(count, (v) => pad(Math.round(v)))
+  const bar = useTransform(count, (v) => `scaleX(${v / 100})`)
+  const [frame, setFrame] = useState(0)
   const [phase, setPhase] = useState('load') // load → open → gone
+  useMotionValueEvent(count, 'change', (v) => setFrame(Math.min(FRAMES.length - 1, Math.floor((v / 100) * FRAMES.length))))
 
   useEffect(() => {
+    // En la misma sesión (recargar, volver al sitio) la carga es más corta
+    let seen = false
+    try {
+      seen = sessionStorage.getItem('charlee-visto') === '1'
+      sessionStorage.setItem('charlee-visto', '1')
+    } catch {}
     let timer
-    const controls = animate(0, 100, {
-      duration: 2.6,
+    const controls = animate(count, 100, {
+      duration: seen ? 1.2 : 2.6,
       ease: INOUT,
-      onUpdate: (v) => setN(Math.round(v)),
       onComplete: () => (timer = setTimeout(() => setPhase('open'), 250)),
     })
     return () => {
       controls.stop()
       clearTimeout(timer)
     }
-  }, [])
+  }, [count])
 
-  const frame = Math.min(FRAMES.length - 1, Math.floor((n / 100) * FRAMES.length))
   const [insetY, insetX] = desktop ? [29, 36] : [33, 16]
   const closed = `inset(${insetY}% ${insetX}% ${insetY}% ${insetX}% round 14px)`
   const opening = phase !== 'load'
@@ -59,17 +69,22 @@ export default function Preloader({ onDone }) {
               animate={{ scale: opening ? 1 : 1.35 }}
               transition={{ duration: 1.2, ease: INOUT }}
             >
-              {FRAMES.map((src, i) => (
-                <Picture
-                  key={src}
-                  src={src}
-                  alt=""
-                  sizes="100vw"
-                  className="absolute inset-0 h-full w-full object-cover"
-                  style={{ opacity: i <= frame ? 1 : 0 }}
-                  onError={(e) => (e.currentTarget.style.visibility = 'hidden')}
-                />
-              ))}
+              {/* Solo se piden la foto actual y la siguiente (antes se descargaban las 5 de una vez,
+                  compitiendo con la portada). Las de paso se ven por una ventana: basta un tamaño menor. */}
+              {FRAMES.map((src, i) =>
+                i <= frame + 1 ? (
+                  <Picture
+                    key={src}
+                    src={src}
+                    alt=""
+                    sizes={i === FRAMES.length - 1 ? '100vw' : '(min-width: 1024px) 70vw, 100vw'}
+                    fetchPriority={i === 0 ? 'high' : undefined}
+                    className="absolute inset-0 h-full w-full object-cover"
+                    style={{ opacity: i <= frame ? 1 : 0 }}
+                    onError={(e) => (e.currentTarget.style.visibility = 'hidden')}
+                  />
+                ) : null,
+              )}
             </motion.div>
             <div className="absolute inset-0 bg-black/20" />
           </motion.div>
@@ -108,17 +123,17 @@ export default function Preloader({ onDone }) {
             <div className="flex items-end justify-between">
               <span className="text-[11px] uppercase tracking-[0.18em] text-bone/70">{hero.headline.join(' ')}</span>
               <span className="text-[clamp(2.5rem,6vw,5.5rem)] font-medium leading-[0.85] tracking-[-0.05em] tabular-nums">
-                {pad(n)}
+                <motion.span>{label}</motion.span>
               </span>
             </div>
             <div
               className="mt-5 h-px w-full bg-bone/15"
               role="progressbar"
+              aria-label="Cargando"
               aria-valuemin={0}
               aria-valuemax={100}
-              aria-valuenow={n}
             >
-              <div className="h-full origin-left bg-bone will-change-transform" style={{ transform: `scaleX(${n / 100})` }} />
+              <motion.div className="h-full origin-left bg-bone will-change-transform" style={{ transform: bar }} />
             </div>
           </motion.div>
         </motion.div>

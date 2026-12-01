@@ -196,9 +196,9 @@ export const roomNotes = {
   eyebrow: 'Para todas las habitaciones',
   title: 'Notas de importancia',
   items: [
-    'No se permiten camas adicionales o extras.',
-    'Por políticas establecidas en nuestro hotel y de acuerdo a la ley 3535, está prohibido fumar en espacios cerrados.',
-    'Se admiten mascotas, con un máximo de 2 por habitación y sin límite de tamaño. Tiene un cargo de COP 150.000 por mascota, por noche, que se paga en el hotel. Por favor infórmenos al reservar. Las mascotas no pueden quedarse solas en la habitación y deben ir con correa en las áreas comunes. No se permite su ingreso a la piscina ni al restaurante. Los daños ocasionados se cobrarán al huésped.',
+    '**No se permiten camas adicionales** o extras.',
+    'Por políticas establecidas en nuestro hotel y de acuerdo a la **ley 3535**, ==está prohibido fumar en espacios cerrados==.',
+    '==Se admiten mascotas==, con un **máximo de 2 por habitación** y sin límite de tamaño. Tiene un cargo de **COP 150.000 por mascota, por noche**, que se paga en el hotel. Por favor **infórmenos al reservar**. Las mascotas **no pueden quedarse solas** en la habitación y deben ir **con correa** en las áreas comunes. **No se permite su ingreso a la piscina ni al restaurante.** Los daños ocasionados se cobrarán al huésped.',
   ],
 }
 
@@ -216,6 +216,12 @@ const room = (slug, video, count, data) => ({
   amenities: roomGeneralItems,
 })
 
+// Características extra de cada habitación (lo que antes solo estaba escrito en el párrafo).
+// Se muestran en la ficha, debajo de Tamaño / Huéspedes / Camas / Baño.
+const BALCON = { label: 'Balcón', value: 'Privado' }
+const UBICACION = { label: 'Ubicación', value: 'El Poblado · Provenza' }
+
+// En las descripciones: **texto** = negrita · ==texto== = frase destacada (subrayado salvia)
 const specs = (size, beds) => [
   { label: 'Tamaño', value: size },
   { label: 'Huéspedes', value: '2' },
@@ -230,8 +236,9 @@ export const rooms = [
     meta: ['45 m²', '2 huéspedes', '1 cama', '1 baño', 'WiFi gratis', 'Aire acondicionado', 'Maxi bar'],
     statement: 'Una habitación para una estancia prestigiosa.',
     description:
-      'En el Hotel The Charlee en Medellín, situado en el exclusivo barrio El Poblado, cerca de Provenza, descubre la comodidad suprema en nuestras Habitaciones King. Con 45 m² de espacio, estas habitaciones están entre las más amplias en Medellín. Cada detalle ha sido cuidadosamente seleccionado, desde la decoración contemporánea hasta las comodidades como internet de alta velocidad y televisión de pantalla plana, garantizando una estancia inigualable. Además, todas nuestras habitaciones cuentan con un balcón privado para que disfrutes de impresionantes vistas urbanas.',
+      'Descubre la **comodidad suprema** en nuestras Habitaciones King, en el exclusivo barrio **El Poblado**, cerca de Provenza. Con **45 m²**, están ==entre las más amplias de Medellín==. Cada detalle ha sido cuidadosamente seleccionado, desde la **decoración contemporánea** hasta cada comodidad, para garantizarte una **estancia inigualable** con impresionantes vistas urbanas desde tu balcón.',
     specs: specs('45 m²', '1'),
+    features: [{ label: 'Internet', value: 'Alta velocidad' }, { label: 'Televisión', value: 'Pantalla plana' }, BALCON, UBICACION],
   }),
   room('doble', 'junior-suite', 4, {
     name: 'Doble',
@@ -239,8 +246,9 @@ export const rooms = [
     meta: ['45 m²', '2 huéspedes', '2 camas', '1 baño', 'WiFi gratis', 'Aire acondicionado', 'Maxi bar'],
     statement: 'Una estancia diseñada para compartir momentos.',
     description:
-      'Con una opción de dos camas en un espacio de 45 m², nuestras Habitaciones Dobles ofrecen una experiencia inigualable en el exclusivo barrio El Poblado, cerca de Provenza. Cada detalle, desde la decoración moderna hasta las comodidades como internet de alta velocidad y televisión de pantalla plana, ha sido cuidadosamente diseñado para garantizar tu confort. Además, todas nuestras habitaciones cuentan con un balcón privado para disfrutar de las vistas de Medellín.',
+      'Con **dos camas** en un espacio de **45 m²**, nuestras Habitaciones Dobles ofrecen una ==experiencia inigualable para compartir== en el exclusivo barrio **El Poblado**, cerca de Provenza. Cada detalle, desde la **decoración moderna** hasta cada comodidad, ha sido cuidadosamente diseñado para garantizar **tu confort** mientras disfrutas de las **vistas de Medellín** desde tu balcón.',
     specs: specs('45 m²', '2'),
+    features: [{ label: 'Internet', value: 'Alta velocidad' }, { label: 'Televisión', value: 'Pantalla plana' }, BALCON, UBICACION],
   }),
   room('spice-bedrooms', 'suite-charlee', 4, {
     name: 'Spice Bedrooms',
@@ -248,8 +256,9 @@ export const rooms = [
     meta: ['54 m²', '2 huéspedes', '1 cama', '1 baño', 'WiFi gratis', 'Aire acondicionado', 'Maxi bar'],
     statement: 'Un espacio que fusiona sabor y buen gusto.',
     description:
-      'En el Hotel The Charlee en Medellín, situado en el exclusivo barrio El Poblado, cerca de Provenza, sumérgete en una experiencia culinaria única en nuestras Habitaciones Spice. Estas habitaciones de 54 m² cuentan con un exclusivo teppanyaki grill privado, ofreciendo un ambiente de sofisticación y entretenimiento. Disfruta de la cocina japonesa preparada por un chef experto en tu propio espacio privado. Con balcón y un diseño que invita al relax, esta es una experiencia que no te puedes perder.',
+      'Sumérgete en una ==experiencia culinaria única== en nuestras Habitaciones Spice: **54 m²** con un exclusivo **teppanyaki grill privado**, en un ambiente de **sofisticación y entretenimiento**. Disfruta de la **cocina japonesa** preparada por un chef experto en tu propio espacio, con un diseño que **invita al relax**. Una experiencia que no te puedes perder.',
     specs: specs('54 m²', '1'),
+    features: [{ label: 'Teppanyaki grill', value: 'Privado' }, { label: 'Chef', value: 'Cocina japonesa' }, BALCON, UBICACION],
   }),
   room('acqua', 'junior-suite', 4, {
     name: 'Acqua',
@@ -257,8 +266,9 @@ export const rooms = [
     meta: ['60 m²', '2 huéspedes', '1 cama', '1 baño', 'WiFi gratis', 'Aire acondicionado', 'Maxi bar'],
     statement: 'Una estancia llena de armonía, calma y relajación.',
     description:
-      'En el Hotel The Charlee en Medellín, situado en el exclusivo barrio El Poblado, cerca de Provenza, relájate y revitaliza tus sentidos en nuestras Habitaciones Acqua. Con 60 m² de espacio, estas habitaciones, entre las más amplias de Medellín, te ofrecen un jacuzzi de hidromasaje con cromoterapia para una experiencia de bienestar total. Cada habitación cuenta con un balcón privado y ha sido diseñada para que disfrutes de una estancia en total armonía con tu entorno.',
+      'Relájate y **revitaliza tus sentidos** en nuestras Habitaciones Acqua. Con **60 m²**, entre las más amplias de Medellín, te ofrecen un ==jacuzzi de hidromasaje con cromoterapia== para una experiencia de **bienestar total**. Cada una ha sido diseñada para que disfrutes de una estancia en **total armonía** con tu entorno.',
     specs: specs('60 m²', '1'),
+    features: [{ label: 'Jacuzzi', value: 'Hidromasaje' }, { label: 'Cromoterapia', value: 'Incluida' }, BALCON, UBICACION],
   }),
   room('envy', 'penthouse', 4, {
     name: 'Envy',
@@ -266,8 +276,9 @@ export const rooms = [
     meta: ['100 m²', '2 huéspedes', '1 cama', '1 baño', 'WiFi gratis', 'Aire acondicionado', 'Maxi bar'],
     statement: 'Una estancia creada para despertar tus sentidos.',
     description:
-      'En el Hotel The Charlee en Medellín, situado en el exclusivo barrio El Poblado, cerca de Provenza, vive el lujo en su máxima expresión en nuestras Habitaciones Envy, las suites más grandes de Medellín con 100 m² de espacio. Estas habitaciones te ofrecen la oportunidad de disfrutar de platos preparados en tu propio teppanyaki grill y relajarte en un jacuzzi privado. Con un diseño elegante y comodidades exclusivas, cada detalle ha sido pensado para ofrecerte una estancia inolvidable.',
+      'Vive el ==lujo en su máxima expresión== en nuestras Habitaciones Envy: **las suites más grandes de Medellín**, con **100 m²**. Disfruta de platos preparados en tu propio **teppanyaki grill** y relájate en un **jacuzzi privado**. Con un **diseño elegante** y comodidades exclusivas, cada detalle ha sido pensado para ofrecerte una **estancia inolvidable**.',
     specs: specs('100 m²', '1'),
+    features: [{ label: 'Suite', value: 'La más grande' }, { label: 'Teppanyaki grill', value: 'Privado' }, { label: 'Jacuzzi', value: 'Privado' }, BALCON],
   }),
 ]
 

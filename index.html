@@ -3,14 +3,53 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="The Charlee — hotel de diseño frente al Parque Lleras, El Poblado, Medellín." />
+    <title>The Charlee Hotel — Hotel boutique en El Poblado, Medellín</title>
+    <meta name="description" content="The Charlee, hotel de diseño frente al Parque Lleras en El Poblado, Medellín: habitaciones con balcón, Real Eatery, Envy Rooftop y experiencias únicas." />
+    <meta name="theme-color" content="#45463c" />
     <link rel="icon" type="image/svg+xml" href="/images/logos/charlee-icono.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/images/logos/charlee-icono-32.png" />
     <link rel="apple-touch-icon" href="/images/logos/charlee-icono-180.png" />
-    <title>The Charlee Hotel — Despierta el Charlee que hay en ti</title>
+
+    <!-- Fuente de los títulos: se pide de una vez (antes se descubría tarde, al leer el CSS) -->
+    <link rel="preload" href="/fonts/MilanesaSerif-Regular.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!-- Vista previa al compartir el enlace (WhatsApp, Facebook, X). Cada página la ajusta en src/seo.js -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="The Charlee Hotel" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:title" content="The Charlee Hotel — Hotel boutique en El Poblado, Medellín" />
+    <meta property="og:description" content="Arte, diseño y hospitalidad frente al Parque Lleras, El Poblado, Medellín." />
+    <meta property="og:image" content="/_img/hero-1600.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Datos estructurados: Google entiende que es un hotel (dirección, contacto, servicios) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Hotel",
+        "name": "The Charlee Hotel",
+        "description": "Hotel boutique de arte y diseño frente al Parque Lleras, en El Poblado, Medellín.",
+        "image": "/_img/hero-1600.webp",
+        "telephone": "+57 316 2445492",
+        "email": "info@thecharlee.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Medellín",
+          "addressRegion": "Antioquia",
+          "addressCountry": "CO",
+          "streetAddress": "Calle 9A #37-16, El Poblado"
+        },
+        "amenityFeature": [
+          { "@type": "LocationFeatureSpecification", "name": "WiFi gratis", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Restaurante", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Rooftop con piscina", "value": true }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>The Charlee Hotel — hotel de diseño frente al Parque Lleras, El Poblado, Medellín. Activa JavaScript para ver el sitio.</noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

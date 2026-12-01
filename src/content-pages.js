@@ -9,7 +9,7 @@ const pg = (name, alt) => ({ src: img(`pages/${name}`), alt })
 export const restaurant = {
   name: 'Real Eatery',
   hero: {
-    layout: 'cabecera', // portada con el nombre enorme abajo (ver MastheadHero)
+    layout: 'cabecera', // portada con el nombre centrado sobre el video (ver MastheadHero)
     image: img('pages/resto-1'),
     video: '/videos/restaurante.mp4',
     eyebrow: 'Restaurante · The Charlee',
@@ -26,9 +26,9 @@ export const restaurant = {
     eyebrow: 'Real Eatery · Una gran experiencia',
     text: 'REAL es un verdadero destino culinario en el corazón de El Poblado.',
     body: [
-      'Nuestra cocina internacional con esencia local es el principal pilar de las recetas, donde los sabores del mundo se fusionan con ingredientes frescos y autóctonos de Colombia.',
-      'Aquí, el ambiente es contemporáneo y acogedor, ideal para disfrutar desde un desayuno saludable hasta una cena especial.',
-      'Además de la oferta gastronómica, en Real Eatery nos destacamos por la carta de cocteles de autor, SAMSARA, una experiencia gastronómica innovadora, consciente y REAL.',
+      'Nuestra ==cocina internacional con esencia local== es el principal pilar de las recetas, donde los sabores del mundo se fusionan con **ingredientes frescos y autóctonos de Colombia**.',
+      'Aquí, el ambiente es **contemporáneo y acogedor**, ideal para disfrutar desde un **desayuno saludable** hasta una **cena especial**.',
+      'Además de la oferta gastronómica, en Real Eatery nos destacamos por la carta de **cocteles de autor**, ==SAMSARA==, una experiencia gastronómica **innovadora, consciente y REAL**.',
     ],
     rows: [
       { label: 'Correo', value: 'info@thecharlee.com', href: 'mailto:info@thecharlee.com' },
@@ -43,14 +43,14 @@ export const restaurant = {
   panels: [
     {
       title: 'Cocina global, ingredientes locales',
-      text: 'Nuestra cocina internacional con esencia local es el principal pilar de las recetas, donde los sabores del mundo se fusionan con ingredientes frescos y autóctonos de Colombia.',
+      text: 'Nuestra **cocina internacional con esencia local** es el principal pilar de las recetas, donde los sabores del mundo se fusionan con ==ingredientes frescos y autóctonos de Colombia==.',
       src: img('pages/resto-8'),
       alt: 'Cocina de Real Eatery',
       cta: { label: 'Reservar una mesa', href: '#contacto' },
     },
     {
       title: 'Menú Ultra',
-      text: 'Una propuesta creada para acompañar tu entrenamiento: ingredientes conscientes, balance real y bienestar en cada plato.',
+      text: 'Una propuesta creada para **acompañar tu entrenamiento**: ==ingredientes conscientes, balance real y bienestar== en cada plato.',
       src: img('pages/resto-6'),
       alt: 'Plato del Menú Ultra',
       cta: { label: 'Reservar una mesa', href: '#contacto' },
@@ -59,12 +59,12 @@ export const restaurant = {
   music: {
     image: pg('resto-3', 'Real Eatery de noche'),
     title: 'Noches de música en vivo',
-    text: 'En Real, la gastronomía se une con la música en vivo para crear una experiencia única.',
+    text: 'En Real, la gastronomía se une con la **música en vivo** para crear una **experiencia única**.',
   },
   events: {
     eyebrow: 'Espacio disponible para eventos',
     title: 'Eventos Real',
-    text: 'En The Charlee, somos más que un hotel, ya que tenemos espacios adicionales que nos permiten brindarte experiencias inolvidables como el salón de eventos o el Mezzanine.',
+    text: 'En The Charlee somos más que un hotel: tenemos espacios adicionales para brindarte **experiencias inolvidables**, como el **salón de eventos** o el **Mezzanine**.',
     // Cambia el enlace por el formulario de cotización real
     button: { label: 'Cotiza aquí tu evento', href: '#contacto' },
   },
@@ -283,9 +283,9 @@ export const aboutPage = {
     eyebrow: 'The Charlee Hotel en Medellín',
     text: 'Durante 12 años, hemos sido un referente de prestigio y estilo en Medellín.',
     body: [
-      'Ubicados en el sector El Poblado, una de las zonas más reconocidas de la ciudad a solo 2 calles de Provenza ofrecemos más que una estadía.',
-      'Cada detalle está diseñado para brindar una experiencia única y memorable, a través de nuestro servicio personalizado.',
-      'Descubre el encanto de The Charlee y vive Medellín de una manera inigualable.',
+      'Ubicados en **El Poblado**, una de las zonas más reconocidas de la ciudad, ==a solo 2 calles de Provenza==, ofrecemos más que una estadía.',
+      'Cada detalle está diseñado para brindar una **experiencia única y memorable**, a través de nuestro **servicio personalizado**.',
+      'Descubre el encanto de The Charlee y ==vive Medellín de una manera inigualable==.',
     ],
   },
   // Solo cifras que aparecen en los textos oficiales
@@ -305,25 +305,25 @@ export const aboutPage = {
     title: 'La historia de nuestro hotel.',
     eyebrow: 'El hotel Charlee',
     paragraphs: [
-      'Inaugurado hace 12 años en el barrio El Poblado de Medellín, The Charlee nació con la visión de convertirse en un referente de hospitalidad en la ciudad. Desde sus inicios, The Charlee se distinguió por su diseño arquitectónico y su enfoque en ofrecer una experiencia memorable a sus huéspedes. Con 42 habitaciones, combina la amplitud y la iluminación natural con un estilo contemporáneo, creando un ambiente de confort y distinción.',
-      'Ubicado en el corazón del Parque Lleras, The Charlee tiene proximidad a los mejores restaurantes, bares y tiendas de la ciudad, lo que les permite a los huéspedes explorar y disfrutar de todo lo que Medellín tiene para ofrecer.',
-      'Además, tiene una oferta gastronómica de alcance internacional, donde su atención personalizada y ambiente exclusivo, lo han llevado a ser pionero en la promoción de la cultura local, integrando elementos artísticos y culturales en su diseño.',
+      'Inaugurado **hace 12 años** en el barrio El Poblado de Medellín, The Charlee nació con la visión de convertirse en un ==referente de hospitalidad en la ciudad==. Desde sus inicios se distinguió por su **diseño arquitectónico** y su enfoque en ofrecer una experiencia memorable a sus huéspedes. Con **42 habitaciones**, combina la amplitud y la iluminación natural con un estilo contemporáneo, creando un ambiente de **confort y distinción**.',
+      'Ubicado ==en el corazón del Parque Lleras==, The Charlee está cerca de los **mejores restaurantes, bares y tiendas** de la ciudad, para que los huéspedes exploren y disfruten de todo lo que Medellín tiene para ofrecer.',
+      'Además, tiene una **oferta gastronómica de alcance internacional**, donde su atención personalizada y ambiente exclusivo lo han llevado a ser ==pionero en la promoción de la cultura local==, integrando elementos artísticos y culturales en su diseño.',
     ],
   },
   offer: {
     title: 'The Charlee Hotel Medellín',
     intro: 'Haz de tu viaje la mejor experiencia de estilo de vida disfrutando de una amplia oferta en:',
     items: [
-      { title: 'Cultura', text: 'Conéctate con la esencia de Medellín a través de exposiciones de arte, música en vivo y elementos culturales que enriquecen cada momento de tu estancia.' },
-      { title: 'Arte, diseño y arquitectura', text: 'Espacios contemporáneos que fusionan elegancia y confort, creando ambientes sofisticados y acogedores en cada rincón del hotel.' },
-      { title: 'Wellness', text: 'Experimenta un bienestar integral con nuestras instalaciones de fitness, tratamientos relajantes y espacios diseñados para tu total confort y rejuvenecimiento.' },
-      { title: 'Gastronomía', text: 'Disfruta de experiencias culinarias excepcionales que destacan lo mejor de la cocina local e internacional, con sabores innovadores y un toque único.' },
+      { title: 'Cultura', text: 'Conéctate con la **esencia de Medellín** a través de **exposiciones de arte, música en vivo** y elementos culturales que enriquecen cada momento de tu estancia.' },
+      { title: 'Arte, diseño y arquitectura', text: 'Espacios contemporáneos que fusionan **elegancia y confort**, creando ambientes **sofisticados y acogedores** en cada rincón del hotel.' },
+      { title: 'Wellness', text: 'Experimenta un **bienestar integral** con nuestras instalaciones de **fitness**, **tratamientos relajantes** y espacios diseñados para tu total confort y rejuvenecimiento.' },
+      { title: 'Gastronomía', text: 'Disfruta de experiencias culinarias excepcionales que destacan lo mejor de la **cocina local e internacional**, con **sabores innovadores** y un toque único.' },
     ],
   },
   location: {
     eyebrow: 'Ubicación',
     title: ['En el centro', 'de todo.'],
-    text: 'Restaurantes, galerías, cafés y vida nocturna a pasos de la puerta. Y el resto de la ciudad, muy cerca.',
+    text: '**Restaurantes, galerías, cafés y vida nocturna** ==a pasos de la puerta==. Y el resto de la ciudad, muy cerca.',
     image: pg('envy-7', 'Medellín desde el hotel'),
     address: 'Calle 9A #37-16 · El Poblado, Medellín',
     items: [

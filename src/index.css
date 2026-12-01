@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 /* Milanesa Serif (manual de marca): títulos y textos destacados. Archivos en /public/fonts. */
-@font-face { font-family: "Milanesa Serif"; src: url("/fonts/MilanesaSerif-Light.otf") format("opentype"); font-weight: 300; font-style: normal; font-display: swap; }
-@font-face { font-family: "Milanesa Serif"; src: url("/fonts/MilanesaSerif-Regular.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Milanesa Serif"; src: url("/fonts/MilanesaSerif-DemiBold.otf") format("opentype"); font-weight: 600; font-style: normal; font-display: swap; }
-@font-face { font-family: "Milanesa Serif"; src: url("/fonts/MilanesaSerif-Bold.otf") format("opentype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Milanesa Serif"; src: url("/fonts/MilanesaSerif-Light.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Milanesa Serif"; src: url("/fonts/MilanesaSerif-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Milanesa Serif"; src: url("/fonts/MilanesaSerif-DemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Milanesa Serif"; src: url("/fonts/MilanesaSerif-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 
 @theme {
   /* Paleta del manual de marca (sin el rosado #D29CA5).

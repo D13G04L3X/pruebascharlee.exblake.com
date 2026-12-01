@@ -1,19 +1,19 @@
 import { useRef, useState } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { EASE, Img, Lines, Roll, SiteLink, clamp01, ez, seg } from './ui'
+import { EASE, Img, Lines, Roll, SiteLink, clamp01, ez, seg, useHeroVideo } from './ui'
 
 /* Portada de las páginas interiores: mismo esquema del hero del inicio.
    Foto o video a pantalla completa, fijo al fondo mientras la página sube. */
 export default function PageHero({ ready, image, alt = '', video, eyebrow, title, ctas = [], meta = [], tagline }) {
   const ref = useRef(null)
-  const [failed, setFailed] = useState(false)
+  const clip = useHeroVideo(video, ready)
   const [paused, setPaused] = useState(false)
   const { scrollY } = useScroll()
   const p = useTransform(scrollY, (y) => clamp01(y / (window.innerHeight * 0.9)))
   const scale = useTransform(p, [0, 1], [1, 1.12])
   const contentY = useTransform(p, (v) => -80 * seg(v, 0, 0.3, ez.p2i))
   const contentOpacity = useTransform(p, (v) => 1 - seg(v, 0, 0.3, ez.p2i))
-  const hasVideo = video && !failed
+  const hasVideo = Boolean(clip.src)
 
   const toggle = () => {
     const v = ref.current
@@ -40,13 +40,12 @@ export default function PageHero({ ready, image, alt = '', video, eyebrow, title
           {hasVideo && (
             <video
               ref={ref}
-              src={video}
-              poster={image}
+              src={clip.src}
               autoPlay
               muted
               loop
               playsInline
-              onError={() => setFailed(true)}
+              onError={clip.onError}
               onPlay={() => setPaused(false)}
               onPause={() => setPaused(true)}
               className="absolute inset-0 h-full w-full object-cover"

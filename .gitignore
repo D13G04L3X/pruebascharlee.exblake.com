@@ -434,3 +434,6 @@ dist/
 public/_img/
 src/imagenes.json
 .cache/
+
+# Copias de los videos originales (antes de comprimirlos). No se publican.
+_respaldo/

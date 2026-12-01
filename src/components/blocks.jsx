@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, animate, motion, useInView, useMotionValue, useMotionValueEvent, useScroll, useSpring, useTransform } from 'framer-motion'
 import { brand } from '../content'
 import Lightbox from './Lightbox'
-import { EASE, FadeUp, Img, Magnetic, Roll, SiteLink, Veil, clamp01, ez, lerp, pad, seg } from './ui'
+import { EASE, FadeUp, Img, Magnetic, Rich, Roll, SiteLink, Veil, clamp01, ez, lerp, pad, seg } from './ui'
 
 const tone = (dark) => (dark ? 'bg-ink text-bone' : 'bg-bone text-ink')
 const line = (dark) => (dark ? 'border-bone/20' : 'border-ink/20')
@@ -48,6 +48,13 @@ export function Statement({ dark = false, eyebrow, text, body, rows = [], action
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'end 0.45'] })
   const words = text.split(' ')
+  // body: un texto o una lista de párrafos
+  const paragraphs = (width) =>
+    [].concat(body || []).map((b, i) => (
+      <FadeUp key={i} as="p" delay={i * 0.06} className={`${width} text-sm leading-[1.5] tracking-[-0.01em] lg:text-lg lg:leading-[1.45] ${i ? 'mt-4 lg:mt-5' : ''}`}>
+        <Rich text={b} />
+      </FadeUp>
+    ))
   return (
     <div className="grid grid-cols-12 gap-x-6 gap-y-12 px-6 py-20 md:px-10 lg:py-32">
       <div className="col-span-12 lg:col-span-7">
@@ -63,15 +70,16 @@ export function Statement({ dark = false, eyebrow, text, body, rows = [], action
           ))}
         </p>
       </div>
-      <div className="col-span-12 lg:col-span-4 lg:col-start-9 lg:pt-12">
-        {/* body: un texto o una lista de párrafos */}
-        {[].concat(body || []).map((b, i) => (
-          <FadeUp key={i} as="p" delay={i * 0.06} className={`max-w-md text-sm leading-[1.5] tracking-[-0.01em] lg:text-lg lg:leading-[1.4] ${i ? 'mt-4 lg:mt-5' : ''}`}>
-            {b}
-          </FadeUp>
-        ))}
+      {/* Con datos (correo, teléfono…): el texto baja bajo la frase (fila 2) y los datos quedan
+          al lado, a la altura del texto y centrados con él */}
+      {rows.length > 0 && <div className="col-span-12 lg:col-span-7 lg:row-start-2">{paragraphs('max-w-xl')}</div>}
+      <div
+        className={`col-span-12 lg:col-span-4 lg:col-start-9 ${rows.length ? 'lg:row-start-2 lg:self-center' : 'lg:pt-12'}`}
+      >
+        {/* Sin datos al lado: el texto va en esta columna (como antes) */}
+        {!rows.length && paragraphs('max-w-md')}
         {rows.length > 0 && (
-          <dl className="mt-10">
+          <dl>
             {rows.map((r, i) => (
               <FadeUp key={r.label} delay={i * 0.06} className={`flex items-baseline justify-between gap-6 border-t py-4 last:border-b ${line(dark)}`}>
                 <dt className={`text-[11px] uppercase tracking-[0.18em] ${soft(dark)}`}>{r.label}</dt>
@@ -135,7 +143,7 @@ export function PhotoBanner({ id, image, title, text }) {
             <span className="h-px flex-1 bg-current" />
           </FadeUp>
           <FadeUp as="p" delay={0.15} className="max-w-xl text-base leading-[1.5] text-bone/90 md:text-lg">
-            {text}
+            <Rich text={text} />
           </FadeUp>
         </div>
       </div>
@@ -217,7 +225,7 @@ export function InfoBand({ id, eyebrow, title, text, button }) {
           {title}
         </FadeUp>
         <FadeUp as="p" delay={0.1} className="mt-6 max-w-2xl text-base leading-[1.6] text-bone/85 md:text-lg">
-          {text}
+          <Rich text={text} />
         </FadeUp>
         <FadeUp delay={0.15} className="mt-10">
           <SiteLink
@@ -475,7 +483,7 @@ export function HoverList({ dark = false, items }) {
                 className="col-span-10 col-start-3 text-sm leading-[1.45] tracking-[-0.01em] transition-opacity duration-500 lg:col-span-4 lg:col-start-auto lg:text-base"
                 style={{ opacity: active === null || active === i ? 1 : 0.35 }}
               >
-                {it.text}
+                <Rich text={it.text} />
               </p>
               <span className={`col-span-10 col-start-3 text-[10px] uppercase tracking-[0.16em] lg:col-span-2 lg:col-start-auto lg:text-right ${soft(dark)}`}>{it.tag}</span>
               {/* En móvil la foto va dentro de la fila */}

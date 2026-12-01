@@ -67,11 +67,24 @@ function RoomCard({ room, i, total }) {
                 <h2 className="text-[clamp(2.4rem,11vw,5.5rem)] font-medium leading-[0.95] tracking-[-0.05em] lg:text-[7vw]">
                   {room.name}
                 </h2>
-                <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-[10px] uppercase tracking-[0.16em] text-white/80 md:text-xs">
-                  {room.meta.map((m) => (
-                    <li key={m}>{m}</li>
+                {/* Datos clave en columnas iguales + comodidades como etiquetas (antes era una sola línea corrida) */}
+                <dl className="mt-4 grid max-w-[30rem] grid-cols-4 divide-x divide-white/20 border-t border-white/20 pt-3">
+                  {room.specs.map((s, k) => (
+                    <div key={s.label} className={`min-w-0 ${k === 0 ? 'pr-2' : 'px-2 md:px-3'}`}>
+                      <dt className="truncate text-[9px] uppercase tracking-[0.08em] text-white/60 md:text-[10px] md:tracking-[0.14em]">{s.label}</dt>
+                      <dd className="mt-1 whitespace-nowrap text-base font-medium leading-none tracking-[-0.03em] md:text-xl">{s.value}</dd>
+                    </div>
                   ))}
-                </ul>
+                </dl>
+                {room.meta.length > 4 && (
+                  <ul className="mt-3 flex flex-wrap gap-1.5">
+                    {room.meta.slice(4).map((m) => (
+                      <li key={m} className="rounded-full bg-white/10 px-2.5 py-1 text-[9px] uppercase tracking-[0.1em] text-white/85 backdrop-blur-sm md:px-3 md:py-1.5 md:text-[10px] md:tracking-[0.12em]">
+                        {m}
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
               <span className="inline-flex shrink-0 items-center self-start rounded-full border border-white/70 px-6 py-3 text-[11px] uppercase tracking-[0.18em] transition-colors duration-300 group-hover:bg-white group-hover:text-ink lg:self-auto">
                 <Roll>{roomsPage.cta} →</Roll>

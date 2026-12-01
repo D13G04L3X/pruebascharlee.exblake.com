@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { motion, useInView, useMotionValueEvent, useScroll } from 'framer-motion'
 import { features } from '../content'
-import { EASE, INOUT, Img, Mask, Roll, SiteLink, pad, useIsDesktop } from './ui'
+import { EASE, INOUT, Img, Mask, Rich, Roll, SiteLink, pad, useIsDesktop } from './ui'
 
 // Colores y lado de la foto de cada panel
 const LOOK = [
@@ -69,30 +69,33 @@ export default function Slides({ items = features, id = 'detalle', dark = false 
                       </motion.span>
                     </Mask>
                   </h2>
+                  {/* Texto y botón alineados al mismo margen izquierdo del título; el contador va a la derecha */}
                   <motion.div
-                    className="flex items-end justify-between gap-6"
+                    className="flex flex-col gap-5 lg:gap-7"
                     initial={false}
                     animate={{ y: on ? 0 : 16, opacity: on ? 1 : 0 }}
                     transition={{ duration: 0.7, ease: EASE, delay: on ? base + 0.4 : 0 }}
                   >
-                    <div className="flex shrink-0 -space-x-px text-sm" aria-label={`Panel ${i + 1} de ${n}`}>
-                      <span className="flex h-12 w-12 items-center justify-center rounded-full border border-current md:h-14 md:w-14">
-                        {pad(i + 1)}
-                      </span>
-                      <span className="flex h-12 w-12 items-center justify-center rounded-full border border-current opacity-40 md:h-14 md:w-14">
-                        {pad(n)}
-                      </span>
-                    </div>
-                    <div className="max-w-[22rem]">
-                      <p className="text-xs leading-[1.4] tracking-[-0.01em] md:text-base">{f.text}</p>
-                      {f.cta && (
+                    <p className="max-w-[34rem] text-xs leading-[1.45] tracking-[-0.01em] md:text-base lg:text-[clamp(1rem,1.15vw,1.2rem)]"><Rich text={f.text} /></p>
+                    <div className="flex items-center justify-between gap-6">
+                      {f.cta ? (
                         <SiteLink
                           href={f.cta.href}
-                          className="group mt-4 inline-block rounded-full border border-current px-5 py-2.5 text-[10px] uppercase tracking-[0.18em] transition-opacity hover:opacity-70 md:mt-5 md:text-[11px]"
+                          className="group inline-block rounded-full border border-current px-5 py-2.5 text-[10px] uppercase tracking-[0.18em] transition-opacity hover:opacity-70 md:text-[11px]"
                         >
                           <Roll>{f.cta.label} →</Roll>
                         </SiteLink>
+                      ) : (
+                        <span />
                       )}
+                      <div className="flex shrink-0 -space-x-px text-sm" aria-label={`Panel ${i + 1} de ${n}`}>
+                        <span className="flex h-12 w-12 items-center justify-center rounded-full border border-current md:h-14 md:w-14">
+                          {pad(i + 1)}
+                        </span>
+                        <span className="flex h-12 w-12 items-center justify-center rounded-full border border-current opacity-40 md:h-14 md:w-14">
+                          {pad(n)}
+                        </span>
+                      </div>
                     </div>
                   </motion.div>
                 </motion.div>

@@ -72,9 +72,14 @@ function LinkList({ title, links }) {
         {links.map((l) => (
           <li key={l.label}>
             <Rev>
-              <SiteLink href={l.href} className="group inline-block text-sm text-bone/85 transition-colors hover:text-white md:text-[15px]">
-                <Roll>{l.label}</Roll>
-              </SiteLink>
+              {l.href === '#' ? (
+                /* Enlace aún sin página: texto (un href="#" baja el puntaje SEO de "enlaces rastreables") */
+                <span className="inline-block text-sm text-bone/60 md:text-[15px]">{l.label}</span>
+              ) : (
+                <SiteLink href={l.href} className="group inline-block text-sm text-bone/85 transition-colors hover:text-white md:text-[15px]">
+                  <Roll>{l.label}</Roll>
+                </SiteLink>
+              )}
             </Rev>
           </li>
         ))}
@@ -103,7 +108,7 @@ export default function Footer() {
             <Img src={footer.image} alt="" className="h-full w-full scale-105 opacity-45" />
             <div className="absolute inset-0 bg-gradient-to-b from-ink/30 via-ink/55 to-ink" />
           </div>
-          <div className="relative flex flex-col gap-8 px-5 pb-10 pt-8 md:px-10 md:pb-14 md:pt-10 lg:flex-row lg:items-end lg:justify-between lg:px-14 lg:pb-16 lg:pt-14">
+          <div className="relative flex flex-col gap-8 px-5 pb-14 pt-8 md:px-10 md:pb-14 md:pt-10 lg:flex-row lg:items-end lg:justify-between lg:px-14 lg:pb-16 lg:pt-14">
             <div>
               <Rev className="mb-5 flex items-center gap-2.5 text-[10px] uppercase tracking-[0.2em] text-bone/70 md:text-[11px]">
                 <span className="relative flex h-2 w-2 shrink-0">
@@ -119,7 +124,8 @@ export default function Footer() {
               </Rev>
               <Rev className="mt-4 max-w-md text-base leading-[1.35] text-bone/75 md:mt-5 md:text-lg">{footer.sub}</Rev>
             </div>
-            <Rev wrap="-m-6 overflow-hidden p-6 lg:-m-14 lg:mb-8 lg:p-14">
+            {/* Margen interno amplio: el halo y la sombra del botón no se cortan (antes se recortaban en celular) */}
+            <Rev wrap="-m-12 overflow-hidden p-12 lg:-m-14 lg:mb-8 lg:p-14">
               <SiteLink
                 href={booking.href}
                 className="group inline-flex items-center gap-4 rounded-full bg-terracotta py-2 pl-6 pr-2 text-[12px] font-semibold uppercase tracking-[0.16em] text-bone transition-[background-color,transform] duration-300 motion-safe:animate-halo hover:scale-[1.03] hover:bg-terracotta-dark md:text-[13px]"
@@ -157,23 +163,26 @@ export default function Footer() {
             <div>
               <ColTitle>Síguenos</ColTitle>
               <ul className="flex flex-col gap-2.5 md:gap-3">
-                {footer.follow.map((f) => (
+                {footer.follow.map((f) => {
+                  // Mientras la red no tenga enlace real ("#"), se muestra como texto y no como enlace roto
+                  const Tag = f.href === '#' ? 'span' : 'a'
+                  const link = f.href === '#' ? {} : { href: f.href, target: '_blank', rel: 'noopener noreferrer' }
+                  return (
                   <li key={f.label}>
                     <Rev>
-                      <a
-                        href={f.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                      <Tag
+                        {...link}
                         className="group inline-flex items-center gap-3 text-sm text-bone/85 transition-colors hover:text-white md:text-[15px]"
                       >
                         <span className="flex h-8 w-8 items-center justify-center rounded-full border border-bone/20 transition-colors duration-300 group-hover:border-bone group-hover:bg-bone group-hover:text-ink">
                           {icons[f.label]}
                         </span>
                         <Roll>{f.label}</Roll>
-                      </a>
+                      </Tag>
                     </Rev>
                   </li>
-                ))}
+                  )
+                })}
               </ul>
             </div>
 
@@ -197,7 +206,7 @@ export default function Footer() {
                 className="group inline-flex items-center gap-1 font-semibold text-bone transition-colors hover:text-white"
               >
                 <Roll className="border-b border-bone/40 group-hover:border-white">{footer.credit.label}</Roll>
-                <span aria-hidden className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+                <span aria-hidden className="hidden transition-transform duration-300 md:inline group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
                   ↗
                 </span>
               </a>

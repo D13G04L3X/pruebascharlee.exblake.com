@@ -71,6 +71,31 @@ export function Picture({ src, alt = '', sizes = '100vw', className = '', ...res
   )
 }
 
+/* Video de portada, cargado sin frenar la página:
+   - No se pide hasta que termina la carga (`start`) y el navegador queda libre: la foto de portada
+     es lo primero que se pinta (mejor LCP).
+   - En celular usa la versión liviana "<nombre>-movil.mp4" (540p); si no existe, usa la normal.
+   - Con "ahorro de datos" activado no se carga: queda la foto.
+   Devuelve { src, onError, failed }: src es null mientras no deba cargarse. */
+export function useHeroVideo(video, start = true) {
+  const [src, setSrc] = useState(null)
+  const [failed, setFailed] = useState(!video)
+  useEffect(() => {
+    if (!video || !start) return
+    if (navigator.connection?.saveData) return
+    const mobile = window.matchMedia('(max-width: 767px)').matches
+    const pick = () => setSrc(mobile ? video.replace(/\.mp4$/, '-movil.mp4') : video)
+    const idle = window.requestIdleCallback
+    const id = idle ? idle(pick, { timeout: 1500 }) : setTimeout(pick, 300)
+    return () => (idle ? window.cancelIdleCallback(id) : clearTimeout(id))
+  }, [video, start])
+  const onError = () => {
+    if (src && src !== video) setSrc(video) // no hay versión móvil: usa la normal
+    else setFailed(true)
+  }
+  return { src: failed ? null : src, onError, failed }
+}
+
 /* Imagen con placeholder: si el archivo aún no existe en /public/images,
    muestra un bloque tonal con la ruta que hay que reemplazar. */
 export function Img({ src, alt = '', className = '', dark = false, eager = false, sizes = '100vw' }) {
@@ -102,6 +127,37 @@ export function Img({ src, alt = '', className = '', dark = false, eager = false
     </div>
   )
 }
+
+/* Texto con resaltados escritos en content.js:
+     **palabras**  → negrita
+     ==frase==     → negrita con un subrayado suave color salvia (lo más importante del párrafo)
+   Así los párrafos se leen de un vistazo sin tocar los componentes. */
+export function Rich({ text }) {
+  if (typeof text !== 'string') return text
+  return text.split(/(\*\*[^*]+\*\*|==[^=]+==)/g).map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**')) {
+      return (
+        <strong key={i} className="font-medium text-current">
+          {part.slice(2, -2)}
+        </strong>
+      )
+    }
+    if (part.startsWith('==') && part.endsWith('==')) {
+      return (
+        <strong
+          key={i}
+          className="bg-[linear-gradient(transparent_62%,color-mix(in_srgb,var(--color-sage)_45%,transparent)_62%)] bg-no-repeat font-medium [box-decoration-break:clone]"
+        >
+          {part.slice(2, -2)}
+        </strong>
+      )
+    }
+    return part
+  })
+}
+
+/* Quita las marcas de Rich (para títulos de pestaña, descripciones SEO, etc.) */
+export const plain = (text = '') => text.replace(/\*\*|==/g, '')
 
 /* Máscara para textos que suben desde abajo */
 export function Mask({ children, className = '' }) {

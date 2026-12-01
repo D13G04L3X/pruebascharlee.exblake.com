@@ -14,6 +14,7 @@ import {
   Lines,
   Magnetic,
   Piece,
+  Rich,
   Roll,
   Veil,
   clamp01,
@@ -21,6 +22,7 @@ import {
   lerp,
   pad,
   seg,
+  useHeroVideo,
   useIsDesktop,
 } from '../components/ui'
 
@@ -31,7 +33,8 @@ import {
    - Arriba: volver a Habitaciones y pausar el video, justo debajo del header. */
 function RoomHero({ room, ready }) {
   const video = useRef(null)
-  const [failed, setFailed] = useState(false)
+  const clip = useHeroVideo(room.video, ready)
+  const failed = clip.failed
   const [paused, setPaused] = useState(false)
   const { scrollY } = useScroll()
   const p = useTransform(scrollY, (y) => clamp01(y / (window.innerHeight * 0.9)))
@@ -70,15 +73,15 @@ function RoomHero({ room, ready }) {
           >
             <Img src={room.images[0].src} alt={room.images[0].alt} dark eager className="h-full w-full" />
           </motion.div>
-          {!failed && (
+          {clip.src && (
             <video
               ref={video}
-              src={room.video}
+              src={clip.src}
               autoPlay
               muted
               loop
               playsInline
-              onError={() => setFailed(true)}
+              onError={clip.onError}
               onPlay={() => setPaused(false)}
               onPause={() => setPaused(true)}
               className="absolute inset-0 h-full w-full object-cover"
@@ -176,20 +179,21 @@ function RoomHero({ room, ready }) {
             className="w-full shrink-0 rounded-[18px] border border-white/15 bg-black/30 px-3.5 py-3 backdrop-blur-md sm:rounded-[22px] sm:p-4 md:p-5 lg:w-[26rem]"
             {...fade(0.9)}
           >
-            <dl className="flex">
+            {/* 4 columnas iguales: cada dato en la misma posición en todas las habitaciones */}
+            <dl className="grid grid-cols-4 divide-x divide-white/15">
               {room.specs.map((s, k) => (
-                <div key={s.label} className={`flex-1 ${k ? 'border-l border-white/15 pl-2.5 md:pl-3' : 'pr-2.5 md:pr-3'}`}>
-                  <dt className="whitespace-nowrap pr-1 text-[8px] uppercase tracking-[0.04em] sm:text-[9px] text-white/60 md:text-[10px] md:tracking-[0.14em]">
+                <div key={s.label} className={`min-w-0 ${k === 0 ? 'pr-2' : k === 3 ? 'pl-3' : 'px-3'} md:px-3 md:first:pl-0 md:last:pr-0`}>
+                  <dt className="truncate text-[9px] uppercase tracking-[0.08em] text-white/60 md:text-[10px] md:tracking-[0.14em]">
                     {s.label}
                   </dt>
-                  <dd className="mt-1 whitespace-nowrap text-[15px] font-medium sm:mt-1.5 sm:text-lg leading-none tracking-[-0.03em] md:text-2xl">{s.value}</dd>
+                  <dd className="mt-1.5 whitespace-nowrap text-base font-medium leading-none tracking-[-0.03em] sm:text-lg md:text-2xl">{s.value}</dd>
                 </div>
               ))}
             </dl>
             {extras.length > 0 && (
-              <ul className="mt-2.5 flex flex-wrap gap-1 border-t border-white/15 pt-2.5 sm:mt-4 sm:gap-1.5 sm:pt-4">
+              <ul className="mt-3 flex flex-wrap gap-1.5 border-t border-white/15 pt-3 sm:mt-4 sm:pt-4">
                 {extras.map((m) => (
-                  <li key={m} className="rounded-full bg-white/10 px-2 py-1 text-[8px] uppercase tracking-[0.08em] text-white/85 sm:px-3 sm:py-1.5 sm:text-[10px] sm:tracking-[0.12em]">
+                  <li key={m} className="rounded-full bg-white/10 px-2.5 py-1 text-[9px] uppercase tracking-[0.1em] text-white/85 sm:px-3 sm:py-1.5 sm:text-[10px] sm:tracking-[0.12em]">
                     {m}
                   </li>
                 ))}
@@ -489,16 +493,29 @@ function RoomInfo({ room }) {
               </Word>
             ))}
           </p>
+          {/* El párrafo va debajo de la frase; las características, al lado (segunda columna) */}
+          {/* Párrafo con letra capital y resaltados (**negrita**, ==destacado== en content.js) */}
+          <FadeUp
+            as="p"
+            className="mt-10 max-w-xl text-[15px] leading-[1.6] tracking-[-0.01em] text-ink/85 first-letter:float-left first-letter:mr-2.5 first-letter:mt-1 first-letter:font-display first-letter:text-[3.6em] first-letter:leading-[0.8] first-letter:text-sage-deep lg:mt-14 lg:text-lg lg:leading-[1.6]"
+          >
+            <Rich text={room.description} />
+          </FadeUp>
         </div>
 
         <div className="col-span-12 lg:col-span-4 lg:col-start-9 lg:pt-12">
-          <FadeUp as="p" className="max-w-md text-sm leading-[1.5] tracking-[-0.01em] lg:text-lg lg:leading-[1.4]">
-            {room.description}
-          </FadeUp>
-          <dl className="mt-10">
-            {room.specs.map((s, i) => (
-              <FadeUp key={s.label} delay={i * 0.06} className="flex items-baseline justify-between gap-6 border-t border-ink/20 py-4 last:border-b">
-                <dt className="text-[11px] uppercase tracking-[0.18em] text-ink/60">{s.label}</dt>
+          {/* Ficha: datos básicos + lo que antes solo se mencionaba en el párrafo */}
+          <dl>
+            {[...room.specs, ...(room.features || [])].map((s, i) => (
+              <FadeUp
+                key={s.label}
+                delay={i * 0.05}
+                className="flex items-baseline justify-between gap-6 border-t border-ink/20 py-3.5 last:border-b lg:py-4"
+              >
+                <dt className="flex items-center gap-2.5 text-[11px] uppercase tracking-[0.18em] text-ink/60">
+                  <span aria-hidden className={`h-1.5 w-1.5 rotate-45 ${i < room.specs.length ? 'bg-ink/25' : 'bg-terracotta'}`} />
+                  {s.label}
+                </dt>
                 <dd className="text-right text-lg font-medium tracking-[-0.03em] lg:text-2xl">{s.value}</dd>
               </FadeUp>
             ))}
@@ -553,7 +570,9 @@ function RoomInfo({ room }) {
               className="flex items-baseline gap-4 border-t border-ink/20 py-4 text-sm leading-[1.5] tracking-[-0.01em] last:border-b lg:text-lg lg:leading-[1.4]"
             >
               <span className="text-[10px] tabular-nums tracking-[0.16em] text-ink/50">{pad(i + 1)}</span>
-              <span>{n}</span>
+              <span>
+                <Rich text={n} />
+              </span>
             </FadeUp>
           ))}
         </ul>
@@ -701,10 +720,10 @@ function RoomSlide({ room, i, total, wasDragged, onButton }) {
         </div>
         <p className="mt-1 truncate text-sm tracking-[-0.01em] text-ink/60">{room.tagline.join(' ')}</p>
         {/* Columnas que reparten el ancho pero nunca quedan más angostas que su texto */}
-        <dl className="mt-3 flex border-t border-ink/15 pt-3">
+        <dl className="mt-3 grid grid-cols-4 divide-x divide-ink/15 border-t border-ink/15 pt-3">
           {room.specs.map((s, k) => (
-            <div key={s.label} className={`flex-1 ${k ? 'border-l border-ink/15 pl-2 md:pl-3' : 'pr-2 md:pr-3'}`}>
-              <dt className="whitespace-nowrap text-[9px] uppercase tracking-[0.04em] text-ink/50 xl:text-[10px] xl:tracking-[0.12em]">{s.label}</dt>
+            <div key={s.label} className={`min-w-0 ${k === 0 ? 'pr-2' : k === 3 ? 'pl-2 md:pl-3' : 'px-2 md:px-3'}`}>
+              <dt className="truncate text-[9px] uppercase tracking-[0.06em] text-ink/50 xl:text-[10px] xl:tracking-[0.12em]">{s.label}</dt>
               <dd className="mt-1 truncate text-base font-medium leading-none tracking-[-0.03em] md:text-lg">{s.value}</dd>
             </div>
           ))}
