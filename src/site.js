@@ -1,7 +1,7 @@
 // Páginas activas del sitio. Las que no estén aquí no se pueden abrir (redirigen a la primera),
 // y sus enlaces desaparecen del menú, del footer y de las tarjetas.
 // Para volver a activar todo el sitio: export const ENABLED = null
-export const ENABLED = ['/habitaciones', '/restaurante', '/hotel']
+export const ENABLED = null // todas las páginas activas (inicio, habitaciones, restaurante, rooftop, experiencias, galería, el hotel)
 
 // Adonde lleva el logo y cualquier ruta desactivada
 export const HOME = ENABLED ? ENABLED[0] : '/'

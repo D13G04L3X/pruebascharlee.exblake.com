@@ -18,6 +18,9 @@ const EnvyRooftop = lazy(() => import('./pages/Venue').then((m) => ({ default: m
 const Experiences = lazy(() => import('./pages/Experiences'))
 const Gallery = lazy(() => import('./pages/Gallery'))
 const About = lazy(() => import('./pages/About'))
+const Events = lazy(() => import('./pages/Events'))
+const Gym = lazy(() => import('./pages/Gym'))
+const Contact = lazy(() => import('./pages/Contact'))
 
 
 const scrollTo = (target, opts) => {
@@ -81,6 +84,9 @@ const PAGES = [
   { path: '/experiencias', render: (ready) => <Experiences ready={ready} /> },
   { path: '/galeria', render: (ready) => <Gallery ready={ready} /> },
   { path: '/hotel', render: (ready) => <About ready={ready} /> },
+  { path: '/eventos', render: (ready) => <Events ready={ready} /> },
+  { path: '/gimnasio', render: (ready) => <Gym ready={ready} /> },
+  { path: '/contacto', render: (ready) => <Contact ready={ready} /> },
 ]
 
 function RoomRoute({ ready }) {

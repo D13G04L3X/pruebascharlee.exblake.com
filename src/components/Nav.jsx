@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { booking, brand, footer, nav as allNav } from '../content'
@@ -25,31 +25,50 @@ const fade = {
    tinta), con los enlaces subiendo uno a uno y una foto por cada enlace. */
 function Menu({ onClose }) {
   const [hover, setHover] = useState(null)
-  const shown = hover ?? 0
+  // Capas de foto: cada vez que se señala un enlace se agrega una capa nueva (con su propia clave)
+  // que se descubre de abajo hacia arriba sobre la anterior. Así también se anima al volver a un
+  // enlace anterior (antes la clave se repetía y la foto cambiaba de golpe).
+  const [layers, setLayers] = useState([{ id: 0, idx: 0 }])
+  const nextId = useRef(1)
+  const point = (i) => {
+    setHover(i)
+    setLayers((ls) => (ls[ls.length - 1].idx === i ? ls : [...ls.slice(-2), { id: nextId.current++, idx: i }]))
+  }
+  // Cuando una capa termina de descubrirse, las de abajo ya no se ven: se quitan
+  const settle = (id) => setLayers((ls) => (ls[ls.length - 1].id === id ? ls.slice(-1) : ls))
+  const shown = layers[layers.length - 1].idx
+  const rows = Math.ceil(nav.length / 2)
 
   return (
     <motion.div id="site-menu" className="fixed inset-0 z-[45]" initial="closed" animate="open" exit="closed">
       <motion.div className="absolute inset-0 bg-bone" variants={layer(0, 0.12)} />
       <motion.div className="absolute inset-0 overflow-hidden bg-ink text-bone" variants={layer(0.12, 0)}>
-        <div className="grid h-full lg:grid-cols-[1.05fr_1fr]">
-          <div className="flex h-full flex-col justify-between overflow-y-auto px-6 pb-7 pt-24 md:px-10 lg:pt-28">
-            <ul onMouseLeave={() => setHover(null)}>
+        <div className="grid h-full lg:grid-cols-[1.25fr_1fr]">
+          <div className="flex h-full min-h-0 flex-col px-6 pb-6 pt-[calc(var(--nav-h)+1rem)] md:px-10 lg:pb-8 lg:pt-28">
+            {/* Celular y tablet: una columna. PC: dos columnas (se leen de arriba abajo).
+                En ambos casos la lista se reparte en todo el alto disponible: cabe en una pantalla
+                sin verse amontonada ni dejar espacio vacío. */}
+            <ul
+              onMouseLeave={() => setHover(null)}
+              className="flex min-h-0 flex-1 flex-col lg:grid lg:grid-flow-col lg:gap-x-10"
+              style={{ gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))` }}
+            >
               {nav.map((l, i) => (
-                <li key={l.label} className="overflow-hidden border-b border-bone/15">
-                  <motion.div variants={rise} custom={i}>
+                <li key={l.label} className="flex min-h-0 flex-1 items-end overflow-hidden border-b border-bone/15">
+                  <motion.div variants={rise} custom={i} className="w-full">
                     <SiteLink
                       href={l.href}
                       onClick={onClose}
-                      onMouseEnter={() => setHover(i)}
-                      onFocus={() => setHover(i)}
-                      className="group flex items-baseline gap-4 py-[1.1vh] transition-opacity duration-500 lg:gap-6"
+                      onMouseEnter={() => point(i)}
+                      onFocus={() => point(i)}
+                      className="group flex items-baseline gap-3 pb-[1.1svh] pt-1 transition-opacity duration-500 md:gap-4 lg:pb-[1.8svh]"
                       style={{ opacity: hover === null || hover === i ? 1 : 0.3 }}
                     >
-                      <span className="w-6 text-[10px] tabular-nums tracking-[0.16em] text-bone/50 lg:text-xs">{pad(i + 1)}</span>
-                      <Roll className="font-display text-[clamp(1.7rem,min(9vw,5.2svh),3.5rem)] leading-[1.08] tracking-[-0.05em] lg:text-[min(4.6vw,7svh)]">
+                      <span className="w-6 shrink-0 text-[10px] tabular-nums tracking-[0.12em] text-bone/50">{pad(i + 1)}</span>
+                      <Roll className="whitespace-nowrap font-display text-[clamp(1.2rem,min(6.4vw,3.3svh),1.8rem)] leading-[1.1] tracking-[-0.04em] md:text-[min(5.4vw,4.2svh)] lg:text-[min(3.2vw,6.6svh)]">
                         {l.label}
                       </Roll>
-                      <span className="ml-auto -translate-x-3 self-center text-xl opacity-0 transition-all duration-500 ease-out-expo group-hover:translate-x-0 group-hover:opacity-100 lg:text-3xl">
+                      <span className="ml-auto -translate-x-3 self-center text-lg opacity-0 transition-all duration-500 ease-out-expo group-hover:translate-x-0 group-hover:opacity-100 lg:text-2xl">
                         →
                       </span>
                     </SiteLink>
@@ -58,10 +77,11 @@ function Menu({ onClose }) {
               ))}
             </ul>
 
-            <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+            {/* Pie del menú: en celular, dirección, redes y botón de reservar centrados */}
+            <div className="mt-6 flex flex-col items-center gap-5 text-center sm:flex-row sm:items-end sm:justify-between sm:text-left">
               <motion.div variants={fade} custom={0} className="text-[11px] uppercase leading-[1.7] tracking-[0.16em] text-bone/60">
                 <p>{footer.address}</p>
-                <p className="mt-2 flex flex-wrap gap-x-5">
+                <p className="mt-2 flex flex-wrap justify-center gap-x-5 sm:justify-start">
                   {footer.follow.map((f) => (
                     <a key={f.label} href={f.href} className="text-bone transition-opacity hover:opacity-60">
                       {f.label}
@@ -84,26 +104,26 @@ function Menu({ onClose }) {
           {/* Foto del enlace señalado */}
           <motion.div variants={fade} custom={-3} className="relative hidden p-8 pl-0 pt-24 lg:block">
             <div className="relative h-full w-full overflow-hidden rounded-[36px] bg-bone/5">
-              <AnimatePresence initial={false}>
+              {layers.map((ly, k) => (
                 <motion.div
-                  key={shown}
+                  key={ly.id}
                   className="absolute inset-0"
-                  style={{ zIndex: 2 }}
-                  initial={{ clipPath: 'inset(100% 0% 0% 0%)' }}
+                  style={{ zIndex: k + 1 }}
+                  initial={ly.id === 0 ? false : { clipPath: 'inset(100% 0% 0% 0%)' }}
                   animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
-                  exit={{ zIndex: 1, opacity: 0.99, transition: { duration: 0.9 } }}
                   transition={{ duration: 0.9, ease: INOUT }}
+                  onAnimationComplete={() => settle(ly.id)}
                 >
                   <motion.div
                     className="h-full w-full"
-                    initial={{ scale: 1.25 }}
+                    initial={ly.id === 0 ? false : { scale: 1.25 }}
                     animate={{ scale: 1 }}
                     transition={{ duration: 1.4, ease: EASE }}
                   >
-                    <Img src={nav[shown].image} alt="" eager sizes="50vw" className="h-full w-full" />
+                    <Img src={nav[ly.idx].image} alt="" eager sizes="50vw" className="h-full w-full" />
                   </motion.div>
                 </motion.div>
-              </AnimatePresence>
+              ))}
               <div className="absolute inset-0 z-10 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
               <div className="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between p-8 text-[11px] uppercase tracking-[0.18em] text-white">
                 <span>{nav[shown].label}</span>

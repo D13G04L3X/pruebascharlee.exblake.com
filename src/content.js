@@ -6,13 +6,16 @@ export const brand = 'The Charlee'
 
 export const nav = [
   // image: foto que acompaña al enlace en el menú a pantalla completa
+  { label: 'Inicio', href: '/', image: img('hero') },
   { label: 'Habitaciones', href: '/habitaciones', image: img('rooms/spice-bedrooms-1') },
   { label: 'Restaurante', href: '/restaurante', image: img('pages/resto-1') },
   { label: 'Rooftop', href: '/rooftop', image: img('pages/envy-1') },
+  { label: 'Eventos', href: '/eventos', image: img('pages/exp-7') },
+  { label: 'Gimnasio', href: '/gimnasio', image: img('pages/exp-6') },
   { label: 'Experiencias', href: '/experiencias', image: img('pages/exp-2') },
   { label: 'Galería', href: '/galeria', image: img('pages/hotel-2') },
   { label: 'El hotel', href: '/hotel', image: img('pages/hotel-1') },
-  { label: 'Contacto', href: '#contacto', image: img('hero') },
+  { label: 'Contacto', href: '/contacto', image: img('pages/hotel-4') },
 ]
 
 export const hero = {

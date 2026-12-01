@@ -3,7 +3,7 @@ import { booking, footer, nav } from '../content'
 import { onlyEnabled } from '../site'
 import { Chevron, EASE, INOUT, Img, Roll, SiteLink } from './ui'
 
-/* Footer en una tarjeta oscura con profundidad:
+/* Footer en una tarjeta oscura con profundidad (en celular, todo centrado):
    1. Bloque superior con foto de fondo: frase, subtítulo y botón de reserva.
    2. Columnas: el hotel (logo, dirección, estado) · Explorar (las páginas del menú) · Síguenos · Legal.
    3. Barra final: © y derechos · crédito a ExBlake · volver arriba.
@@ -37,8 +37,8 @@ function Rev({ children, className = '', wrap = 'overflow-hidden' }) {
 
 const Rule = ({ className = '' }) => <motion.div variants={rule} className={`h-px origin-left bg-bone/15 ${className}`} />
 
-// Páginas del menú (sin "Contacto", que es este mismo footer)
-const pages = onlyEnabled(nav).filter((l) => l.href !== '#contacto')
+// Páginas del menú
+const pages = onlyEnabled(nav)
 
 const icons = {
   Instagram: (
@@ -64,26 +64,52 @@ function ColTitle({ children }) {
   return <Rev className="mb-4 text-[10px] uppercase tracking-[0.2em] text-sage md:mb-5 md:text-[11px]">{children}</Rev>
 }
 
-function LinkList({ title, links }) {
+function LinkList({ title, links, className = '' }) {
+  // Con muchas páginas, la lista se reparte en dos columnas y el título queda centrado
+  // encima de ambas, entre dos líneas, para que se lea como un solo grupo.
+  const two = links.length > 5
   return (
-    <div>
-      <ColTitle>{title}</ColTitle>
-      <ul className="flex flex-col gap-2.5 md:gap-3">
-        {links.map((l) => (
-          <li key={l.label}>
-            <Rev>
-              {l.href === '#' ? (
-                /* Enlace aún sin página: texto (un href="#" baja el puntaje SEO de "enlaces rastreables") */
-                <span className="inline-block text-sm text-bone/60 md:text-[15px]">{l.label}</span>
-              ) : (
-                <SiteLink href={l.href} className="group inline-block text-sm text-bone/85 transition-colors hover:text-white md:text-[15px]">
-                  <Roll>{l.label}</Roll>
-                </SiteLink>
-              )}
-            </Rev>
-          </li>
-        ))}
-      </ul>
+    <div className={className}>
+      {two ? (
+        <div className="w-fit max-md:mx-auto">
+          <Rev className="mb-4 flex items-center gap-3 text-[10px] uppercase tracking-[0.2em] text-sage md:mb-5 md:text-[11px]">
+            <span aria-hidden className="h-px flex-1 bg-sage/40" />
+            {title}
+            <span aria-hidden className="h-px flex-1 bg-sage/40" />
+          </Rev>
+          <ul className="grid grid-flow-col gap-x-10 gap-y-2.5 md:gap-y-3" style={{ gridTemplateRows: `repeat(${Math.ceil(links.length / 2)}, auto)` }}>
+            {links.map((l) => (
+              <li key={l.label}>
+                <Rev>
+                  <SiteLink href={l.href} className="group inline-block whitespace-nowrap text-sm text-bone/85 transition-colors hover:text-white md:text-[15px]">
+                    <Roll>{l.label}</Roll>
+                  </SiteLink>
+                </Rev>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : (
+        <>
+          <ColTitle>{title}</ColTitle>
+          <ul className="flex flex-col gap-2.5 md:gap-3">
+            {links.map((l) => (
+              <li key={l.label}>
+                <Rev>
+                  {l.href === '#' ? (
+                    /* Enlace aún sin página: texto (un href="#" baja el puntaje SEO de "enlaces rastreables") */
+                    <span className="inline-block text-sm text-bone/60 md:text-[15px]">{l.label}</span>
+                  ) : (
+                    <SiteLink href={l.href} className="group inline-block text-sm text-bone/85 transition-colors hover:text-white md:text-[15px]">
+                      <Roll>{l.label}</Roll>
+                    </SiteLink>
+                  )}
+                </Rev>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
     </div>
   )
 }
@@ -108,9 +134,9 @@ export default function Footer() {
             <Img src={footer.image} alt="" className="h-full w-full scale-105 opacity-45" />
             <div className="absolute inset-0 bg-gradient-to-b from-ink/30 via-ink/55 to-ink" />
           </div>
-          <div className="relative flex flex-col gap-8 px-5 pb-14 pt-8 md:px-10 md:pb-14 md:pt-10 lg:flex-row lg:items-end lg:justify-between lg:px-14 lg:pb-16 lg:pt-14">
+          <div className="relative flex flex-col gap-8 px-5 pb-14 pt-8 max-md:items-center max-md:text-center md:px-10 md:pb-14 md:pt-10 lg:flex-row lg:items-end lg:justify-between lg:px-14 lg:pb-16 lg:pt-14">
             <div>
-              <Rev className="mb-5 flex items-center gap-2.5 text-[10px] uppercase tracking-[0.2em] text-bone/70 md:text-[11px]">
+              <Rev className="mb-5 flex items-center gap-2.5 text-[10px] uppercase tracking-[0.2em] text-bone/70 max-md:justify-center md:text-[11px]">
                 <span className="relative flex h-2 w-2 shrink-0">
                   <span aria-hidden className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sage/70" />
                   <span aria-hidden className="relative inline-flex h-2 w-2 rounded-full bg-sage" />
@@ -118,11 +144,11 @@ export default function Footer() {
                 {footer.status}
               </Rev>
               <Rev wrap="overflow-hidden pb-[0.12em]">
-                <h2 className="max-w-[12ch] text-[clamp(2.4rem,11vw,6.5rem)] font-medium leading-[0.95] tracking-[-0.045em] lg:text-[clamp(3rem,6.5vw,6.5rem)]">
+                <h2 className="max-w-[12ch] max-md:mx-auto text-[clamp(2.4rem,11vw,6.5rem)] font-medium leading-[0.95] tracking-[-0.045em] lg:text-[clamp(3rem,6.5vw,6.5rem)]">
                   {footer.tagline}
                 </h2>
               </Rev>
-              <Rev className="mt-4 max-w-md text-base leading-[1.35] text-bone/75 md:mt-5 md:text-lg">{footer.sub}</Rev>
+              <Rev className="mt-4 max-w-md max-md:mx-auto text-base leading-[1.35] text-bone/75 md:mt-5 md:text-lg">{footer.sub}</Rev>
             </div>
             {/* Margen interno amplio: el halo y la sombra del botón no se cortan (antes se recortaban en celular) */}
             <Rev wrap="-m-12 overflow-hidden p-12 lg:-m-14 lg:mb-8 lg:p-14">
@@ -142,9 +168,9 @@ export default function Footer() {
         {/* 2 · Columnas */}
         <div className="relative px-5 md:px-10 lg:px-14">
           <Rule />
-          <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-10 md:py-14 lg:grid-cols-[1.4fr_1fr_1fr_1.1fr] lg:gap-10">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-10 max-md:grid-cols-1 max-md:text-center md:py-14 lg:grid-cols-[1.3fr_1.5fr_0.9fr_1.1fr] lg:gap-10">
             {/* El hotel */}
-            <div className="col-span-2 lg:col-span-1">
+            <div className="col-span-2 max-md:col-span-1 lg:col-span-1">
               <Rev>
                 <SiteLink href="/" className="inline-block" aria-label="The Charlee, inicio">
                   <img
@@ -154,15 +180,16 @@ export default function Footer() {
                   />
                 </SiteLink>
               </Rev>
-              <Rev className="mt-5 max-w-[16rem] text-sm leading-[1.5] text-bone/65">{footer.address}</Rev>
+              <Rev className="mt-5 max-w-[16rem] text-sm leading-[1.5] text-bone/65 max-md:mx-auto">{footer.address}</Rev>
             </div>
 
-            <LinkList title="Explorar" links={pages} />
+            <LinkList title="Explorar" links={pages} className={pages.length > 5 ? 'col-span-2 max-md:col-span-1 lg:col-span-1' : ''} />
 
             {/* Redes sociales */}
             <div>
               <ColTitle>Síguenos</ColTitle>
-              <ul className="flex flex-col gap-2.5 md:gap-3">
+              {/* En celular: bloque centrado, pero los íconos alineados entre sí */}
+              <ul className="flex flex-col gap-2.5 max-md:mx-auto max-md:w-fit max-md:items-start md:gap-3">
                 {footer.follow.map((f) => {
                   // Mientras la red no tenga enlace real ("#"), se muestra como texto y no como enlace roto
                   const Tag = f.href === '#' ? 'span' : 'a'
@@ -186,14 +213,14 @@ export default function Footer() {
               </ul>
             </div>
 
-            <div className="col-span-2 sm:col-span-1">
+            <div className="col-span-2 max-md:col-span-1 sm:col-span-1">
               <LinkList title="Legal" links={footer.legal} />
             </div>
           </div>
 
           {/* 3 · Barra final */}
           <Rule />
-          <div className="relative z-10 flex flex-col gap-5 py-6 text-[11px] uppercase tracking-[0.14em] text-bone/55 md:flex-row md:items-center md:justify-between md:py-8">
+          <div className="relative z-10 flex flex-col gap-5 py-6 text-[11px] uppercase tracking-[0.14em] text-bone/55 max-md:items-center max-md:text-center md:flex-row md:items-center md:justify-between md:py-8">
             <Rev>
               © {year} The Charlee. {footer.rights}
             </Rev>

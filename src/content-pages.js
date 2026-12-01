@@ -395,3 +395,223 @@ export const galleryPage = {
     g('pages/hotel-7', 'Salón del hotel', 'Hotel'),
   ],
 }
+
+// /eventos
+// Contenido DE EJEMPLO (inventado para el diseño): capacidades, horarios y paquetes deben
+// confirmarse con el hotel antes de publicar. Fotos temporales.
+export const eventsPage = {
+  hero: {
+    eyebrow: 'Eventos en The Charlee',
+    title: ['Eventos que', 'se recuerdan.'],
+    text: 'Del desayuno de trabajo a la fiesta en el último piso: **cuatro espacios**, una cocina de autor y un equipo que ==se encarga de todo==.',
+    ctas: [
+      { label: 'Cotizar mi evento', href: '#cotizar' },
+      { label: 'Ver los espacios', href: '#espacios' },
+    ],
+    // Fotos del carrusel de fondo (cambian solas); el texto aparece como nombre de la foto
+    images: [pg('exp-7', 'Mezzanine'), pg('envy-9', 'Envy Rooftop'), pg('resto-1', 'Real Eatery'), pg('hotel-7', 'Salón Lleras')],
+    stats: [
+      { value: '4', label: 'Espacios' },
+      { value: '180', label: 'Invitados máx.' },
+      { value: '+300', label: 'Eventos al año' },
+    ],
+  },
+  spaces: {
+    eyebrow: 'Espacios',
+    title: ['Cuatro ambientes,', 'un mismo hotel.'],
+    layouts: ['Auditorio', 'Escuela', 'Banquete', 'Cóctel'],
+    items: [
+      {
+        name: 'Mezzanine',
+        floor: 'Piso 2',
+        size: '120 m²',
+        text: 'Luz natural, techos altos y montaje flexible: el espacio favorito para **conferencias, talleres y cenas de empresa**.',
+        capacity: [80, 50, 60, 100],
+        image: img('pages/exp-7'),
+      },
+      {
+        name: 'Salón Lleras',
+        floor: 'Piso 1',
+        size: '70 m²',
+        text: 'Privado y silencioso, con pantalla, sonido y **videoconferencia**. Ideal para **juntas directivas** y capacitaciones.',
+        capacity: [40, 24, 30, 50],
+        image: img('pages/hotel-7'),
+      },
+      {
+        name: 'Real Eatery',
+        floor: 'Piso 1',
+        size: '160 m²',
+        text: 'El restaurante completo para ti: **cenas privadas**, desayunos de trabajo y celebraciones con ==menú de autor==.',
+        capacity: [null, null, 90, 140],
+        image: img('pages/resto-1'),
+      },
+      {
+        name: 'Envy Rooftop',
+        floor: 'Último piso',
+        size: '240 m²',
+        text: 'Piscina, DJ y la ciudad de fondo. El lugar para **lanzamientos, fiestas y cócteles** al atardecer.',
+        capacity: [null, null, 80, 180],
+        image: img('pages/envy-9'),
+      },
+    ],
+  },
+  timeline: {
+    eyebrow: 'Una noche en The Charlee',
+    title: ['Así se vive', 'un evento aquí.'],
+    items: [
+      { time: '18:00', title: 'Llegada', text: 'Recibimos a tus invitados con **coctel de bienvenida** en el lobby.' },
+      { time: '19:00', title: 'Lo importante', text: 'Presentación, brindis o discurso con **sonido y pantallas** listos.' },
+      { time: '20:00', title: 'La cena', text: 'Menú de **Real Eatery** en tres tiempos, servido a la mesa.' },
+      { time: '22:00', title: 'Arriba', text: 'La fiesta sube a **Envy Rooftop**: DJ, barra abierta y la ciudad encendida.' },
+    ],
+  },
+  packages: {
+    eyebrow: 'Paquetes',
+    title: ['Elige un punto', 'de partida.'],
+    note: 'Todos los paquetes se ajustan a tu evento. Precios según fecha y número de invitados.',
+    items: [
+      {
+        name: 'Reunión ejecutiva',
+        for: 'De 10 a 40 personas',
+        items: ['Salón por 4 u 8 horas', 'Café de la mañana y de la tarde', 'Almuerzo de Real Eatery', 'Pantalla, sonido y videoconferencia'],
+      },
+      {
+        name: 'Celebración',
+        for: 'De 20 a 90 personas',
+        featured: true,
+        items: ['Espacio privado por 5 horas', 'Coctel de bienvenida', 'Cena de tres tiempos', 'Torta y decoración base', 'Coordinador del evento'],
+      },
+      {
+        name: 'Gran evento',
+        for: 'Hasta 180 personas',
+        items: ['Mezzanine + Envy Rooftop', 'Barra abierta y estaciones de comida', 'DJ y luces', 'Tarifas especiales de habitaciones'],
+      },
+    ],
+  },
+  faq: {
+    eyebrow: 'Preguntas frecuentes',
+    title: ['Lo que', 'nos preguntan.'],
+    items: [
+      { q: '¿Con cuánta anticipación debo reservar?', a: 'Recomendamos **de 4 a 8 semanas** para eventos grandes. Para reuniones pequeñas, muchas veces podemos con **una semana**.' },
+      { q: '¿Puedo traer mi propia decoración o proveedores?', a: 'Sí. Coordinamos con tus proveedores los **horarios de montaje y desmontaje** para que todo fluya.' },
+      { q: '¿Tienen menús para dietas especiales?', a: 'Nuestra cocina prepara opciones **vegetarianas, veganas y sin gluten**. Cuéntanos al cotizar.' },
+      { q: '¿Hay tarifas de habitación para los invitados?', a: 'Sí. Los eventos tienen **tarifas preferenciales** para las habitaciones del hotel según disponibilidad.' },
+      { q: '¿Cómo es el pago?', a: 'Se confirma con un **anticipo del 50 %** y el saldo se paga antes del evento.' },
+    ],
+  },
+  cta: {
+    eyebrow: 'Eventos',
+    aside: 'Te respondemos en 24 horas',
+    title: 'Cuéntanos tu idea.',
+    marquee: 'Eventos en The Charlee',
+    button: { label: 'Cotizar ahora', href: '#contacto' },
+    foot: 'Parque Lleras, Medellín',
+  },
+}
+
+// /gimnasio
+// Contenido DE EJEMPLO (inventado para el diseño): horarios, clases y cifras deben
+// confirmarse con el hotel antes de publicar. Fotos temporales.
+export const gymPage = {
+  hero: {
+    eyebrow: 'Wellness en The Charlee',
+    title: 'Gimnasio',
+    text: 'Tu rutina **no se toma vacaciones**. Entrena con luz natural y termina el día en el ==hidromasaje al aire libre==.',
+    image: pg('exp-6', 'Gimnasio de The Charlee'),
+    hours: { open: 5, close: 23, label: '5:00 a 23:00, todos los días' },
+    ctas: [
+      { label: 'Ver clases', href: '#clases' },
+      { label: 'Reservar entrenador', href: '#reservar' },
+    ],
+  },
+  stats: [
+    { value: 140, label: 'm² de gimnasio' },
+    { value: 24, label: 'Equipos' },
+    { value: 12, label: 'Clases por semana' },
+    { value: 18, label: 'Horas abierto al día' },
+  ],
+  // Frase grande: las palabras entre *asteriscos* se pintan en salvia
+  manifesto: {
+    eyebrow: 'Nuestra filosofía',
+    text: 'Entrena con *luz* natural, recupérate con la *ciudad* de fondo y sal a vivir *Medellín* con toda la energía.',
+  },
+  schedule: {
+    eyebrow: 'Clases de la semana',
+    title: ['Entrena con', 'alguien al lado.'],
+    note: 'Clases sin costo para huéspedes. Cupos limitados: resérvalas en recepción.',
+    days: [
+      { day: 'Lun', classes: [['6:30', 'Funcional', '45 min', 'Media'], ['18:30', 'Movilidad', '40 min', 'Suave']] },
+      { day: 'Mar', classes: [['6:30', 'HIIT', '30 min', 'Alta'], ['19:00', 'Yoga', '60 min', 'Suave']] },
+      { day: 'Mié', classes: [['6:30', 'Fuerza', '50 min', 'Media'], ['18:30', 'Core', '30 min', 'Media']] },
+      { day: 'Jue', classes: [['6:30', 'HIIT', '30 min', 'Alta'], ['19:00', 'Yoga', '60 min', 'Suave']] },
+      { day: 'Vie', classes: [['6:30', 'Funcional', '45 min', 'Media'], ['17:30', 'Estiramiento', '30 min', 'Suave']] },
+      { day: 'Sáb', classes: [['8:00', 'Yoga en el rooftop', '60 min', 'Suave']] },
+      { day: 'Dom', classes: [['8:00', 'Movilidad', '40 min', 'Suave']] },
+    ],
+  },
+  ritual: {
+    eyebrow: 'Ritual de recuperación',
+    title: ['Después de entrenar,', 'lo mejor.'],
+    steps: [
+      { title: 'Entrena', text: 'Cardio, fuerza o clase guiada.', time: '45 min' },
+      { title: 'Vapor', text: 'Abre los poros y suelta el cuerpo.', time: '10 min' },
+      { title: 'Hidromasaje', text: 'Al aire libre, con vista a la ciudad.', time: '15 min' },
+      { title: 'Masaje', text: 'Relajante o de tejido profundo en el spa.', time: '60 min' },
+    ],
+    image: pg('exp-2', 'Spa y masajes'),
+  },
+  equipment: {
+    eyebrow: 'En el gimnasio',
+    title: 'Lo que encuentras',
+    items: [
+      '**Caminadoras** y elípticas con pantalla',
+      '**Bicicletas** de spinning',
+      'Remo de **aire**',
+      'Rack de **sentadillas** y barras olímpicas',
+      'Mancuernas de **2 a 40 kg**',
+      'Zona de **estiramiento** y tapetes',
+      'Baño de **vapor**',
+      '**Hidromasaje** al aire libre',
+    ],
+  },
+  access: {
+    eyebrow: 'Acceso',
+    title: ['Para huéspedes', 'y visitantes.'],
+    items: [
+      { name: 'Huéspedes', value: 'Incluido', text: 'Gimnasio, clases, vapor e hidromasaje durante toda tu estadía.', items: ['Toallas y agua', 'Clases con reserva', 'Lockers'] },
+      { name: 'Pase día', value: 'Visitantes', text: 'Ven a entrenar aunque no te hospedes: un día completo de acceso.', items: ['Gimnasio y vapor', 'Hidromasaje', 'Café en Real Eatery'], featured: true },
+      { name: 'Entrenador personal', value: 'Por sesión', text: 'Un plan a tu medida con nuestro entrenador, en el gimnasio o en el rooftop.', items: ['Evaluación inicial', 'Sesiones de 60 min', 'Plan para llevar'] },
+    ],
+  },
+  cta: {
+    eyebrow: 'Wellness',
+    aside: 'Abierto de 5:00 a 23:00',
+    title: 'Reserva tu entrenamiento.',
+    marquee: 'Gimnasio The Charlee',
+    button: { label: 'Reservar entrenador', href: '#contacto' },
+    foot: 'Parque Lleras, Medellín',
+  },
+}
+
+// /contacto
+// Teléfono, correo y dirección son los que ya usa el sitio.
+// El formulario arma un mensaje de WhatsApp con los datos (no necesita servidor).
+export const contactPage = {
+  eyebrow: 'Contacto',
+  title: ['Hablemos.'],
+  text: 'Reservas, eventos, una mesa en Real Eatery o cualquier pregunta: **te respondemos el mismo día**.',
+  whatsapp: '573162445492', // solo dígitos, con indicativo
+  channels: [
+    { label: 'WhatsApp', value: '+57 316 2445492', href: 'https://wa.me/573162445492' },
+    { label: 'Teléfono', value: '+57 316 2445492', href: 'tel:+573162445492' },
+    { label: 'Correo', value: 'info@thecharlee.com', href: 'mailto:info@thecharlee.com' },
+  ],
+  address: 'Calle 9A #37-16, El Poblado',
+  maps: 'https://www.google.com/maps/search/?api=1&query=The+Charlee+Hotel+Calle+9A+37-16+Medellin',
+  form: {
+    eyebrow: 'Escríbenos',
+    title: 'Cuéntanos qué necesitas.',
+    topics: ['Habitación', 'Restaurante', 'Evento', 'Otro'],
+    note: 'Se abre WhatsApp con tu mensaje listo.',
+  },
+}

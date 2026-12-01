@@ -553,3 +553,34 @@ export function Pill({ href, children, dark = false, className = '' }) {
     </SiteLink>
   )
 }
+
+/* Lista numerada en dos columnas con título al lado (p. ej. "Lo que encuentras"). */
+export function Checklist({ dark = false, id, eyebrow, title, items }) {
+  return (
+    <Band dark={dark} id={id} className="px-6 pb-24 md:px-10 lg:pb-36">
+      <div className="grid grid-cols-12 gap-x-6 gap-y-8">
+        <div className="col-span-12 lg:col-span-4">
+          <span className="label tracking-[0.24em] lg:text-xs">{eyebrow}</span>
+          <FadeUp as="h2" className={`mt-5 text-[clamp(2rem,8.5vw,3.25rem)] font-medium leading-[1] tracking-[-0.05em] lg:text-[3.6vw] ${dark ? '' : 'text-sage-deep'}`}>
+            {title}
+          </FadeUp>
+        </div>
+        <ul className="col-span-12 grid grid-cols-1 sm:grid-cols-2 sm:gap-x-8 lg:col-span-7 lg:col-start-6">
+          {items.map((a, i) => (
+            <FadeUp
+              as="li"
+              key={a}
+              delay={(i % 2) * 0.06 + Math.floor(i / 2) * 0.05}
+              className={`flex items-baseline gap-4 border-t py-4 text-base tracking-[-0.02em] lg:text-xl ${line(dark)}`}
+            >
+              <span className={`text-[10px] tabular-nums tracking-[0.16em] ${soft(dark)}`}>{pad(i + 1)}</span>
+              <span>
+                <Rich text={a} />
+              </span>
+            </FadeUp>
+          ))}
+        </ul>
+      </div>
+    </Band>
+  )
+}
