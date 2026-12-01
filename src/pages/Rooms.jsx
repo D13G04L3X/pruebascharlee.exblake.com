@@ -127,7 +127,7 @@ export default function Rooms({ ready }) {
           transition={{ duration: 1, ease: EASE, delay: 0.7 }}
         >
           <span className="text-[11px] uppercase tracking-[0.18em]">
-            {pad(rooms.length)} habitaciones · Desliza ↓
+            {pad(rooms.length)} habitaciones. Desliza ↓
           </span>
         </motion.div>
       </header>

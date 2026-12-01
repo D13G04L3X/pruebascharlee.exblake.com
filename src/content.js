@@ -142,7 +142,7 @@ export const footer = {
     { label: 'Facebook', href: '#' },
     { label: 'TikTok', href: '#' },
   ],
-  address: 'Calle 9A #37-16 · El Poblado, Medellín',
+  address: 'Calle 9A #37-16, El Poblado, Medellín',
   status: 'Reservas abiertas',
   image: img('rooftop'), // foto de fondo del bloque superior del footer
   // Reemplaza los "#" por las páginas legales reales
@@ -161,7 +161,7 @@ export const footer = {
 export const booking = { label: 'Reservar ahora', href: '#contacto' }
 
 export const roomsPage = {
-  eyebrow: 'Hotel The Charlee · El Poblado, Medellín',
+  eyebrow: 'Hotel The Charlee, El Poblado, Medellín',
   title: ['Habitaciones'],
   cta: 'Ver habitación',
   // Carrusel al final de cada habitación
@@ -219,7 +219,7 @@ const room = (slug, video, count, data) => ({
 // Características extra de cada habitación (lo que antes solo estaba escrito en el párrafo).
 // Se muestran en la ficha, debajo de Tamaño / Huéspedes / Camas / Baño.
 const BALCON = { label: 'Balcón', value: 'Privado' }
-const UBICACION = { label: 'Ubicación', value: 'El Poblado · Provenza' }
+const UBICACION = { label: 'Ubicación', value: 'El Poblado, Provenza' }
 
 // En las descripciones: **texto** = negrita · ==texto== = frase destacada (subrayado salvia)
 const specs = (size, beds) => [

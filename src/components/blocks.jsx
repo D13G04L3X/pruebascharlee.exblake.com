@@ -168,7 +168,7 @@ export function Bento({ id, eyebrow, title, images }) {
   const n = images.length
   return (
     <section id={id} className="relative z-20 bg-bone px-6 py-24 text-ink md:px-10 lg:py-36">
-      <Heading eyebrow={`${eyebrow} — ${pad(n)}`} title={title} className="mb-10 lg:mb-16">
+      <Heading eyebrow={`${eyebrow} (${pad(n)})`} title={title} className="mb-10 lg:mb-16">
         <FadeUp as="p" className="max-w-xs text-sm leading-[1.5] text-ink/70 lg:text-base">
           Toca una foto para verla en grande.
         </FadeUp>
@@ -301,7 +301,7 @@ export function Strip({ dark = false, id, eyebrow, title, images }) {
           <motion.div ref={track} style={{ x }} className="flex w-max items-start gap-4 px-6 will-change-transform md:gap-6 md:px-10">
             <div className="flex h-[calc(var(--ah)*58)] w-[78vw] shrink-0 flex-col justify-between pr-4 md:w-[40vw] lg:w-[34vw]">
               <span className="label tracking-[0.24em] lg:text-xs">
-                {eyebrow} — {pad(n)}
+                {eyebrow} ({pad(n)})
               </span>
               <div>
                 <h2 className="text-[clamp(2rem,8.5vw,3.5rem)] font-medium leading-[1] tracking-[-0.05em] lg:text-[4.6vw]">
@@ -309,7 +309,7 @@ export function Strip({ dark = false, id, eyebrow, title, images }) {
                   <br />
                   {title[1]}
                 </h2>
-                <p className={`mt-5 text-[11px] uppercase tracking-[0.18em] ${soft(dark)}`}>Desliza · toca una foto para ampliarla</p>
+                <p className={`mt-5 text-[11px] uppercase tracking-[0.18em] ${soft(dark)}`}>Desliza y toca una foto para ampliarla</p>
               </div>
             </div>
             {images.map((im, i) => (
@@ -354,7 +354,7 @@ export function CtaPanel({ dark = false, id = 'reservar', eyebrow, aside, title,
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'start start'] })
   const scale = useTransform(scrollYProgress, [0, 1], [0.88, 1])
-  const text = `${marquee} — `
+  const text = `${marquee}\u2003\u2003` // separación con espacio (sin guiones)
   return (
     <section id={id} ref={ref} className={`relative z-20 h-[calc(100svh-var(--nav-h))] w-full p-3 md:p-5 lg:p-8 ${tone(dark)}`}>
       <motion.div

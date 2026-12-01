@@ -115,7 +115,7 @@ function HotelHero({ ready, image, eyebrow, title, ctas, meta, tagline }) {
         <div className="absolute inset-x-0 bottom-0 top-(--nav-h) z-20 flex flex-col items-center justify-center px-6 pb-6 text-center md:px-10">
           <motion.p className="label tracking-[0.24em] text-ink/70 lg:text-xs" style={{ opacity: uiOpacity }}>
             <motion.span className="inline-block" {...enter(0.15)}>
-              {eyebrow} · {brand}
+              {eyebrow} {brand}
             </motion.span>
           </motion.p>
 
@@ -198,7 +198,7 @@ function Corners({ id, eyebrow, title, images }) {
   return (
     <Band id={id} className="px-6 pb-28 pt-24 md:px-10 lg:pb-40 lg:pt-36">
       <div className="mb-10 flex flex-col gap-6 lg:mb-16 lg:flex-row lg:items-end lg:justify-between">
-        <Heading eyebrow={`${eyebrow} — ${pad(n)}`} title={title} />
+        <Heading eyebrow={`${eyebrow} (${pad(n)})`} title={title} />
         <FadeUp as="p" className="max-w-xs text-sm leading-[1.5] text-ink/70 lg:text-base">
           Arte, materiales y luz natural en cada rincón. Recorre las fotos y toca una para verla en grande.
         </FadeUp>
@@ -487,7 +487,7 @@ export default function About({ ready }) {
       <Corners id="edificio" {...strip} />
       <Explore data={links} />
       <Footer />
-      <BookBar title={brand} detail='Parque Lleras · El Poblado' />
+      <BookBar title={brand} detail='Parque Lleras, El Poblado' />
     </main>
   )
 }

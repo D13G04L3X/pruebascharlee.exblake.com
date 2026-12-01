@@ -100,7 +100,7 @@ export default function Experiences({ ready }) {
       <Band id="experiencias" className="px-6 pb-24 pt-4 md:px-10 lg:pb-36">
         <Heading eyebrow={list.eyebrow} title={list.title} className="mb-12 lg:mb-20">
           <span className="text-[11px] uppercase tracking-[0.18em] text-ink/60">
-            {pad(list.items.length)} experiencias · toca para abrir
+            {pad(list.items.length)} experiencias, toca para abrir
           </span>
         </Heading>
         <ul className="border-t border-ink/20">

@@ -135,9 +135,9 @@ export default function Gallery({ ready }) {
         eyebrow="Mejor en persona"
         aside={`${pad(items.length)} fotos`}
         title="Ven a verlo tú."
-        marquee="The Charlee — Reservar ahora"
+        marquee="Reservar ahora en The Charlee"
         button={{ label: 'Ver habitaciones', href: '/habitaciones' }}
-        foot="Parque Lleras · Medellín"
+        foot="Parque Lleras, Medellín"
       />
       <Footer />
 

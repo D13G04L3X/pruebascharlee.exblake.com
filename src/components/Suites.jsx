@@ -174,7 +174,7 @@ function Rooms() {
                   {it.text}
                 </Piece>
                 <Piece state={state} delay={base + 0.18} as="p" className="text-[10px] uppercase leading-[1.6] tracking-[0.16em] opacity-70">
-                  {it.tags.join(' · ')}
+                  {it.tags.join(', ')}
                 </Piece>
                 <Piece state={state} delay={base + 0.24}>
                   <SiteLink href={cards.link.href} className="group inline-flex items-center gap-3 text-xs uppercase tracking-[0.12em]">

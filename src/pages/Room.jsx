@@ -255,14 +255,14 @@ function RoomGalleryDesktop({ room }) {
           <motion.div style={{ opacity: introOpacity, y: introY }}>
             <motion.div ref={track} style={{ x }} className="flex w-max items-start gap-4 px-6 will-change-transform md:gap-6 md:px-10">
               <div className="flex h-[calc(var(--ah)*58)] w-[78vw] shrink-0 flex-col justify-between pr-4 md:w-[40vw] lg:w-[34vw]">
-                <span className="label tracking-[0.24em] lg:text-xs">Galería — {pad(n)}</span>
+                <span className="label tracking-[0.24em] lg:text-xs">Galería ({pad(n)})</span>
                 <div>
                   <h2 className="text-[clamp(2rem,8.5vw,3.5rem)] text-sage-deep font-medium leading-[1] tracking-[-0.05em] lg:text-[4.6vw]">
                     Dentro de
                     <br />
                     {room.name}.
                   </h2>
-                  <p className="mt-5 text-[11px] uppercase tracking-[0.18em] text-ink/60">Desliza · toca una foto para ampliarla</p>
+                  <p className="mt-5 text-[11px] uppercase tracking-[0.18em] text-ink/60">Desliza y toca una foto para ampliarla</p>
                 </div>
               </div>
               {room.images.map((im, i) => (
@@ -392,7 +392,7 @@ function RoomGalleryMobile({ room }) {
       <div className="relative z-40 overflow-hidden pb-24 pt-20">
         <div className="flex items-end justify-between gap-6 px-6 md:px-10">
           <div>
-            <span className="label tracking-[0.24em]">Galería — {pad(n)}</span>
+            <span className="label tracking-[0.24em]">Galería ({pad(n)})</span>
             <FadeUp as="h2" className="mt-5 text-[clamp(2.1rem,9.5vw,4rem)] text-sage-deep font-medium leading-[0.98] tracking-[-0.05em]">
               Dentro de
               <br />
@@ -438,7 +438,7 @@ function RoomGalleryMobile({ room }) {
           <div className="relative h-px w-full bg-ink/20">
             <motion.div style={{ scaleX: progress }} className="absolute inset-0 origin-left bg-ink" />
           </div>
-          <p className="mt-3 text-[10px] uppercase tracking-[0.18em] text-ink/50">Desliza · toca una foto para ampliarla</p>
+          <p className="mt-3 text-[10px] uppercase tracking-[0.18em] text-ink/50">Desliza y toca una foto para ampliarla</p>
         </div>
       </div>
 
@@ -587,7 +587,7 @@ function RoomBook({ room, innerRef }) {
   // Termina de crecer justo cuando su borde superior llega bajo el header (no detrás de él)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'start 64px'] })
   const scale = useTransform(scrollYProgress, [0, 1], [0.88, 1])
-  const line = `${booking.label} — ${room.name} — `
+  const line = `${booking.label}: ${room.name}\u2003\u2003`
 
   return (
     <section id="reservar" ref={(el) => ((ref.current = el), innerRef && (innerRef.current = el))} className="relative z-20 h-[calc(100svh-var(--nav-h))] w-full bg-bone p-3 md:p-5 lg:p-8">
@@ -597,7 +597,7 @@ function RoomBook({ room, innerRef }) {
       >
         <div className="relative z-10 flex items-start justify-between gap-6 pt-8 text-[11px] uppercase tracking-[0.18em] lg:pt-4">
           <span />
-          <span className="text-right text-white/60">{room.meta.slice(0, 2).join(' · ')}</span>
+          <span className="text-right text-white/60">{room.meta.slice(0, 2).join(', ')}</span>
         </div>
 
         {/* Marquee de fondo */}
@@ -634,7 +634,7 @@ function RoomBook({ room, innerRef }) {
 
         <div className="relative z-10 flex items-end justify-between gap-6 text-[11px] uppercase tracking-[0.18em]">
           <span>{brand}</span>
-          <span className="text-right text-white/60">El Poblado · Medellín</span>
+          <span className="text-right text-white/60">El Poblado, Medellín</span>
         </div>
       </motion.div>
     </section>
@@ -855,7 +855,7 @@ export default function Room({ slug, ready }) {
       <RoomBook room={room} innerRef={bookRef} />
       <OtherRooms current={room} />
       <Footer />
-      <BookBar title={room.name} detail={`${room.meta[0]} · ${room.meta[1]}`} />
+      <BookBar title={room.name} detail={`${room.meta[0]}, ${room.meta[1]}`} />
     </main>
   )
 }

@@ -12,18 +12,18 @@ export const restaurant = {
     layout: 'cabecera', // portada con el nombre centrado sobre el video (ver MastheadHero)
     image: img('pages/resto-1'),
     video: '/videos/restaurante.mp4',
-    eyebrow: 'Restaurante · The Charlee',
+    eyebrow: 'Restaurante en The Charlee',
     title: ['Real', 'Eatery.'],
     ctas: [
       { label: 'Reservar una mesa', href: '#contacto' },
       { label: 'Ver el menú', href: '#carta' },
     ],
-    meta: ['Cocina de origen', 'Desayuno · Almuerzo · Cena', 'Piso 1', 'Abierto al público'],
+    meta: ['Cocina de origen', 'Desayuno, almuerzo y cena', 'Piso 1', 'Abierto al público'],
     tagline: ['Producto local, fuego lento', 'y una mesa sin afán.'],
   },
   // Textos oficiales de Real Eatery (tomados del sitio actual)
   statement: {
-    eyebrow: 'Real Eatery · Una gran experiencia',
+    eyebrow: 'Real Eatery, una gran experiencia',
     text: 'REAL es un verdadero destino culinario en el corazón de El Poblado.',
     body: [
       'Nuestra ==cocina internacional con esencia local== es el principal pilar de las recetas, donde los sabores del mundo se fusionan con **ingredientes frescos y autóctonos de Colombia**.',
@@ -94,15 +94,15 @@ export const restaurant = {
     ],
   },
   // Sin bloque final de reserva: la barra flotante (bookBar) lleva a reservar
-  bookBar: { title: 'Real Eatery', detail: 'El Poblado · Medellín' },
+  bookBar: { title: 'Real Eatery', detail: 'El Poblado, Medellín' },
   cta: {
     panel: false,
     eyebrow: 'Tu mesa',
-    aside: 'Piso 1 · Abierto al público',
+    aside: 'Piso 1, abierto al público',
     title: 'Tu mesa te espera.',
-    marquee: 'Reservar mesa — Real Eatery',
+    marquee: 'Reservar mesa en Real Eatery',
     button: { label: 'Reservar mesa', href: '#contacto' },
-    foot: 'Parque Lleras · Medellín',
+    foot: 'Parque Lleras, Medellín',
   },
 }
 
@@ -170,11 +170,11 @@ export const envy = {
   },
   cta: {
     eyebrow: 'Tu noche',
-    aside: 'Último piso · Vista 360°',
+    aside: 'Último piso, vista 360°',
     title: 'Nos vemos arriba.',
-    marquee: 'Envy Rooftop — Reservar',
+    marquee: 'Reservar en Envy Rooftop',
     button: { label: 'Reservar en Envy', href: '#contacto' },
-    foot: 'Parque Lleras · Medellín',
+    foot: 'Parque Lleras, Medellín',
   },
 }
 
@@ -259,9 +259,9 @@ export const experiences = {
     eyebrow: 'Concierge',
     aside: 'Todos los días',
     title: 'Diseñemos tu estadía.',
-    marquee: 'Experiencias — The Charlee',
+    marquee: 'Experiencias en The Charlee',
     button: { label: 'Escribir a concierge', href: '#contacto' },
-    foot: 'Parque Lleras · Medellín',
+    foot: 'Parque Lleras, Medellín',
   },
 }
 
@@ -325,7 +325,7 @@ export const aboutPage = {
     title: ['En el centro', 'de todo.'],
     text: '**Restaurantes, galerías, cafés y vida nocturna** ==a pasos de la puerta==. Y el resto de la ciudad, muy cerca.',
     image: pg('envy-7', 'Medellín desde el hotel'),
-    address: 'Calle 9A #37-16 · El Poblado, Medellín',
+    address: 'Calle 9A #37-16, El Poblado, Medellín',
     items: [
       { name: 'Parque Lleras', value: 'En la puerta' },
       { name: 'Provenza', value: '5 min a pie' },

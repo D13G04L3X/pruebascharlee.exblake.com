@@ -8,7 +8,7 @@ import { plain } from './components/ui'
 
 const SITE = 'The Charlee Hotel'
 const DEFAULT = {
-  title: 'The Charlee Hotel — Hotel boutique en El Poblado, Medellín',
+  title: 'The Charlee Hotel | Hotel boutique en El Poblado, Medellín',
   description:
     'The Charlee, hotel de diseño frente al Parque Lleras en El Poblado, Medellín: habitaciones con balcón, Real Eatery, Envy Rooftop y experiencias únicas.',
   image: '/_img/hero-1600.webp',
@@ -22,13 +22,13 @@ const PAGES = {
     image: '/_img/rooms/spice-bedrooms-1-1600.webp',
   },
   '/restaurante': {
-    title: `Real Eatery — Restaurante en El Poblado | ${SITE}`,
+    title: `Real Eatery, restaurante en El Poblado | ${SITE}`,
     description:
       'Real Eatery: cocina internacional con esencia local, desayunos, almuerzos y cenas, cocteles de autor y música en vivo en el corazón de El Poblado, Medellín.',
     image: '/_img/pages/resto-1-1600.webp',
   },
   '/rooftop': {
-    title: `Envy Rooftop — Bar en la terraza | ${SITE}`,
+    title: `Envy Rooftop, bar en la terraza | ${SITE}`,
     description: 'Envy Rooftop: piscina, cocteles y la mejor vista de El Poblado en la terraza de The Charlee, Medellín.',
     image: '/_img/pages/envy-1-1600.webp',
   },
@@ -42,7 +42,7 @@ const PAGES = {
     description: 'Fotos de las habitaciones, el restaurante, el rooftop y los espacios de The Charlee Hotel en Medellín.',
   },
   '/hotel': {
-    title: `El hotel — Arte, diseño y hospitalidad | ${SITE}`,
+    title: `El hotel: arte, diseño y hospitalidad | ${SITE}`,
     description:
       'Conoce The Charlee: hotel boutique de arte y diseño frente al Parque Lleras, en El Poblado, Medellín. Historia, servicios y ubicación.',
     image: '/_img/pages/hotel-1-1600.webp',
@@ -55,7 +55,7 @@ function metaFor(pathname) {
     const r = rooms.find((x) => x.slug === room[1])
     if (r) {
       return {
-        title: `${r.name} — ${r.specs[0].value} | ${SITE}`,
+        title: `Habitación ${r.name}, ${r.specs[0].value} | ${SITE}`,
         description: plain(r.description || r.tagline.join(' ')).slice(0, 158).replace(/\s+\S*$/, '') + '…',
         image: r.images[0].src.replace(/^\/images\//, '/_img/').replace(/\.[^.]+$/, '-1600.webp'),
       }
