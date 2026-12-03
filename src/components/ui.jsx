@@ -258,6 +258,23 @@ export function Chevron({ dir = 1 }) {
 // Anclas que existen en todas las páginas
 const EVERYWHERE = ['#top', '#contacto']
 
+/* Lleva a un ancla de la página con un scroll animado (rápido al inicio, frena al llegar)
+   y la deja justo bajo el header. Devuelve false si el ancla no existe aquí. */
+export function scrollToAnchor(href) {
+  const el = href.length > 1 && document.querySelector(href)
+  if (!el) return false
+  const nav = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 0
+  const y = el.getBoundingClientRect().top + window.scrollY - (href === '#top' ? 0 : nav)
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (window.lenis && !reduce) {
+    window.lenis.scrollTo(y, { duration: 1.3, easing: (t) => 1 - Math.pow(1 - t, 4), force: true })
+  } else {
+    window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' })
+  }
+  if (history.replaceState) history.replaceState(null, '', href)
+  return true
+}
+
 /* Enlace del sitio: rutas internas con el router; las anclas (#hotel…) llevan
    a la página de inicio cuando se está en otra página. */
 export function SiteLink({ href, children, onClick, ...rest }) {
@@ -270,16 +287,28 @@ export function SiteLink({ href, children, onClick, ...rest }) {
       <Link
         to={`/${href}`}
         onClick={(e) => {
-          if (document.querySelector(href)) {
-            e.preventDefault()
-            document.querySelector(href).scrollIntoView()
-          }
+          if (scrollToAnchor(href)) e.preventDefault()
           onClick?.(e)
         }}
         {...rest}
       >
         {children}
       </Link>
+    )
+  }
+  // Ancla de esta misma página: scroll animado en vez del salto seco
+  if (href.startsWith('#')) {
+    return (
+      <a
+        href={href}
+        onClick={(e) => {
+          if (!e.metaKey && !e.ctrlKey && scrollToAnchor(href)) e.preventDefault()
+          onClick?.(e)
+        }}
+        {...rest}
+      >
+        {children}
+      </a>
     )
   }
   return <a href={href} onClick={onClick} {...rest}>{children}</a>

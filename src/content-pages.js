@@ -109,44 +109,51 @@ export const restaurant = {
 // /rooftop
 export const envy = {
   name: 'Envy Rooftop',
+  // Portada: nombre centrado sobre el video
   hero: {
     image: img('pages/envy-1'),
     video: '/videos/rooftop.mp4',
-    eyebrow: 'Rooftop',
-    title: ['Envy', 'Rooftop.'],
+    eyebrow: 'The Charlee · Rooftop',
+    title: 'Envy',
+    sub: 'Rooftop',
+    text: 'Único en su clase, nuestro Rooftop cuenta con un Lounge/Bar con DJ en vivo y una innovadora piscina estilo acuario, creando dos espacios integrados para la relajación, la diversión y el entretenimiento.',
     ctas: [
-      { label: 'Reservar', href: '#reservar' },
-      { label: 'Ver el ambiente', href: '#ambiente' },
-    ],
-    meta: ['Piscina', 'Bar & cocteles', 'DJ en vivo', 'Vista 360°'],
-    tagline: ['La ciudad a tus pies,', 'el atardecer en la mano.'],
-  },
-  statement: {
-    eyebrow: 'El rooftop',
-    text: 'Arriba, Medellín se ve completa: piscina de día, cocteles al atardecer y música cuando cae la noche.',
-    body: 'Envy es el último piso de The Charlee. Un lugar para pasar la tarde con los pies en el agua y quedarse hasta que la ciudad se enciende.',
-    rows: [
-      { label: 'Piscina', value: '9:00 – 18:00' },
-      { label: 'Bar', value: '12:00 – 2:00' },
-      { label: 'DJ', value: 'Jueves a sábado' },
-      { label: 'Ingreso', value: 'Huéspedes y reservas' },
+      { label: 'Reservar una mesa', href: '#contacto' },
+      { label: 'Ver el menú', href: '#barra' },
     ],
   },
-  panels: [
-    {
-      title: 'De día, agua y sol.',
-      text: 'Piscina con vista a las montañas, camas de sol y una carta fresca para no bajar en toda la tarde.',
-      src: img('pages/envy-7'),
-      alt: 'Camas de sol con vista a la ciudad',
-    },
-    {
-      title: 'De noche, la ciudad encendida.',
-      text: 'Cuando baja el sol sube la música: cocteles de autor, DJ invitados y Medellín brillando alrededor.',
-      src: img('pages/envy-5'),
-      alt: 'Noche de música en Envy',
-    },
-  ],
+  // Textos oficiales (tomados del sitio actual)
+  intro: {
+    eyebrow: 'Una gran experiencia',
+    title: 'Envy Rooftop',
+    text: 'Envy es la icónica terraza del hotel The Charlee, ubicada en el corazón de El Poblado, Medellín. Este lugar es el destino perfecto para disfrutar de la vida nocturna, ofreciendo una vista panorámica de 180° de la ciudad. Envy Rooftop crea experiencias únicas para todos nuestros visitantes, combinando vistas impresionantes con un ambiente vibrante y exclusivo.',
+    contacts: [
+      { label: 'Correo', value: 'info@thecharlee.com', href: 'mailto:info@thecharlee.com' },
+      { label: 'Teléfono', value: '+57 313 6088034', href: 'tel:+573136088034' },
+    ],
+    action: { label: 'Ver el menú', href: '#barra' },
+  },
+  // Los títulos de las tarjetas no se ven en las capturas del sitio actual: confírmalos
+  spaces: {
+    eyebrow: 'Dos espacios',
+    title: ['Lounge, bar', 'y piscina.'],
+    items: [
+      {
+        title: 'Coctelería',
+        text: 'Coctelería elaborada con ingredientes seleccionados y un enfoque preciso en sabor y balance.',
+        image: pg('envy-3', 'Coctel de autor en Envy'),
+        cta: { label: 'Reservar una mesa', href: '#contacto' },
+      },
+      {
+        title: 'La terraza',
+        text: 'Un espacio abierto que combina diseño, bar y una vista privilegiada de la ciudad.',
+        image: pg('envy-1', 'Piscina y terraza de Envy'),
+        cta: { label: 'Reservar una mesa', href: '#contacto' },
+      },
+    ],
+  },
   menu: {
+    button: { label: 'Reservar una mesa', href: '#contacto' },
     eyebrow: 'La barra',
     title: ['Lo que se pide', 'aquí arriba.'],
     items: [
@@ -156,113 +163,73 @@ export const envy = {
       { name: 'Brindis en grupo', text: 'Botellas, vinos y burbujas con servicio en tu mesa.', tag: 'Mesas', image: img('pages/envy-10') },
     ],
   },
-  strip: {
-    eyebrow: 'Ambiente',
-    title: ['Así se vive', 'Envy.'],
-    images: [
-      pg('envy-1', 'La piscina'),
-      pg('envy-9', 'Terraza al atardecer'),
-      pg('envy-2', 'La barra'),
-      pg('envy-6', 'Hora azul'),
-      pg('envy-5', 'Noche de DJ'),
-      pg('envy-3', 'Cocteles de autor'),
-    ],
-  },
-  cta: {
-    eyebrow: 'Tu noche',
-    aside: 'Último piso, vista 360°',
-    title: 'Nos vemos arriba.',
-    marquee: 'Reservar en Envy Rooftop',
-    button: { label: 'Reservar en Envy', href: '#contacto' },
-    foot: 'Parque Lleras, Medellín',
-  },
+
+  bookBar: { title: 'Envy Rooftop', detail: 'El Poblado · Medellín' },
 }
 
 // /experiencias
+// Textos y tarifas oficiales. Cada experiencia es un capítulo de la página.
+// `options`: tarifas (con `label` se muestra un selector, p. ej. 60 / 90 min).
+// `includes`: lo que incluye, se muestra como etiquetas. `note`: aviso destacado.
 export const experiences = {
   hero: {
-    image: img('pages/exp-1'),
-    eyebrow: 'Servicios del hotel',
-    title: ['Experiencias.'],
-    ctas: [
-      { label: 'Ver experiencias', href: '#experiencias' },
-      { label: 'Hablar con concierge', href: '#contacto' },
-    ],
-    meta: ['Bienestar', 'Ciudad', 'Gastronomía', 'Eventos'],
-    tagline: ['Lo que pasa además de dormir:', 'dinos qué quieres vivir.'],
+    eyebrow: 'The Charlee · Experiencias',
+    title: 'Experiencias',
+    text: 'Vive una experiencia de auténtico placer y bienestar para los sentidos.',
   },
-  statement: {
-    eyebrow: 'A tu medida',
-    text: 'Tu estadía no termina en la habitación: nuestro equipo arma el resto contigo.',
-    body: 'Del aeropuerto a la mesa, del spa a la montaña. Cada experiencia se puede sumar a tu reserva o pedirse durante la estadía con nuestro concierge.',
-  },
-  list: {
-    eyebrow: 'Experiencias',
-    title: ['Elige cómo', 'vivir Medellín.'],
-    request: { label: 'Solicitar', href: '#contacto' },
-    items: [
-      {
-        name: 'Spa & masajes',
-        tag: 'Bienestar',
-        text: 'Masajes relajantes, de tejido profundo y rituales con piedras calientes, en cabina o en tu habitación.',
-        details: ['60 o 90 minutos', 'Individual o en pareja', 'Con cita previa'],
-        image: img('pages/exp-2'),
-      },
-      {
-        name: 'Traslados privados',
-        tag: 'Llegada',
-        text: 'Te recogemos en el aeropuerto y te llevamos a donde necesites, con conductor y vehículo privado.',
-        details: ['Aeropuerto José María Córdova', 'Disponible 24 horas', 'Hasta 4 pasajeros'],
-        image: img('pages/exp-3'),
-      },
-      {
-        name: 'Medellín con guía',
-        tag: 'Ciudad',
-        text: 'Recorridos a pie y en vehículo por la ciudad y sus alrededores, con guías locales que la conocen de verdad.',
-        details: ['Comuna 13 y centro', 'Guatapé y El Peñol', 'Fincas cafeteras'],
-        image: img('pages/exp-4'),
-      },
-      {
-        name: 'Cena privada',
-        tag: 'Gastronomía',
-        text: 'Un menú diseñado por nuestra cocina para una ocasión especial, en el restaurante, el rooftop o tu suite.',
-        details: ['Menú de varios tiempos', 'Maridaje opcional', 'De 2 a 12 personas'],
-        image: img('pages/exp-5'),
-      },
-      {
-        name: 'Gimnasio',
-        tag: 'Bienestar',
-        text: 'Equipos de fuerza y cardio con luz natural, y entrenador personal si quieres mantener la rutina.',
-        details: ['Abierto todos los días', 'Entrenador con reserva', 'Sin costo para huéspedes'],
-        image: img('pages/exp-6'),
-      },
-      {
-        name: 'Eventos & reuniones',
-        tag: 'Eventos',
-        text: 'Salones y terrazas para celebraciones, lanzamientos y reuniones de trabajo, con equipo técnico y catering.',
-        details: ['Salones privados', 'Catering de Real Eatery', 'Coordinador dedicado'],
-        image: img('pages/exp-7'),
-      },
-    ],
-  },
-  steps: {
-    eyebrow: 'Cómo funciona',
-    title: ['Tres pasos,', 'cero vueltas.'],
-    items: [
-      { title: 'Cuéntanos', text: 'Escríbenos antes de llegar o habla con concierge en el lobby.' },
-      { title: 'Lo organizamos', text: 'Coordinamos horarios, transporte y reservas por ti.' },
-      { title: 'Disfruta', text: 'Tú solo llegas. Todo se carga a tu habitación.' },
-    ],
-  },
-  wide: pg('exp-8', 'Detalle del spa'),
-  cta: {
-    eyebrow: 'Concierge',
-    aside: 'Todos los días',
-    title: 'Diseñemos tu estadía.',
-    marquee: 'Experiencias en The Charlee',
-    button: { label: 'Escribir a concierge', href: '#contacto' },
-    foot: 'Parque Lleras, Medellín',
-  },
+  items: [
+    {
+      id: 'acqua',
+      name: 'Acqua',
+      kicker: 'Masaje y jacuzzi',
+      sub: 'Vive una experiencia de auténtico placer y bienestar para los sentidos.',
+      text: [
+        'Combina **sensaciones y agua** para una ==relajación total==. Disfruta de un masaje que restaura la energía de tu cuerpo, exfoliando con sales minerales e hidratando, en la comodidad del **jacuzzi** (exclusivo para habitaciones Acqua y Envy).',
+      ],
+      includesLabel: 'Incluye',
+      includes: ['Hidratación facial', 'Decoración con pétalos de rosa', 'Velas ambientales', 'Mini botella curada de vino o champaña'],
+      note: 'Exclusivo para habitaciones Acqua y Envy',
+      options: [
+        { label: '60 min', price: '900.000' },
+        { label: '90 min', price: '1.350.000' },
+      ],
+      image: img('rooms/acqua-4'),
+      inset: img('pages/exp-2'),
+      alt: 'Jacuzzi de una habitación Acqua',
+    },
+    {
+      id: 'romantic',
+      name: 'Romantic',
+      kicker: 'Para dos',
+      sub: 'Disfruta de una cena privada en la comodidad de tu habitación.',
+      text: ['Un plan **para ti y tu pareja**, con aromas que evocan emociones, diseñado para ==mantener el amor y la complicidad vivos==.'],
+      includesLabel: 'Incluye',
+      includes: ['Hidratación facial', 'Decoración con rosas', 'Velas', 'Mini botella curada de vino o champaña'],
+      options: [
+        { label: '60 min', price: '800.000' },
+        { label: '90 min', price: '1.150.000' },
+      ],
+      image: img('pages/exp-5'),
+      inset: img('pages/exp-8'),
+      alt: 'Mesa para una cena privada',
+    },
+    {
+      id: 'spice',
+      name: 'Spice',
+      kicker: 'Chef privado · Teppanyaki',
+      sub: 'Vive una experiencia de auténtico placer y bienestar para los sentidos.',
+      text: [
+        'Vive una ==experiencia culinaria sensorial== diseñada para despertar tus sentidos. Un momento exclusivo para **compartir con amigos** entre bebidas y platos preparados en vivo, creados especialmente para ti.',
+        'Disfruta una **cena privada** en la comodidad de tu habitación, con tu propio chef curando una selección de platos en tu balcón con **parrilla Teppanyaki**.',
+      ],
+      options: [{ price: '340.000' }],
+      image: img('rooms/spice-bedrooms-4'),
+      inset: img('rooms/spice-bedrooms-3'),
+      alt: 'Parrilla Teppanyaki en una habitación Spice',
+    },
+  ],
+  cta: { label: 'Reservar experiencia', href: '#contacto' },
+  bookBar: { title: 'Experiencias' },
 }
 
 // /hotel

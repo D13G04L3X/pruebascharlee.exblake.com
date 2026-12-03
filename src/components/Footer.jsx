@@ -114,7 +114,10 @@ function LinkList({ title, links, className = '' }) {
   )
 }
 
-export default function Footer() {
+/* dark: para páginas oscuras (Envy). El borde exterior toma el color de la página y la tarjeta
+   se separa con un filo claro, sin la franja crema entre la última sección y el footer.
+   bg: color del borde exterior cuando la última sección es de otro color (p. ej. 'bg-sage-deep'). */
+export default function Footer({ dark = false, bg }) {
   const year = new Date().getFullYear()
   return (
     <motion.footer
@@ -122,11 +125,13 @@ export default function Footer() {
       initial="hide"
       whileInView="show"
       viewport={{ once: true, amount: 0.15 }}
-      className="relative z-30 w-full bg-bone px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 md:px-5 md:pb-5 md:pt-5 lg:px-8 lg:pb-8"
+      className={`relative z-30 w-full px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 md:px-5 md:pb-5 md:pt-5 lg:px-8 lg:pb-8 ${bg || (dark ? 'bg-ink' : 'bg-bone')}`}
     >
       <motion.div
         variants={frame}
-        className="relative overflow-hidden rounded-[24px] bg-ink text-bone shadow-[0_30px_80px_-30px_rgba(69,70,60,0.6)] md:rounded-[36px]"
+        className={`relative overflow-hidden rounded-[24px] bg-ink text-bone md:rounded-[36px] ${
+          dark ? 'shadow-[0_30px_80px_-20px_rgba(0,0,0,0.55)] ring-1 ring-bone/12' : 'shadow-[0_30px_80px_-30px_rgba(69,70,60,0.6)]'
+        }`}
       >
         {/* 1 · Bloque superior con foto */}
         <div className="relative overflow-hidden">

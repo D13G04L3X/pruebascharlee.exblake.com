@@ -1,4 +1,4 @@
-import { envy, restaurant } from '../content'
+import { restaurant } from '../content'
 import BookBar from '../components/BookBar'
 import Footer from '../components/Footer'
 import MastheadHero from '../components/MastheadHero'
@@ -44,4 +44,3 @@ function Venue({ data, ready, dark = false, listId }) {
 }
 
 export const Restaurant = ({ ready }) => <Venue data={restaurant} ready={ready} listId="carta" />
-export const EnvyRooftop = ({ ready }) => <Venue data={envy} ready={ready} dark listId="barra" />
