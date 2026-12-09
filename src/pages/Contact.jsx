@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { contactPage } from '../content'
 import Footer from '../components/Footer'
@@ -26,9 +27,11 @@ const input =
 
 export default function Contact({ ready }) {
   const { eyebrow, title, text, channels, address, maps, whatsapp, form } = contactPage
-  const [topic, setTopic] = useState(form.topics[0])
+  // Desde Eventos llega con el motivo y el detalle: /contacto?motivo=Evento&detalle=…
+  const [params] = useSearchParams()
+  const [topic, setTopic] = useState(() => form.topics.find((t) => t === params.get('motivo')) || form.topics[0])
   const [name, setName] = useState('')
-  const [message, setMessage] = useState('')
+  const [message, setMessage] = useState(() => params.get('detalle') || '')
 
   const fade = (delay) => ({
     initial: { opacity: 0, y: 16 },

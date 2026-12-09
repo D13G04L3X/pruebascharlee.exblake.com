@@ -22,7 +22,7 @@ function seoFiles() {
       if (!site || process.env.INDEXAR !== 'si') return
       const { ENABLED } = await import('./src/site.js')
       const { rooms } = await import('./src/content.js')
-      const pages = ENABLED ?? ['/', '/habitaciones', '/restaurante', '/rooftop', '/experiencias', '/galeria', '/hotel']
+      const pages = ENABLED ?? ['/', '/habitaciones', '/restaurante', '/rooftop', '/experiencias', '/galeria', '/hotel', '/eventos', '/gimnasio', '/contacto', '/tratamiento-de-datos', '/aviso-de-privacidad']
       const urls = [...pages]
       if (pages.includes('/habitaciones')) urls.push(...rooms.map((r) => `/habitaciones/${r.slug}`))
       const today = new Date().toISOString().slice(0, 10)

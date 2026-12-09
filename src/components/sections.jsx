@@ -1,6 +1,6 @@
 /* Secciones propias de Eventos y Gimnasio. Mismo sistema visual del sitio (colores, tipografías,
    bordes redondeados, animaciones al entrar), pero con composiciones nuevas. */
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
 import { Band, Heading } from './blocks'
 import { Chevron, EASE, FadeUp, INOUT, Img, Lines, Mask, Rich, Roll, SiteLink, clamp01, ez, pad, seg } from './ui'
@@ -163,11 +163,9 @@ export function GymManifesto({ id, eyebrow, text }) {
 
 /* ═══════════════════════════ EVENTOS ═══════════════════════════ */
 
-/* Portada editorial: título, texto, botones y cifras a la izquierda.
-   De fondo, un carrusel de fotos que cambia solo: en PC ocupa la mitad derecha y se desvanece
-   hacia el texto; en celular va arriba y se desvanece hacia abajo. Abajo a la derecha,
-   el nombre de la foto y una barra por foto que avanza con el tiempo (se puede tocar). */
-const SLIDE_MS = 5500
+/* Lleva al formulario de contacto con el motivo "Evento" y el detalle ya escritos */
+const quoteHref = (detalle) => `/contacto?motivo=Evento&detalle=${encodeURIComponent(detalle)}`
+
 /* Al bajar: la portada queda fija al fondo (como en Habitaciones), las fotos se acercan, el texto
    sube y se desvanece, y la sección siguiente entra por encima con nubes. */
 function useHeroScroll() {
@@ -180,261 +178,256 @@ function useHeroScroll() {
   }
 }
 
-export function EventsHero({ ready, eyebrow, title, text, ctas, images, stats }) {
-  const { bgScale, contentY, contentOpacity } = useHeroScroll()
-  const [i, setI] = useState(0)
+/* Portada de Eventos: cinco franjas de foto, una por tipo de evento. La elegida se abre y las demás
+   se estrechan; avanza sola hasta que el visitante elige una. El título cruza todas las franjas y es
+   del color del fondo, por eso se ve recortado entre una y otra. */
+export function EventsHero({ ready, title, text, button, items }) {
+  const [active, setActive] = useState(0)
+  const [auto, setAuto] = useState(true)
   useEffect(() => {
-    if (!ready) return
-    const id = setTimeout(() => setI((n) => (n + 1) % images.length), SLIDE_MS)
-    return () => clearTimeout(id)
-  }, [i, ready, images.length])
+    if (!ready || !auto || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const t = setInterval(() => setActive((i) => (i + 1) % items.length), 3800)
+    return () => clearInterval(t)
+  }, [ready, auto, items.length])
+  const open = (i) => {
+    setAuto(false)
+    setActive(i)
+  }
   return (
-    <section className="sticky top-0 z-0 h-svh w-full overflow-hidden bg-bone text-ink lg:flex lg:items-center">
-      {/* Carrusel de fondo */}
-      <motion.div
-        aria-hidden
-        style={{ scale: bgScale }}
-        className="absolute inset-x-0 top-0 h-[50svh] origin-top overflow-hidden lg:inset-y-0 lg:left-auto lg:right-0 lg:h-auto lg:w-[64%] lg:origin-right"
-      >
-        <AnimatePresence initial={false}>
-          <motion.div
-            key={images[i].src}
-            className="absolute inset-0"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 1.4, ease: 'easeInOut' }}
-          >
-            <motion.div
-              className="h-full w-full"
-              initial={{ scale: 1.12 }}
-              animate={{ scale: 1 }}
-              transition={{ duration: SLIDE_MS / 1000 + 1.4, ease: 'linear' }}
+    <section className="flex min-h-svh flex-col bg-bone px-3 pb-8 pt-[calc(var(--nav-h)+0.5rem)] text-ink md:px-5 lg:px-8 lg:pb-9">
+      <div className="relative flex min-h-[24rem] flex-1 gap-1.5 lg:gap-2.5">
+        {items.map((it, i) => {
+          const on = i === active
+          return (
+            <motion.button
+              key={it.name}
+              type="button"
+              aria-pressed={on}
+              onClick={() => open(i)}
+              onFocus={() => open(i)}
+              onPointerEnter={(e) => e.pointerType === 'mouse' && open(i)}
+              className={`relative min-w-0 basis-0 cursor-pointer overflow-hidden rounded-[22px] bg-ink text-left text-bone -outline-offset-4 transition-[flex-grow] duration-1000 ease-out-expo lg:rounded-[36px] ${
+                on ? 'grow-[5] lg:grow-[3.4]' : 'grow'
+              }`}
+              initial={{ clipPath: 'inset(100% 0% 0% 0% round 36px)' }}
+              animate={{ clipPath: ready ? 'inset(0% 0% 0% 0% round 0px)' : 'inset(100% 0% 0% 0% round 36px)' }}
+              transition={{ duration: 1.2, ease: INOUT, delay: 0.1 + i * 0.08 }}
             >
-              <Img src={images[i].src} alt="" eager={i === 0} sizes="(min-width: 1024px) 64vw, 100vw" className="h-full w-full" />
-            </motion.div>
-          </motion.div>
-        </AnimatePresence>
-        {/* Desvanecido hacia el crema: hacia abajo en celular, hacia la izquierda en PC */}
-        <div className="absolute inset-0 bg-gradient-to-b from-bone/10 via-bone/25 to-bone lg:hidden" />
-        <div className="absolute inset-0 hidden bg-gradient-to-r from-bone via-bone/40 to-transparent lg:block" />
-        <div className="absolute inset-0 hidden bg-gradient-to-t from-bone/60 via-transparent to-transparent lg:block" />
-      </motion.div>
-
+              {/* Ancho fijo: al abrirse la franja se descubre más foto, no se deforma ni cambia de escala */}
+              <span aria-hidden className="absolute inset-y-0 left-1/2 block w-[62vw] -translate-x-1/2 lg:w-[46vw]" style={{ '--pos': it.position }}>
+                <Img src={it.image} alt="" eager sizes="(min-width: 1024px) 60vw, 130vw" className="h-full w-full [&_img]:object-(--pos)" />
+              </span>
+              <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-black/45" />
+              <span
+                className={`absolute left-4 top-4 whitespace-nowrap text-sm font-medium transition-opacity duration-500 lg:left-6 lg:top-6 lg:text-base ${on ? '' : 'max-lg:opacity-0'}`}
+              >
+                {it.name}
+              </span>
+            </motion.button>
+          )
+        })}
+        <motion.h1
+          className="pointer-events-none absolute inset-x-0 bottom-[0.06em] text-center text-[25vw] leading-[1] text-bone"
+          initial={{ opacity: 0, y: 60 }}
+          animate={{ opacity: ready ? 1 : 0, y: ready ? 0 : 60 }}
+          transition={{ duration: 1.2, ease: EASE, delay: 0.7 }}
+        >
+          {title}
+        </motion.h1>
+      </div>
       <motion.div
-        style={{ y: contentY, opacity: contentOpacity }}
-        className="relative w-full px-6 pb-10 pt-[calc(50svh-5.5rem)] md:px-10 lg:pb-16 lg:pt-[calc(var(--nav-h)+2.5rem)]"
-      >
-        <div className="max-w-xl lg:max-w-[46rem] [&_h1_span]:whitespace-nowrap">
-          <motion.p
-            className="flex items-center gap-3 text-[11px] uppercase tracking-[0.24em] text-ink/70"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: ready ? 1 : 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
-            <span aria-hidden className="h-px w-8 bg-sage-deep" />
-            {eyebrow}
-          </motion.p>
-          <Lines
-            as="h1"
-            lines={title}
-            show={ready}
-            delay={0.1}
-            className="mt-5 font-display text-[clamp(2.8rem,12vw,5rem)] leading-[0.95] text-sage-deep lg:mt-6 lg:text-[min(7.2vw,15svh)]"
-          />
-          <motion.p
-            className="mt-5 max-w-md text-[15px] leading-[1.6] text-ink/85 lg:mt-6 lg:text-lg"
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: ready ? 1 : 0, y: ready ? 0 : 14 }}
-            transition={{ duration: 1, ease: EASE, delay: 0.4 }}
-          >
-            <Rich text={text} />
-          </motion.p>
-          <div className="mt-8">
-            <Buttons ctas={ctas} ready={ready} />
-          </div>
-          <motion.dl
-            className="mt-12 hidden max-w-lg grid-cols-3 border-t border-ink/20 pt-5 md:grid"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: ready ? 1 : 0 }}
-            transition={{ duration: 1, delay: 0.8 }}
-          >
-            {stats.map((s) => (
-              <div key={s.label}>
-                <dd className="text-[clamp(1.8rem,7vw,2.6rem)] font-medium leading-none tracking-[-0.05em]">{s.value}</dd>
-                <dt className="mt-2 text-[10px] uppercase tracking-[0.18em] text-ink/60">{s.label}</dt>
-              </div>
-            ))}
-          </motion.dl>
-        </div>
-      </motion.div>
-
-      {/* Nombre de la foto + barras de avance */}
-      <motion.div
-        className="absolute right-6 top-[calc(var(--nav-h)+1rem)] z-10 flex flex-col items-end gap-3 md:right-10 lg:bottom-10 lg:top-auto"
+        className="flex flex-col items-start gap-5 px-3 pt-6 md:flex-row md:items-center md:justify-between lg:px-2 lg:pt-7"
         initial={{ opacity: 0 }}
         animate={{ opacity: ready ? 1 : 0 }}
         transition={{ duration: 1, delay: 0.9 }}
       >
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.span
-            key={images[i].alt}
-            className="rounded-full bg-bone/80 px-3 py-1.5 text-[10px] uppercase tracking-[0.18em] text-ink backdrop-blur-sm"
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.4 }}
-          >
-            {images[i].alt}
-          </motion.span>
-        </AnimatePresence>
-        <div className="flex gap-1.5">
-          {images.map((im, k) => (
-            <button
-              key={im.src}
-              type="button"
-              onClick={() => setI(k)}
-              aria-label={`Ver foto ${k + 1}: ${im.alt}`}
-              className="h-6 w-10 cursor-pointer py-2.5 md:w-14"
-            >
-              <span className="block h-full w-full overflow-hidden rounded-full bg-ink/20">
-                <motion.span
-                  key={k === i ? `on-${i}` : `off-${k}`}
-                  className="block h-full origin-left bg-ink"
-                  initial={{ scaleX: k < i ? 1 : 0 }}
-                  animate={{ scaleX: k === i && ready ? 1 : k < i ? 1 : 0 }}
-                  transition={{ duration: k === i ? SLIDE_MS / 1000 : 0.3, ease: 'linear' }}
-                />
-              </span>
-            </button>
-          ))}
-        </div>
+        <p className="max-w-xl text-base leading-[1.5] lg:text-lg">{text}</p>
+        <SiteLink
+          href={button.href}
+          className="group inline-flex shrink-0 items-center gap-4 rounded-full bg-terracotta-dark py-1.5 pl-6 pr-1.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-bone transition-colors hover:bg-ink"
+        >
+          <Roll>{button.label}</Roll>
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-bone text-terracotta-dark">
+            <Chevron dir={1} />
+          </span>
+        </SiteLink>
       </motion.div>
     </section>
   )
 }
 
-/* Espacios: lista a la izquierda (o pestañas en celular) y, al lado, la foto del espacio
-   elegido con su descripción y capacidades por tipo de montaje. */
-export function SpaceSwitcher({ id, eyebrow, title, layouts, items }) {
-  const [active, setActive] = useState(0)
-  const s = items[active]
+/* Ficha de un espacio: descripción, capacidad por montaje (solo los que aplican) y cotizar */
+function SpaceInfo({ s, layouts }) {
   return (
-    <Band id={id} className="px-6 py-24 md:px-10 lg:py-36">
-      <Heading eyebrow={`${eyebrow} (${pad(items.length)})`} title={title} className="mb-10 lg:mb-16" />
-      <div className="grid gap-8 lg:grid-cols-12 lg:gap-6">
-        {/* Lista de espacios */}
-        <ul className="-mx-6 flex gap-2 overflow-x-auto px-6 pb-1 lg:col-span-4 lg:mx-0 lg:flex-col lg:gap-0 lg:overflow-visible lg:border-t lg:border-ink/20 lg:px-0">
-          {items.map((it, i) => (
-            <li key={it.name} className="shrink-0 lg:border-b lg:border-ink/20">
-              <button
-                type="button"
-                onClick={() => setActive(i)}
-                onMouseEnter={() => window.matchMedia('(hover: hover)').matches && setActive(i)}
-                aria-pressed={active === i}
-                className={`group flex w-full cursor-pointer items-center gap-4 rounded-full border px-5 py-2.5 text-left transition-colors lg:rounded-none lg:border-0 lg:px-0 lg:py-6 ${
-                  active === i ? 'border-ink bg-ink text-bone lg:bg-transparent lg:text-ink' : 'border-ink/25 lg:text-ink/45 lg:hover:text-ink'
-                }`}
-              >
-                <span className="hidden text-[10px] tabular-nums tracking-[0.16em] lg:block">{pad(i + 1)}</span>
-                <span className="text-sm font-medium tracking-[-0.02em] lg:font-display lg:text-[clamp(1.8rem,2.8vw,3rem)] lg:font-normal lg:leading-none">{it.name}</span>
-                <span className="ml-auto hidden text-[10px] uppercase tracking-[0.18em] lg:block">{it.floor}</span>
-                <motion.span
-                  aria-hidden
-                  className="hidden h-2 w-2 rotate-45 bg-terracotta lg:block"
-                  initial={false}
-                  animate={{ scale: active === i ? 1 : 0 }}
-                  transition={{ duration: 0.4, ease: EASE }}
-                />
-              </button>
-            </li>
-          ))}
-        </ul>
-
-        {/* Espacio elegido */}
-        <div className="lg:col-span-7 lg:col-start-6">
-          <div className="relative h-[46svh] overflow-hidden rounded-[28px] bg-ink md:rounded-[36px] lg:h-[58svh]">
-            <AnimatePresence initial={false}>
-              <motion.div
-                key={s.name}
-                className="absolute inset-0"
-                initial={{ clipPath: 'inset(0% 0% 0% 100%)' }}
-                animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
-                exit={{ opacity: 0.6 }}
-                transition={{ duration: 0.9, ease: INOUT }}
-              >
-                <motion.div className="h-full w-full" initial={{ scale: 1.15 }} animate={{ scale: 1 }} transition={{ duration: 1.4, ease: EASE }}>
-                  <Img src={s.image} alt={s.name} sizes="(min-width: 1024px) 58vw, 100vw" className="h-full w-full" />
-                </motion.div>
-              </motion.div>
-            </AnimatePresence>
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
-            <div className="absolute bottom-5 left-5 flex gap-2 md:bottom-7 md:left-7">
-              {[s.floor, s.size].map((t) => (
-                <span key={t} className="rounded-full border border-bone/40 bg-black/20 px-3 py-1.5 text-[10px] uppercase tracking-[0.18em] text-bone backdrop-blur-sm">
-                  {t}
-                </span>
-              ))}
+    <>
+      <p className="hidden font-display leading-[1.05] lg:block lg:text-[min(3.2vw,6svh)]">{s.name}</p>
+      <p className="max-w-lg text-[15px] leading-[1.6] text-ink/85 lg:mt-3 lg:text-base">
+        <Rich text={s.text} />
+      </p>
+      <dl className="mt-6 flex flex-wrap gap-x-3.5 gap-y-4 sm:gap-x-8">
+        {layouts.map((l, k) =>
+          s.capacity[k] ? (
+            <div key={l}>
+              <dd className="text-3xl font-medium leading-none tabular-nums tracking-[-0.04em]">{s.capacity[k]}</dd>
+              <dt className="mt-1.5 text-sm text-ink/75">{l}</dt>
             </div>
-          </div>
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={s.name}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.45, ease: EASE }}
-              className="mt-6 grid gap-6 md:grid-cols-[1fr_auto] md:items-end md:gap-10"
-            >
-              <p className="max-w-md text-[15px] leading-[1.6] text-ink/85 lg:text-lg">
-                <Rich text={s.text} />
-              </p>
-              {/* Capacidad por montaje (solo los montajes que aplican) */}
-              <dl className="flex gap-6 md:gap-8">
-                {layouts.map((l, k) =>
-                  s.capacity[k] ? (
-                    <div key={l}>
-                      <dt className="text-[10px] uppercase tracking-[0.18em] text-ink/55">{l}</dt>
-                      <dd className="mt-1.5 text-[clamp(1.6rem,5vw,2.4rem)] font-medium leading-none tracking-[-0.05em] tabular-nums">{s.capacity[k]}</dd>
-                    </div>
-                  ) : null,
-                )}
-              </dl>
-            </motion.div>
-          </AnimatePresence>
-        </div>
+          ) : null,
+        )}
+      </dl>
+      <SiteLink
+        href={quoteHref(`Espacio: ${s.name}.`)}
+        className="group mt-7 inline-flex items-center gap-4 rounded-full bg-terracotta-dark py-1.5 pl-6 pr-1.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-bone transition-colors hover:bg-ink"
+      >
+        <Roll>Cotizar este espacio</Roll>
+        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-bone text-terracotta-dark">
+          <Chevron dir={1} />
+        </span>
+      </SiteLink>
+    </>
+  )
+}
+
+/* Los espacios como un corte del edificio: cada uno en su piso y con un ancho proporcional a sus
+   metros. En PC la ficha del espacio elegido ocupa el hueco del piso 2; en celular se abre debajo
+   del espacio que se toca. `floors` va de arriba hacia abajo. */
+export function Building({ id, title, text, street, floors, layouts, items }) {
+  const [active, setActive] = useState('mezzanine')
+  const current = items.find((s) => s.id === active)
+  const panel = useRef(null)
+  // En PC, si la ficha no se ve completa (pantallas bajas), la trae a la vista
+  const choose = (sid) => {
+    setActive(sid)
+    const box = panel.current?.getBoundingClientRect()
+    if (!box?.height) return // en celular no existe: la ficha se abre debajo del espacio
+    const nav = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 0
+    if (box.top >= nav && box.bottom <= window.innerHeight) return
+    const top = window.scrollY + box.top - nav - 16
+    if (window.lenis) window.lenis.scrollTo(top, { duration: 1 })
+    else window.scrollTo(0, top)
+  }
+  return (
+    <Band id={id} className="px-6 py-20 md:px-10 lg:py-28">
+      <div className="mb-12 flex flex-col gap-5 lg:mb-16 lg:flex-row lg:items-end lg:justify-between">
+        <FadeUp as="h2" className="text-[clamp(2.4rem,10.5vw,4rem)] leading-[0.98] lg:text-[5.4vw]">
+          {title[0]}
+          <br />
+          {title[1]}
+        </FadeUp>
+        <FadeUp as="p" delay={0.1} className="max-w-xs text-[15px] leading-[1.6] text-ink/85 lg:text-base">
+          {text}
+        </FadeUp>
+      </div>
+
+      <div className="flex flex-col gap-6 lg:gap-2">
+        {floors.map((floor, f) => (
+          <FadeUp key={floor.name} delay={(floors.length - 1 - f) * 0.12} className="lg:grid lg:grid-cols-[8rem_1fr] lg:gap-x-4">
+            <p className="mb-3 border-t border-ink/30 pt-2 text-sm font-medium lg:mb-0">{floor.name}</p>
+            <div className="flex flex-col gap-2 lg:flex-row">
+              {floor.spaces.map((sid, n) => {
+                const s = items.find((x) => x.id === sid)
+                const on = sid === active
+                // El edificio termina redondeado como empieza: en PC, las esquinas de afuera del piso 1;
+                // en celular, el último espacio (o su ficha, si está abierta)
+                const ground = f === floors.length - 1
+                const last = ground && n === floor.spaces.length - 1
+                const round = `${f === 0 ? 'rounded-t-[28px] lg:rounded-t-[36px]' : ''} ${last ? 'rounded-b-[28px] lg:rounded-bl-none lg:rounded-br-[36px]' : ''} ${
+                  ground && n === 0 ? 'lg:rounded-bl-[36px]' : ''
+                }`
+                return (
+                  <div key={sid} className={`overflow-hidden lg:min-w-0 lg:basis-0 ${round}`} style={{ flexGrow: s.m2 }}>
+                    <button
+                      type="button"
+                      onClick={() => choose(sid)}
+                      aria-pressed={on}
+                      className={`group relative block h-[clamp(11rem,30svh,16rem)] w-full cursor-pointer overflow-hidden bg-ink text-left text-bone -outline-offset-4 lg:h-[calc(var(--ah)*36)] lg:min-h-64 ${
+                        floor.detail ? 'lg:h-full lg:min-h-[max(24rem,calc(var(--ah)*48))]' : ''
+                      }`}
+                    >
+                      <Img
+                        src={s.image}
+                        alt=""
+                        sizes="(min-width: 1024px) 90vw, 100vw"
+                        className={`absolute! inset-0 transition-[scale,filter] duration-1000 ease-out-expo group-hover:scale-[1.04] ${on ? '' : 'lg:brightness-75 lg:group-hover:brightness-100'}`}
+                      />
+                      <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+                      <span className="absolute inset-x-5 bottom-4 flex items-end justify-between gap-4 lg:inset-x-6 lg:bottom-5">
+                        <span className="font-display text-[clamp(1.7rem,7vw,2.2rem)] leading-[1.05] lg:text-[2.4vw]">{s.name}</span>
+                        <span className="shrink-0 pb-1 text-sm">{s.m2} m²</span>
+                      </span>
+                      {/* Marca del espacio elegido */}
+                      <span aria-hidden className={`absolute inset-x-0 bottom-0 h-1.5 origin-left bg-terracotta transition-transform duration-700 ease-out-expo ${on ? '' : 'scale-x-0'}`} />
+                    </button>
+                    <AnimatePresence initial={false}>
+                      {on && (
+                        <motion.div
+                          className="overflow-hidden lg:hidden"
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.5, ease: INOUT }}
+                        >
+                          <div className="bg-stone/45 p-5">
+                            <SpaceInfo s={s} layouts={layouts} />
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                )
+              })}
+              {floor.detail && (
+                <div ref={panel} aria-live="polite" className="hidden bg-stone/45 lg:flex lg:basis-0 lg:flex-col lg:justify-center lg:px-10 lg:py-9" style={{ flexGrow: floor.detail }}>
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.div
+                      key={current.id}
+                      initial={{ opacity: 0, y: 14 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      transition={{ duration: 0.35, ease: EASE }}
+                    >
+                      <SpaceInfo s={current} layouts={layouts} />
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+              )}
+            </div>
+          </FadeUp>
+        ))}
+        {/* La calle */}
+        <div className="border-t-4 border-ink pt-3 text-sm font-medium lg:mt-0 lg:pl-36">{street}</div>
       </div>
     </Band>
   )
 }
 
-/* Línea de tiempo de una noche de evento, sobre una tarjeta oliva */
+/* Una noche de evento contada en cuatro fotos con su hora, sobre una tarjeta oliva.
+   En celular y tablet se desliza hacia los lados. */
 export function Timeline({ id, eyebrow, title, items }) {
   return (
-    <section id={id} className="relative z-20 bg-bone px-3 md:px-5 lg:px-8">
-      <div className="rounded-[28px] bg-olive px-6 py-20 text-bone md:rounded-[36px] md:px-10 lg:py-28">
-        <span className="label tracking-[0.24em] text-bone/80 lg:text-xs">{eyebrow}</span>
-        <FadeUp as="h2" className="mt-5 text-[clamp(2.1rem,9.5vw,4rem)] leading-[0.98] lg:text-[5vw]">
-          {title[0]}
-          <br />
-          {title[1]}
-        </FadeUp>
-        <ol className="relative mt-14 grid gap-10 lg:mt-20 lg:grid-cols-4 lg:gap-8">
-          {/* Línea que une los puntos */}
-          <motion.span
-            aria-hidden
-            className="absolute left-[5px] top-2 h-[calc(100%-1rem)] w-px origin-top bg-bone/30 lg:left-0 lg:top-[5px] lg:h-px lg:w-full lg:origin-left"
-            initial={{ scale: 0 }}
-            whileInView={{ scale: 1 }}
-            viewport={{ once: true, margin: '-10% 0px' }}
-            transition={{ duration: 1.6, ease: INOUT }}
-          />
+    <section id={id} className="relative z-20 bg-bone px-3 pt-3 md:px-5 md:pt-5 lg:px-8 lg:pt-8">
+      <div className="overflow-hidden rounded-[28px] bg-olive py-16 text-bone md:rounded-[36px] lg:py-24">
+        <div className="px-6 md:px-10">
+          <span className="label tracking-[0.24em] text-bone/85 lg:text-xs">{eyebrow}</span>
+          <FadeUp as="h2" className="mt-5 text-[clamp(2.1rem,9.5vw,4rem)] leading-[0.98] lg:text-[5vw]">
+            {title[0]}
+            <br />
+            {title[1]}
+          </FadeUp>
+        </div>
+        <ol
+          tabIndex={0}
+          aria-label={eyebrow}
+          className="mt-10 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] md:scroll-px-10 md:px-10 lg:mt-16 lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible lg:pb-0"
+        >
           {items.map((it, i) => (
-            <FadeUp as="li" key={it.time} delay={0.2 + i * 0.15} className="relative pl-8 lg:pl-0 lg:pt-10">
-              <span aria-hidden className="absolute left-0 top-1 h-[11px] w-[11px] rotate-45 bg-bone lg:top-0" />
-              <span className="font-display text-[clamp(2.4rem,10vw,3.6rem)] leading-none text-bone lg:text-[3.6vw]">{it.time}</span>
-              <h3 className="mt-4 font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-bone">{it.title}</h3>
-              <p className="mt-3 max-w-xs text-[15px] leading-[1.55] text-bone/85">
+            <FadeUp as="li" key={it.time} delay={i * 0.1} className="w-[74%] shrink-0 snap-start md:w-[40%] lg:w-auto">
+              <div className="relative aspect-[3/4] overflow-hidden rounded-[22px] bg-ink md:rounded-[26px]">
+                <Img src={it.image} alt="" sizes="(min-width: 1024px) 45vw, 130vw" className="h-full w-full" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+                <span className="absolute bottom-5 left-5 font-display text-[clamp(2.8rem,12vw,3.6rem)] leading-none lg:text-[3.8vw]">{it.time}</span>
+              </div>
+              <h3 className="mt-5 text-2xl leading-tight lg:text-[1.9vw]">{it.title}</h3>
+              <p className="mt-2 max-w-xs text-[15px] leading-[1.55] text-bone/90">
                 <Rich text={it.text} />
               </p>
             </FadeUp>
@@ -446,7 +439,7 @@ export function Timeline({ id, eyebrow, title, items }) {
 }
 
 /* Tres paquetes como punto de partida; el del medio, destacado en oscuro */
-export function Packages({ id, eyebrow, title, note, items, href = '#cotizar' }) {
+export function Packages({ id, eyebrow, title, note, items }) {
   return (
     <Band id={id} className="px-6 py-24 md:px-10 lg:py-36">
       <Heading eyebrow={eyebrow} title={title} className="mb-10 lg:mb-16">
@@ -480,7 +473,7 @@ export function Packages({ id, eyebrow, title, note, items, href = '#cotizar' })
               </ul>
             </div>
             <SiteLink
-              href={href}
+              href={quoteHref(`Paquete: ${p.name}.`)}
               className={`group mt-10 inline-flex items-center justify-between rounded-full py-2 pl-6 pr-2 text-[11px] font-semibold uppercase tracking-[0.16em] transition-colors ${
                 p.featured ? 'bg-terracotta text-bone hover:bg-terracotta-dark' : 'border border-ink/30 hover:bg-ink hover:text-bone'
               }`}

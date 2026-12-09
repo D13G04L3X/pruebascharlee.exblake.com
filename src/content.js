@@ -8,8 +8,8 @@ export const nav = [
   // image: foto que acompaña al enlace en el menú a pantalla completa
   { label: 'Inicio', href: '/', image: img('hero') },
   { label: 'Habitaciones', href: '/habitaciones', image: img('rooms/spice-bedrooms-1') },
-  { label: 'Restaurante', href: '/restaurante', image: img('pages/resto-1') },
-  { label: 'Rooftop', href: '/rooftop', image: img('pages/envy-1') },
+  { label: 'Real Eatery', href: '/restaurante', image: img('pages/resto-1') },
+  { label: 'Envy Rooftop', href: '/rooftop', image: img('pages/envy-1') },
   { label: 'Eventos', href: '/eventos', image: img('pages/exp-7') },
   { label: 'Gimnasio', href: '/gimnasio', image: img('pages/exp-6') },
   { label: 'Experiencias', href: '/experiencias', image: img('pages/exp-2') },
@@ -151,8 +151,8 @@ export const footer = {
   // Reemplaza los "#" por las páginas legales reales
   legal: [
     { label: 'Términos y condiciones', href: '#' },
-    { label: 'Política de privacidad', href: '#' },
-    { label: 'Tratamiento de datos', href: '#' },
+    { label: 'Aviso de privacidad', href: '/aviso-de-privacidad' },
+    { label: 'Tratamiento de datos', href: '/tratamiento-de-datos' },
     { label: 'Política de cookies', href: '#' },
   ],
   rights: 'Todos los derechos reservados.',

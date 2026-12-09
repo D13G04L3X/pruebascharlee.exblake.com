@@ -21,6 +21,8 @@ const About = lazy(() => import('./pages/About'))
 const Events = lazy(() => import('./pages/Events'))
 const Gym = lazy(() => import('./pages/Gym'))
 const Contact = lazy(() => import('./pages/Contact'))
+const DataPolicy = lazy(() => import('./pages/Legal').then((m) => ({ default: m.DataPolicy })))
+const PrivacyNotice = lazy(() => import('./pages/Legal').then((m) => ({ default: m.PrivacyNotice })))
 
 
 const scrollTo = (target, opts) => {
@@ -87,6 +89,8 @@ const PAGES = [
   { path: '/eventos', render: (ready) => <Events ready={ready} /> },
   { path: '/gimnasio', render: (ready) => <Gym ready={ready} /> },
   { path: '/contacto', render: (ready) => <Contact ready={ready} /> },
+  { path: '/tratamiento-de-datos', render: (ready) => <DataPolicy ready={ready} /> },
+  { path: '/aviso-de-privacidad', render: (ready) => <PrivacyNotice ready={ready} /> },
 ]
 
 function RoomRoute({ ready }) {

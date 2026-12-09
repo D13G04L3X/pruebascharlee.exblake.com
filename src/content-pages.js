@@ -366,58 +366,70 @@ export const galleryPage = {
 // Contenido DE EJEMPLO (inventado para el diseño): capacidades, horarios y paquetes deben
 // confirmarse con el hotel antes de publicar. Fotos temporales.
 export const eventsPage = {
+  // Portada: una franja por tipo de evento. `position`: parte de la foto que se ve con la franja cerrada
   hero: {
-    eyebrow: 'Eventos en The Charlee',
-    title: ['Eventos que', 'se recuerdan.'],
-    text: 'Del desayuno de trabajo a la fiesta en el último piso: **cuatro espacios**, una cocina de autor y un equipo que ==se encarga de todo==.',
-    ctas: [
-      { label: 'Cotizar mi evento', href: '#cotizar' },
-      { label: 'Ver los espacios', href: '#espacios' },
-    ],
-    // Fotos del carrusel de fondo (cambian solas); el texto aparece como nombre de la foto
-    images: [pg('exp-7', 'Mezzanine'), pg('envy-9', 'Envy Rooftop'), pg('resto-1', 'Real Eatery'), pg('hotel-7', 'Salón Lleras')],
-    stats: [
-      { value: '4', label: 'Espacios' },
-      { value: '180', label: 'Invitados máx.' },
-      { value: '+300', label: 'Eventos al año' },
+    title: 'Eventos',
+    text: 'Reuniones, bodas, cenas y fiestas frente al Parque Lleras, con un equipo que se encarga de todo.',
+    button: { label: 'Cotizar mi evento', href: '/contacto?motivo=Evento' },
+    items: [
+      { name: 'Bodas', image: img('pages/exp-5'), position: '50% 50%' },
+      { name: 'Reuniones', image: img('pages/resto-10'), position: '50% 50%' },
+      { name: 'Cenas', image: img('pages/resto-3'), position: '50% 50%' },
+      { name: 'Cócteles', image: img('pages/envy-2'), position: '0% 50%' },
+      { name: 'Fiestas', image: img('pages/envy-5'), position: '50% 50%' },
     ],
   },
   spaces: {
-    eyebrow: 'Espacios',
     title: ['Cuatro ambientes,', 'un mismo hotel.'],
+    text: 'Elige un espacio para ver cuántas personas caben y cotizarlo.',
+    street: 'Calle 9A, Parque Lleras',
     layouts: ['Auditorio', 'Escuela', 'Banquete', 'Cóctel'],
+    // El edificio, de arriba hacia abajo. `detail`: ancho de la ficha en ese piso (en m², como los espacios)
+    floors: [
+      { name: 'Último piso', spaces: ['envy-rooftop'] },
+      { name: 'Piso 2', spaces: ['mezzanine'], detail: 120 },
+      { name: 'Piso 1', spaces: ['real-eatery', 'salon-lleras'] },
+    ],
     items: [
       {
+        id: 'mezzanine',
         name: 'Mezzanine',
         floor: 'Piso 2',
-        size: '120 m²',
+        m2: 120,
         text: 'Luz natural, techos altos y montaje flexible: el espacio favorito para **conferencias, talleres y cenas de empresa**.',
         capacity: [80, 50, 60, 100],
         image: img('pages/exp-7'),
+        alt: 'Salón con mesas redondas y lámparas de cristal',
       },
       {
+        id: 'salon-lleras',
         name: 'Salón Lleras',
         floor: 'Piso 1',
-        size: '70 m²',
+        m2: 70,
         text: 'Privado y silencioso, con pantalla, sonido y **videoconferencia**. Ideal para **juntas directivas** y capacitaciones.',
         capacity: [40, 24, 30, 50],
         image: img('pages/hotel-7'),
+        alt: 'Salón privado en madera con luz cálida',
       },
       {
+        id: 'real-eatery',
         name: 'Real Eatery',
         floor: 'Piso 1',
-        size: '160 m²',
+        m2: 160,
         text: 'El restaurante completo para ti: **cenas privadas**, desayunos de trabajo y celebraciones con ==menú de autor==.',
         capacity: [null, null, 90, 140],
         image: img('pages/resto-1'),
+        alt: 'Salón del restaurante con techos altos',
       },
       {
+        id: 'envy-rooftop',
         name: 'Envy Rooftop',
         floor: 'Último piso',
-        size: '240 m²',
+        m2: 240,
         text: 'Piscina, DJ y la ciudad de fondo. El lugar para **lanzamientos, fiestas y cócteles** al atardecer.',
         capacity: [null, null, 80, 180],
         image: img('pages/envy-9'),
+        alt: 'Terraza con mesas al atardecer',
       },
     ],
   },
@@ -425,10 +437,10 @@ export const eventsPage = {
     eyebrow: 'Una noche en The Charlee',
     title: ['Así se vive', 'un evento aquí.'],
     items: [
-      { time: '18:00', title: 'Llegada', text: 'Recibimos a tus invitados con **coctel de bienvenida** en el lobby.' },
-      { time: '19:00', title: 'Lo importante', text: 'Presentación, brindis o discurso con **sonido y pantallas** listos.' },
-      { time: '20:00', title: 'La cena', text: 'Menú de **Real Eatery** en tres tiempos, servido a la mesa.' },
-      { time: '22:00', title: 'Arriba', text: 'La fiesta sube a **Envy Rooftop**: DJ, barra abierta y la ciudad encendida.' },
+      { time: '18:00', title: 'Llegada', text: 'Recibimos a tus invitados con **coctel de bienvenida** en el lobby.', image: img('pages/envy-8') },
+      { time: '19:00', title: 'Lo importante', text: 'Presentación, brindis o discurso con **sonido y pantallas** listos.', image: img('pages/envy-10') },
+      { time: '20:00', title: 'La cena', text: 'Menú de **Real Eatery** en tres tiempos, servido a la mesa.', image: img('pages/resto-2') },
+      { time: '22:00', title: 'Arriba', text: 'La fiesta sube a **Envy Rooftop**: DJ, barra abierta y la ciudad encendida.', image: img('pages/envy-5') },
     ],
   },
   packages: {
@@ -470,7 +482,7 @@ export const eventsPage = {
     aside: 'Te respondemos en 24 horas',
     title: 'Cuéntanos tu idea.',
     marquee: 'Eventos en The Charlee',
-    button: { label: 'Cotizar ahora', href: '#contacto' },
+    button: { label: 'Cotizar ahora', href: '/contacto?motivo=Evento' },
     foot: 'Parque Lleras, Medellín',
   },
 }

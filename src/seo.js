@@ -52,6 +52,14 @@ const PAGES = {
     description: 'Escríbenos por WhatsApp, llámanos o visítanos en Calle 9A #37-16, El Poblado, Medellín, frente al Parque Lleras.',
     image: '/_img/hero-1600.webp',
   },
+  '/tratamiento-de-datos': {
+    title: `Política de tratamiento de datos personales | ${SITE}`,
+    description: 'Política de tratamiento de datos e información personal de The Charlee: finalidades, derechos de los titulares y canales de consulta y reclamo.',
+  },
+  '/aviso-de-privacidad': {
+    title: `Aviso de privacidad | ${SITE}`,
+    description: 'Aviso de privacidad de The Charlee: para qué se usan tus datos personales y cómo conocerlos, actualizarlos o pedir que se eliminen.',
+  },
   '/galeria': {
     title: `Galería de fotos | ${SITE}`,
     description: 'Fotos de las habitaciones, el restaurante, el rooftop y los espacios de The Charlee Hotel en Medellín.',
