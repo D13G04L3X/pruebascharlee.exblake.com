@@ -7,7 +7,7 @@ import { Heading, HoverList, Pill } from '../components/blocks'
 import { Chevron, EASE, FadeUp, Img, Roll, SiteLink, clamp01, pad, seg, useHeroVideo } from '../components/ui'
 
 /* Envy Rooftop tiene su propia arquitectura (toda la página en modo noche):
-   1. Portada centrada con el nombre en grande.
+   1. Portada centrada con el logo de Envy Rooftop (manual de marca).
    2. Presentación con los contactos como líneas grandes.
    3. Dos espacios en tarjetas desfasadas.
    4. La barra (lista con foto que sigue al cursor).
@@ -19,8 +19,8 @@ const BTN_PRIMARY =
 const BTN_GHOST =
   'group inline-flex items-center justify-between gap-3 rounded-full border border-bone/40 bg-white/5 py-1.5 pl-5 pr-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-bone backdrop-blur-md transition-colors hover:border-bone hover:bg-bone hover:text-ink md:py-2 md:pl-6 md:pr-2 md:text-[12px]'
 
-/* ───────────── 1 · Portada: nombre centrado ───────────── */
-function EnvyHero({ ready, image, video, eyebrow, title, sub, text, ctas }) {
+/* ───────────── 1 · Portada: logo centrado ───────────── */
+function EnvyHero({ ready, image, video, eyebrow, title, sub, ctas }) {
   const clip = useHeroVideo(video, ready)
   const player = useRef(null)
   const [paused, setPaused] = useState(false)
@@ -76,22 +76,18 @@ function EnvyHero({ ready, image, video, eyebrow, title, sub, text, ctas }) {
           {eyebrow}
         </motion.p>
         <h1 className="mt-4 overflow-hidden">
-          <motion.span
-            className="block font-sans text-[clamp(4.5rem,24vw,15rem)] font-extralight uppercase leading-[0.85] tracking-[0.06em]"
+          <motion.img
+            src="/images/logos/envy-rooftop.svg"
+            alt={`${title} ${sub}`}
+            width="262"
+            height="92"
+            className="block h-auto w-[min(76vw,40rem)]"
             initial={{ y: '100%' }}
             animate={{ y: ready ? '0%' : '100%' }}
             transition={{ duration: 1.3, ease: EASE, delay: 0.1 }}
-          >
-            {title}
-          </motion.span>
+          />
         </h1>
-        <motion.p className="mt-2 text-[11px] font-medium uppercase tracking-[0.7em] text-bone/85 md:text-sm" {...fade(0.35)}>
-          {sub}
-        </motion.p>
-        <motion.p className="mt-6 max-w-xl text-sm leading-[1.6] text-bone/85 md:mt-8 md:text-base" {...fade(0.5)}>
-          {text}
-        </motion.p>
-        <motion.div className="mt-7 flex flex-wrap items-center justify-center gap-2.5" {...fade(0.65)}>
+        <motion.div className="mt-9 flex flex-wrap items-center justify-center gap-2.5 md:mt-12" {...fade(0.5)}>
           {primary && (
             <SiteLink href={primary.href} className={BTN_PRIMARY}>
               <Roll>{primary.label}</Roll>

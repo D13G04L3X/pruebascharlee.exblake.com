@@ -116,7 +116,6 @@ export const envy = {
     eyebrow: 'The Charlee · Rooftop',
     title: 'Envy',
     sub: 'Rooftop',
-    text: 'Único en su clase, nuestro Rooftop cuenta con un Lounge/Bar con DJ en vivo y una innovadora piscina estilo acuario, creando dos espacios integrados para la relajación, la diversión y el entretenimiento.',
     ctas: [
       { label: 'Reservar una mesa', href: '#contacto' },
       { label: 'Ver el menú', href: '#barra' },
