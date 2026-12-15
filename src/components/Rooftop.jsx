@@ -1,9 +1,10 @@
 import { useRef, useState } from 'react'
 import { motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion'
-import { rooftop } from '../content'
-import { EASE, Img, Piece, Roll, ez, lerp, seg, useIsDesktop } from './ui'
+import { homeEvents as rooftop } from '../content'
+import { EASE, Img, Piece, Roll, SiteLink, ez, lerp, seg, useIsDesktop } from './ui'
 
-/* Una tarjeta redondeada que crece hasta llenar la pantalla; después entra el texto. */
+/* Eventos en el inicio: una tarjeta redondeada que crece hasta llenar la pantalla; después entra el texto.
+   Los textos y la foto están en `homeEvents` (content.js). */
 export default function Rooftop() {
   const pin = useRef(null)
   const desktop = useIsDesktop()
@@ -23,10 +24,18 @@ export default function Rooftop() {
   const scale = useTransform(k, [0, 1], [1.2, 1])
   const state = entered ? 0 : -1
 
+  // Entrada: mientras sube a la pantalla, la tarjeta llega desenfocada y se enfoca (la sección anterior se desenfoca al salir)
+  const { scrollYProgress: arrive } = useScroll({ target: pin, offset: ['start end', 'start start'] })
+  const blurMax = desktop ? 14 : 8
+  const enter = {
+    opacity: useTransform(arrive, [0, 0.6], [0, 1]),
+    filter: useTransform(arrive, (v) => `blur(${lerp(blurMax, 0, Math.min(1, v / 0.85)).toFixed(2)}px)`),
+  }
+
   return (
-    <section id="rooftop" ref={pin} className="relative z-30 h-[300vh] w-full bg-bone text-white">
+    <section id="eventos" ref={pin} className="relative z-30 h-[300vh] w-full bg-bone text-white">
       <div className="sticky top-(--nav-h) h-[calc(100svh-var(--nav-h))] w-full overflow-hidden bg-bone">
-        <motion.div className="absolute overflow-hidden" style={box}>
+        <motion.div className="absolute overflow-hidden will-change-[filter,opacity]" style={{ ...box, ...enter }}>
           <motion.div className="h-full w-full will-change-transform" style={{ scale }}>
             <Img src={rooftop.image} alt={rooftop.alt} dark className="h-full w-full" />
           </motion.div>
@@ -58,15 +67,18 @@ export default function Rooftop() {
                 <Piece state={state} delay={0.24} as="p" className="text-xs leading-[1.5] tracking-[-0.01em] md:text-sm">
                   {rooftop.text}
                 </Piece>
-                <motion.a
-                  href={rooftop.button.href}
-                  className="group inline-block rounded-full border border-white/70 px-6 py-3 text-[11px] uppercase tracking-[0.18em] transition-colors duration-300 hover:bg-white hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                <motion.div
                   initial={false}
                   animate={{ opacity: entered ? 1 : 0, y: entered ? 0 : 16 }}
                   transition={{ duration: 0.7, ease: EASE, delay: entered ? 0.45 : 0 }}
                 >
-                  <Roll>{rooftop.button.label} →</Roll>
-                </motion.a>
+                  <SiteLink
+                    href={rooftop.button.href}
+                    className="group inline-block rounded-full border border-white/70 px-6 py-3 text-[11px] uppercase tracking-[0.18em] transition-colors duration-300 hover:bg-white hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                  >
+                    <Roll>{rooftop.button.label} →</Roll>
+                  </SiteLink>
+                </motion.div>
               </div>
             </div>
           </div>

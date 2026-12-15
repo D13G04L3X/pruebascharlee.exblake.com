@@ -99,7 +99,11 @@ function RoomRoute({ ready }) {
 }
 
 export default function App() {
-  const [ready, setReady] = useState(false)
+  // Si se entra al sitio por el inicio, no hay pantalla de carga: la portada de película
+  // (obturador negro que se abre) hace de entrada; el hero espera su foto antes de abrir.
+  // En las demás páginas la carga sigue igual.
+  const [skipLoader] = useState(() => window.location.pathname === '/' && isEnabled('/'))
+  const [ready, setReady] = useState(skipLoader)
   const lenis = useRef(null)
 
   // Scroll suave en toda la página
@@ -144,7 +148,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
-        <Preloader onDone={() => setReady(true)} />
+        {!skipLoader && <Preloader onDone={() => setReady(true)} />}
         <ScrollManager />
         <SeoManager />
         <Curtain />

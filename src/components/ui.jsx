@@ -98,7 +98,7 @@ export function useHeroVideo(video, start = true) {
 
 /* Imagen con placeholder: si el archivo aún no existe en /public/images,
    muestra un bloque tonal con la ruta que hay que reemplazar. */
-export function Img({ src, alt = '', className = '', dark = false, eager = false, sizes = '100vw' }) {
+export function Img({ src, alt = '', className = '', dark = false, eager = false, sizes = '100vw', onLoad }) {
   const [failed, setFailed] = useState(false)
   const hash = [...src].reduce((a, c) => a + c.charCodeAt(0), 0)
   const [from, to] = dark ? TONES[5] : TONES[hash % 5]
@@ -120,7 +120,11 @@ export function Img({ src, alt = '', className = '', dark = false, eager = false
           sizes={sizes}
           loading={eager ? 'eager' : 'lazy'}
           decoding="async"
-          onError={() => setFailed(true)}
+          onLoad={onLoad}
+          onError={() => {
+            setFailed(true)
+            onLoad?.()
+          }}
           className="absolute inset-0 h-full w-full object-cover"
         />
       )}

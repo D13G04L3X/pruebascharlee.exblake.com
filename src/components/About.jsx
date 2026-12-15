@@ -105,6 +105,8 @@ export default function About() {
   const T = desktop
     ? { total: 3.2, text: 1.7, words: 1.9, stagger: 0.03, rule: 2.4, ruleDur: 0.5, copy: 2.8, gallery: 0.25, arrows: 1.5 }
     : { total: 1.95, text: 0.5, words: 0.7, stagger: 0.025, rule: 1.3, ruleDur: 0.4, copy: 1.55, gallery: 0.3, arrows: 0 }
+  // Recorrido fijado en vh: `run` es la animación (igual que antes: 320 / 160) y `hold` la pausa final
+  const PIN = desktop ? { run: 320, hold: 60 } : { run: 160, hold: 40 }
 
   // Llegada: desde el inicio de la página hasta que la sección toca arriba
   const { scrollY } = useScroll()
@@ -114,7 +116,9 @@ export default function About() {
   })
   // Sección fijada
   const { scrollYProgress } = useScroll({ target: pin, offset: ['start start', 'end end'] })
-  const tl = useTransform(scrollYProgress, (v) => v * T.total)
+  // Al final hay una pausa (HOLD vh) con todo quieto para leer el párrafo antes de que
+  // suban las nubes de la sección siguiente. La animación va a la misma velocidad de antes.
+  const tl = useTransform(scrollYProgress, (v) => Math.min(T.total, v * T.total * (PIN.run + PIN.hold) / PIN.run))
 
   // Medir los dos huecos (centro del collage y hueco dentro del texto)
   useEffect(() => {
@@ -192,7 +196,7 @@ export default function About() {
         style={{ opacity: wash, WebkitMaskImage: WASH_MASK, maskImage: WASH_MASK }}
       />
 
-      <div ref={pin} className="relative z-40" style={{ height: desktop ? '420vh' : '260vh' }}>
+      <div ref={pin} className="relative z-40" style={{ height: `${100 + PIN.run + PIN.hold}vh` }}>
         <div ref={stage} className="sticky top-(--nav-h) h-[calc(100svh-var(--nav-h))] w-full overflow-hidden">
           <div
             ref={slotCenter}

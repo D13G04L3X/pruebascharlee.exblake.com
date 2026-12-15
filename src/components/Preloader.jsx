@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, animate, motion, useMotionValue, useMotionValueEvent, useTransform } from 'framer-motion'
-import { brand, cards, gallery, hero, rooftop, spaces } from '../content'
+import { brand, cards, gallery, hero, spaces } from '../content'
 import { EASE, INOUT, Picture, pad, useIsDesktop } from './ui'
 
 // Fotos que pasan por la ventana mientras carga; la última es la del hero,
 // así la ventana se abre directamente sobre la portada.
-const FRAMES = [gallery.items[0].src, spaces.items[2].src, cards.items[0].src, rooftop.image, hero.image]
+const FRAMES = [gallery.items[0].src, spaces.items[2].src, cards.items[0].src, '/images/rooftop.jpg', hero.image]
 
 /* Carga: la marca cruza una ventana por la que pasan fotos del hotel.
    Al llegar a 100 la ventana se abre a pantalla completa y deja ver la página. */

@@ -20,6 +20,18 @@ export const nav = [
 
 export const hero = {
   image: img('hero'),
+  // Reel del hotel: los clips pasan uno tras otro con fundido (en celular se usa la versión -movil.mp4).
+  // Cuando tengas el video completo del hotel, deja solo ese: ['/videos/hotel.mp4'].
+  video: [
+    '/videos/rooftop.mp4',
+    '/videos/restaurante.mp4',
+    '/videos/suite-charlee.mp4',
+    '/videos/penthouse.mp4',
+    '/videos/junior-suite.mp4',
+    '/videos/deluxe.mp4',
+  ],
+  // Créditos que aparecen en las barras de cine durante la entrada
+  credits: ['The Charlee Hotel presenta', 'Medellín, Colombia'],
   labels: ['Hotel de diseño', 'Parque Lleras', 'Medellín', 'Explorar'],
   // Propósito de marca (manual, 1.8 “We exist to”)
   headline: ['Despierta el Charlee', 'que hay en ti.'],
@@ -87,11 +99,15 @@ export const suitesIntro = {
   title: ['No todo lujo necesita', 'hacer ruido.'],
 }
 
+// Recorrido del inicio (después de "No todo lujo necesita hacer ruido."): muestra todas las habitaciones
+// de `rooms` y se cambia con clic. `items` solo se usa en la pantalla de carga.
 export const cards = {
-  eyebrow: 'Suites',
+  eyebrow: 'Habitaciones',
   title: ['Otra manera', 'de quedarse.'],
-  caption: 'Dentro de la suite',
-  link: { label: 'Ver habitaciones', href: '/habitaciones' },
+  caption: 'Habitación',
+  cta: 'Ver habitación',
+  hint: 'Toca las flechas o las fotos para ver las demás',
+  link: { label: 'Ver todas', href: '/habitaciones' },
   items: [
     {
       kicker: 'La sala',
@@ -117,14 +133,60 @@ export const cards = {
   ],
 }
 
-export const rooftop = {
-  image: img('rooftop'),
-  alt: 'Rooftop de The Charlee al atardecer',
-  eyebrow: 'Explora el Rooftop',
-  chips: ['Piscina', 'Bar', 'Atardecer', 'Ciudad'],
-  title: 'Pasa adelante.',
-  text: 'Reserva tu estadía y vive Medellín desde su mejor altura: piscina, bar y la ciudad entera a tus pies.',
-  button: { label: 'Reservar', href: '#contacto' },
+// Envy Rooftop, Real Eatery y Gimnasio en el inicio (después de las habitaciones).
+// `word`: la palabra grande sobre cada arco · `video`: se reproduce al pasar el cursor (opcional).
+export const venues = {
+  eyebrow: 'Más allá de la habitación',
+  title: 'Todo, sin salir del hotel.',
+  text: 'Tres lugares dentro del hotel para que el día no tenga que salir del edificio.',
+  items: [
+    {
+      word: 'Sube.',
+      name: 'Envy Rooftop',
+      detail: 'Coctelería, piscina y atardecer',
+      href: '/rooftop',
+      image: img('pages/envy-1'),
+      alt: 'Piscina y terraza de Envy Rooftop',
+      video: '/videos/rooftop.mp4',
+    },
+    {
+      word: 'Come.',
+      name: 'Real Eatery',
+      detail: 'Cocina global, ingredientes locales',
+      href: '/restaurante',
+      image: img('pages/resto-1'),
+      alt: 'Real Eatery',
+      video: '/videos/restaurante.mp4',
+    },
+    {
+      word: 'Entrena.',
+      name: 'Gimnasio',
+      detail: 'Abierto de 5:00 a 23:00',
+      href: '/gimnasio',
+      image: img('pages/exp-6'),
+      alt: 'Gimnasio de The Charlee',
+      video: null,
+    },
+  ],
+}
+
+// Inicio: sección de experiencias. Las tarjetas salen de experiences.items (content-pages.js)
+export const homeExperiences = {
+  eyebrow: 'Experiencias',
+  title: 'Planes que pasan dentro de tu habitación.',
+  text: 'Masajes con jacuzzi, cenas privadas y un chef con parrilla en tu balcón.',
+  link: { label: 'Ver experiencias', href: '/experiencias' },
+}
+
+// Inicio: sección de eventos (la tarjeta que crece hasta llenar la pantalla)
+export const homeEvents = {
+  image: img('pages/exp-7'),
+  alt: 'Salón de eventos de The Charlee con mesas montadas',
+  eyebrow: 'Eventos en The Charlee',
+  chips: ['Bodas', 'Reuniones', 'Cenas', 'Fiestas'],
+  title: 'Celébralo aquí.',
+  text: 'Bodas, reuniones, cenas y fiestas frente al Parque Lleras. Tú eliges la fecha; nosotros nos encargamos del resto.',
+  button: { label: 'Cotizar mi evento', href: '/contacto?motivo=Evento' },
 }
 
 export const footer = {
@@ -162,6 +224,17 @@ export const footer = {
 // ───────────────────────── Habitaciones ─────────────────────────
 // Botón de reserva de todas las habitaciones: cambia el href por el enlace del motor de reservas.
 export const booking = { label: 'Reservar ahora', href: '#contacto' }
+
+// Barra de reserva del inicio (con fechas). Cuando tengas el motor de reservas, pon su enlace en `url`:
+// se le agregan las fechas como ?checkin=AAAA-MM-DD&checkout=AAAA-MM-DD (cambia los nombres si el motor usa otros).
+export const homeBooking = {
+  checkIn: 'Check In',
+  checkOut: 'Check Out',
+  button: 'Buscar disponibilidad',
+  buttonShort: 'Buscar',
+  url: null,
+  params: ['checkin', 'checkout'],
+}
 
 export const roomsPage = {
   eyebrow: 'Hotel The Charlee, El Poblado, Medellín',

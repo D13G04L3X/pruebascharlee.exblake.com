@@ -4,7 +4,7 @@ import { envy } from '../content'
 import BookBar from '../components/BookBar'
 import Footer from '../components/Footer'
 import { Heading, HoverList, Pill } from '../components/blocks'
-import { Chevron, EASE, FadeUp, Img, Roll, SiteLink, clamp01, pad, seg, useHeroVideo } from '../components/ui'
+import { Chevron, EASE, FadeUp, Img, Roll, SiteLink, Veil, clamp01, ez, pad, seg, useHeroVideo } from '../components/ui'
 
 /* Envy Rooftop tiene su propia arquitectura (toda la página en modo noche):
    1. Portada centrada con el logo de Envy Rooftop (manual de marca).
@@ -132,8 +132,15 @@ function EnvyHero({ ready, image, video, eyebrow, title, sub, ctas }) {
 
 /* ───────────── 2 · Presentación: título, texto y contactos como líneas grandes ───────────── */
 function Intro({ eyebrow, title, text, contacts, action }) {
+  // Nubes y velo que suben sobre el video (igual que en las habitaciones)
+  const { scrollY } = useScroll()
+  const t = useTransform(scrollY, (y) => 1.56 * clamp01(y / (window.innerHeight * 0.9)))
+  const opacity = useTransform(t, (v) => seg(v, 0.8, 0.5))
+  const y = useTransform(t, (v) => 48 * (1 - seg(v, 0.8, 0.6, ez.p3o)))
   return (
-    <section id="concepto" className="relative z-20 bg-ink px-6 py-24 text-bone md:px-10 lg:py-36">
+    <section id="concepto" className="relative z-20 bg-ink text-bone">
+      <Veil t={t} color="var(--color-ink)" />
+      <motion.div style={{ opacity, y }} className="relative z-40 px-6 py-24 md:px-10 lg:py-36">
       <div className="grid grid-cols-12 gap-x-6 gap-y-10">
         <div className="col-span-12 lg:col-span-5">
           <FadeUp as="p" className="label tracking-[0.24em] text-sage lg:text-xs">
@@ -179,6 +186,7 @@ function Intro({ eyebrow, title, text, contacts, action }) {
           </span>
         </SiteLink>
       </FadeUp>
+      </motion.div>
     </section>
   )
 }

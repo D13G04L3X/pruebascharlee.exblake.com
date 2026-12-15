@@ -48,6 +48,17 @@
     92% { transform: translateX(2px); }
   }
 
+  /* Grano de película: el ruido salta de posición como en un proyector */
+  --animate-film: film 0.9s steps(6) infinite;
+  @keyframes film {
+    0% { transform: translate(0, 0); }
+    20% { transform: translate(-4%, 3%); }
+    40% { transform: translate(3%, -5%); }
+    60% { transform: translate(-6%, -2%); }
+    80% { transform: translate(5%, 4%); }
+    100% { transform: translate(0, 0); }
+  }
+
   --animate-marquee: marquee 20s linear infinite;
   @keyframes marquee {
     to { transform: translateX(-33.333%); }
@@ -130,5 +141,5 @@ html.lenis, html.lenis body { height: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee { animation: none; }
+  .animate-marquee, .animate-film { animation: none; }
 }
