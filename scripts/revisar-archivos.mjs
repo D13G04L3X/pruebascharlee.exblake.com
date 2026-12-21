@@ -19,8 +19,17 @@ const usadas = new Map() // ruta -> de dónde sale
 // 1) Rutas escritas tal cual en el código (src/ e index.html)
 // src/imagenes.json se excluye: es un índice generado (npm run imagenes) y puede estar desactualizado
 const fuentes = ['index.html', ...listar('src').map((f) => 'src' + f).filter((f) => f !== 'src/imagenes.json')]
+// Los comentarios no cuentan: una ruta escrita como ejemplo o "para después"
+// (p. ej. // cuando tengas el video, pon '/videos/hotel.mp4') no la usa el sitio.
+const sinComentarios = (codigo, archivo) =>
+  archivo.endsWith('.html')
+    ? codigo.replace(/<!--[\s\S]*?-->/g, '')
+    : codigo
+        .replace(/\/\*[\s\S]*?\*\//g, '') // /* ... */ y {/* ... */} en JSX
+        .replace(/(^|[^:\\])\/\/.*$/gm, '$1') // // ... (sin tocar https:// ni rutas como '/images/...')
 for (const f of fuentes) {
-  for (const m of readFileSync(f, 'utf8').matchAll(/["'`](\/(?:images|videos)\/[^"'`$]+)["'`]/g)) usadas.set(m[1], f)
+  const codigo = sinComentarios(readFileSync(f, 'utf8'), f)
+  for (const m of codigo.matchAll(/["'`](\/(?:images|videos)\/[^"'`$]+)["'`]/g)) usadas.set(m[1], f)
 }
 
 // 2) Rutas que se arman con variables en los archivos de contenido (p. ej. /images/rooms/${media}-${i + 1}.jpg)

@@ -82,6 +82,8 @@ jobs:
             [ -f "$SALIDA$a" ] || { echo "::error::Falta $SALIDA$a"; exit 1; }
           done
           [ -f "$SALIDA/robots.txt" ] || { echo "::error::Falta robots.txt (va en public/robots.txt)."; exit 1; }
+          # Este es el sitio de PRUEBAS: nunca debe quedar indexable (sería contenido duplicado de thecharlee.com)
+          grep -qx 'Disallow: /' "$SALIDA/robots.txt" || { echo "::error::robots.txt permite indexar el sitio de pruebas. ¿Se publicó con INDEXAR=si? Eso es solo para el dominio real."; exit 1; }
           echo "Sitio generado OK: $(find "$SALIDA" -type f | wc -l) archivos, $(du -sh "$SALIDA" | cut -f1)"
 
       - name: Preparar la llave SSH
