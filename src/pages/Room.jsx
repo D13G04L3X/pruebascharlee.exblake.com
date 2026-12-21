@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
-import { AnimatePresence, animate, motion, useMotionValue, useMotionValueEvent, useScroll, useSpring, useTransform } from 'framer-motion'
+import { AnimatePresence, motion, useMotionValue, useMotionValueEvent, useScroll, useSpring, useTransform } from 'framer-motion'
 import { booking, brand, roomGeneral, roomNotes, rooms, roomsPage } from '../content'
 import BookBar from '../components/BookBar'
 import Footer from '../components/Footer'
 import Lightbox from '../components/Lightbox'
+import { Arrows, useDragCarousel } from '../components/DragCarousel'
 import {
   Chevron,
   Close,
@@ -307,69 +308,7 @@ function RoomGalleryDesktop({ room }) {
   )
 }
 
-/* Carrusel que se arrastra (o se desliza con el dedo) con flechas y barra de progreso.
-   Lo usan la galería en móvil y "Otras habitaciones", para que se comporten igual. */
-const ARROW =
-  'flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-ink/30 transition-colors duration-300 hover:bg-ink hover:text-bone disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-ink'
-
-function useDragCarousel() {
-  const wrap = useRef(null)
-  const track = useRef(null)
-  const wasDragged = useRef(false)
-  const [max, setMax] = useState(0)
-  const [edge, setEdge] = useState(-1) // -1 inicio · 0 medio · 1 final
-  const x = useMotionValue(0)
-  const progress = useTransform(x, (v) => (max ? clamp01(-v / max) : 0))
-  useMotionValueEvent(x, 'change', (v) => setEdge(v > -8 ? -1 : v < -max + 8 ? 1 : 0))
-
-  useEffect(() => {
-    const measure = () => {
-      if (!track.current) return
-      const m = Math.max(0, track.current.scrollWidth - wrap.current.clientWidth)
-      setMax(m)
-      if (x.get() < -m) x.set(-m)
-    }
-    measure()
-    const ro = new ResizeObserver(measure)
-    ro.observe(track.current)
-    ro.observe(wrap.current)
-    return () => ro.disconnect()
-  }, [x])
-
-  const go = (dir) => {
-    const first = track.current.firstElementChild
-    const stepSize = first.getBoundingClientRect().width + parseFloat(getComputedStyle(track.current).columnGap || 0)
-    const target = Math.max(-max, Math.min(0, Math.round((x.get() - dir * stepSize) / stepSize) * stepSize))
-    animate(x, target, { duration: 0.9, ease: EASE })
-  }
-
-  // Props del riel que se arrastra
-  const trackProps = {
-    ref: track,
-    style: { x },
-    drag: 'x',
-    dragConstraints: { left: -max, right: 0 },
-    dragElastic: 0.08,
-    dragTransition: { power: 0.25, timeConstant: 260 },
-    onDragStart: () => (wasDragged.current = true),
-    onDragEnd: () => setTimeout(() => (wasDragged.current = false), 50),
-  }
-
-  return { wrap, track, wasDragged, max, edge, progress, go, trackProps }
-}
-
-function Arrows({ go, edge, max }) {
-  return (
-    <div className="flex shrink-0 items-center gap-3">
-      <button type="button" aria-label="Anterior" onClick={() => go(-1)} disabled={edge === -1} className={ARROW}>
-        <Chevron dir={-1} />
-      </button>
-      <button type="button" aria-label="Siguiente" onClick={() => go(1)} disabled={edge === 1 || max === 0} className={ARROW}>
-        <Chevron dir={1} />
-      </button>
-    </div>
-  )
-}
+/* Carrusel arrastrable con flechas y barra de progreso: components/DragCarousel.jsx */
 
 /* Galería en móvil y tablet: mismo carrusel que "Otras habitaciones". Cada foto (con su pie)
    cabe completa bajo el header; el carrusel es un contenedor y 100cqh es su alto. */

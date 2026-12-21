@@ -153,9 +153,12 @@ const addDays = (s, n) => {
   const [y, m, d] = s.split('-').map(Number)
   return iso(new Date(y, m - 1, d + n))
 }
-const pretty = (s) => {
+// full: "21 de dic de 2026" · corta (celular): "21 dic"
+const pretty = (s, short = false) => {
   const [y, m, d] = s.split('-').map(Number)
-  return new Date(y, m - 1, d).toLocaleDateString('es-CO', { day: 'numeric', month: 'short', year: 'numeric' }).replace('.', '')
+  const opts = short ? { day: 'numeric', month: 'short' } : { day: 'numeric', month: 'short', year: 'numeric' }
+  const out = new Date(y, m - 1, d).toLocaleDateString('es-CO', opts).replace('.', '')
+  return short ? out.replace(' de ', ' ') : out
 }
 
 function DatesBar() {
@@ -191,7 +194,8 @@ function DateField({ label, value, min, onChange }) {
     <label className="relative flex cursor-pointer flex-col leading-none">
       <span className="text-[9px] uppercase tracking-[0.16em] text-bone/60 md:text-[10px]">{label}</span>
       <span className="mt-1 flex items-center gap-1.5 whitespace-nowrap text-xs font-medium tracking-[-0.01em] md:text-sm">
-        {pretty(value)}
+        <span className="sm:hidden">{pretty(value, true)}</span>
+        <span className="hidden sm:inline">{pretty(value)}</span>
         <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="text-bone/60">
           <path d="M6 9l6 6 6-6" />
         </svg>

@@ -42,11 +42,6 @@ const PAGES = {
     description: 'Cuatro espacios para reuniones, lanzamientos, cenas y celebraciones en The Charlee, El Poblado: Mezzanine, Salón Lleras, Real Eatery y Envy Rooftop.',
     image: '/_img/pages/exp-7-1600.webp',
   },
-  '/gimnasio': {
-    title: `Gimnasio y wellness | ${SITE}`,
-    description: 'Gimnasio con clases todos los días, entrenador personal, baño de vapor e hidromasaje al aire libre en The Charlee, El Poblado, Medellín.',
-    image: '/_img/pages/exp-6-1600.webp',
-  },
   '/contacto': {
     title: `Contacto | ${SITE}`,
     description: 'Escríbenos por WhatsApp, llámanos o visítanos en Calle 9A #37-16, El Poblado, Medellín, frente al Parque Lleras.',

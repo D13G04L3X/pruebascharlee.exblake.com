@@ -213,16 +213,18 @@ export function Lines({ lines, className = '', delay = 0, show = true, as: Tag =
   )
 }
 
-/* Texto que rueda hacia arriba en hover (el padre necesita la clase `group`). */
+/* Texto que rueda hacia arriba en hover (el padre necesita la clase `group`).
+   Cada copia viaja una línea más 0.4em: así las colitas de letras como p, g o j,
+   que bajan más que la línea, nunca se asoman en el renglón. */
 export function Roll({ children, className = '' }) {
   return (
     <span className={`relative inline-block overflow-hidden align-top ${className}`}>
-      <span className="block transition-transform duration-500 ease-out-expo group-hover:-translate-y-full">
+      <span className="block transition-transform duration-500 ease-out-expo group-hover:-translate-y-[calc(100%+0.4em)]">
         {children}
       </span>
       <span
         aria-hidden
-        className="absolute inset-0 translate-y-full transition-transform duration-500 ease-out-expo group-hover:translate-y-0"
+        className="absolute inset-0 translate-y-[calc(100%+0.4em)] transition-transform duration-500 ease-out-expo group-hover:translate-y-0"
       >
         {children}
       </span>
@@ -315,7 +317,9 @@ export function SiteLink({ href, children, onClick, ...rest }) {
       </a>
     )
   }
-  return <a href={href} onClick={onClick} {...rest}>{children}</a>
+  // Sitio externo (p. ej. el gimnasio aliado): en otra pestaña, para no sacar al huésped de la página
+  const ext = /^https?:\/\//.test(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {}
+  return <a href={href} onClick={onClick} {...ext} {...rest}>{children}</a>
 }
 
 /* Aparece subiendo al entrar en pantalla */

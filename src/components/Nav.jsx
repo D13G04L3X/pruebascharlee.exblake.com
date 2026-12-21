@@ -65,7 +65,7 @@ function Menu({ onClose }) {
                       style={{ opacity: hover === null || hover === i ? 1 : 0.3 }}
                     >
                       <span className="w-6 shrink-0 text-[10px] tabular-nums tracking-[0.12em] text-bone/50">{pad(i + 1)}</span>
-                      <Roll className="whitespace-nowrap font-display text-[clamp(1.2rem,min(6.4vw,3.3svh),1.8rem)] leading-[1.1] tracking-[-0.04em] md:text-[min(5.4vw,4.2svh)] lg:text-[min(3.2vw,6.6svh)]">
+                      <Roll className="-mb-[0.15em] whitespace-nowrap pb-[0.15em] font-display text-[clamp(1.2rem,min(6.4vw,3.3svh),1.8rem)] leading-[1.1] tracking-[-0.04em] md:text-[min(5.4vw,4.2svh)] lg:text-[min(2.35vw,6.6svh)] xl:text-[min(3.2vw,6.6svh)]">
                         {l.label}
                       </Roll>
                       <span className="ml-auto -translate-x-3 self-center text-lg opacity-0 transition-all duration-500 ease-out-expo group-hover:translate-x-0 group-hover:opacity-100 lg:text-2xl">
@@ -88,12 +88,20 @@ function Menu({ onClose }) {
                     </a>
                   ))}
                 </p>
+                {/* Políticas: los mismos enlaces legales del footer */}
+                <p className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1 text-[10px] tracking-[0.14em] sm:justify-start lg:gap-x-3 lg:tracking-[0.1em]">
+                  {footer.legal.map((l) => (
+                    <SiteLink key={l.label} href={l.href} onClick={onClose} className="text-bone/60 transition-colors hover:text-bone">
+                      {l.label}
+                    </SiteLink>
+                  ))}
+                </p>
               </motion.div>
-              <motion.div variants={fade} custom={1}>
+              <motion.div variants={fade} custom={1} className="shrink-0">
                 <SiteLink
                   href={booking.href}
                   onClick={onClose}
-                  className="group inline-block rounded-full bg-terracotta px-6 py-3 text-[11px] font-medium uppercase tracking-[0.18em] text-bone transition-colors hover:bg-terracotta-dark"
+                  className="group inline-block whitespace-nowrap rounded-full bg-terracotta px-6 py-3 text-[11px] font-medium uppercase tracking-[0.18em] text-bone transition-colors hover:bg-terracotta-dark"
                 >
                   <Roll>{booking.label} →</Roll>
                 </SiteLink>

@@ -1,17 +1,42 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { venues } from '../content'
-import { Chevron, EASE, Img, SiteLink, useIsDesktop } from './ui'
+import { Chevron, EASE, Img, SiteLink, pad, useIsDesktop } from './ui'
+import { DragRail } from './DragCarousel'
 
 /* Envy Rooftop, Real Eatery y Gimnasio, estilo Apple:
    fondo claro, titular centrado y tarjetas grandes de esquinas redondeadas
    con el texto arriba sobre la foto y un botón redondo abajo.
    - Escritorio: mosaico (bento). Envy grande a la izquierda, Eatery y Gimnasio a la derecha.
      Al pasar el cursor, la foto se acerca un poco y, si hay video, se reproduce.
-   - Celular: carrusel horizontal que se desliza con el dedo, con puntos y flechas abajo.
+   - Celular y tablet: el carrusel de "Otras habitaciones" (se arrastra, con barra de progreso y flechas).
    Al llegar, las tarjetas suben y crecen apenas (transform y opacidad: no se traba). */
 
 const inView = { once: true, margin: '-10% 0px' }
+
+/* Horario (gimnasio) sobre la foto, abajo, sobre una sombra para que se lea en cualquier foto.
+   Según el ancho de la tarjeta (container query): angosta → lista (días a la izquierda, hora a la derecha);
+   ancha → tres columnas separadas por líneas finas. */
+function Hours({ hours, className = '' }) {
+  return (
+    <>
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/65 via-black/25 to-transparent" />
+      <div className={`pointer-events-none absolute bottom-0 left-0 @container ${className}`}>
+        <dl className="grid max-w-[17rem] gap-y-1.5 text-white @[26rem]:max-w-none @[26rem]:grid-cols-3 @[26rem]:gap-x-4">
+          {hours.map((h) => (
+            <div
+              key={h.days}
+              className="flex items-baseline justify-between gap-4 @[26rem]:flex-col @[26rem]:items-start @[26rem]:justify-end @[26rem]:gap-0 @[26rem]:border-l @[26rem]:border-white/30 @[26rem]:pl-3 @[26rem]:first:border-l-0 @[26rem]:first:pl-0"
+            >
+              <dt className="text-[10px] uppercase leading-[1.3] tracking-[0.12em] text-white/70">{h.days}</dt>
+              <dd className="whitespace-nowrap text-sm font-semibold tabular-nums @[26rem]:mt-1 lg:text-[15px]">{h.time}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </>
+  )
+}
 
 function Card({ v, i, desktop, big, className = '' }) {
   const video = useRef(null)
@@ -38,7 +63,7 @@ function Card({ v, i, desktop, big, className = '' }) {
           <Img
             src={v.image}
             alt={v.alt}
-            sizes={desktop ? (big ? '50vw' : '45vw') : '84vw'}
+            sizes={desktop ? (big ? '50vw' : '45vw') : '(min-width: 768px) 52vw, 78vw'}
             className="h-full w-full transition-transform duration-[1.2s] ease-out-expo group-hover:scale-[1.04]"
           />
         </div>
@@ -68,6 +93,8 @@ function Card({ v, i, desktop, big, className = '' }) {
           </p>
         </div>
 
+        {v.hours && <Hours hours={v.hours} className="right-20 p-6 lg:right-24 lg:p-9" />}
+
         <span className="absolute bottom-5 right-5 flex h-10 w-10 items-center justify-center rounded-full bg-white/85 text-ink shadow-sm backdrop-blur-md transition-transform duration-500 ease-out-expo group-hover:scale-110 lg:bottom-7 lg:right-7 lg:h-11 lg:w-11">
           <Chevron dir={1} />
         </span>
@@ -76,77 +103,34 @@ function Card({ v, i, desktop, big, className = '' }) {
   )
 }
 
-/* Celular: carrusel con desplazamiento nativo y tope en cada tarjeta */
-export function Carousel({ children, label = '' }) {
-  const items = [].concat(children)
-  const track = useRef(null)
-  const [at, setAt] = useState(0)
-
-  useEffect(() => {
-    const el = track.current
-    if (!el) return
-    let raf = 0
-    const onScroll = () => {
-      cancelAnimationFrame(raf)
-      raf = requestAnimationFrame(() => {
-        const card = el.firstElementChild
-        if (!card) return
-        const step = card.getBoundingClientRect().width + 16
-        setAt(Math.max(0, Math.min(items.length - 1, Math.round(el.scrollLeft / step))))
-      })
-    }
-    el.addEventListener('scroll', onScroll, { passive: true })
-    return () => {
-      el.removeEventListener('scroll', onScroll)
-      cancelAnimationFrame(raf)
-    }
-  }, [items.length])
-
-  const go = (n) => {
-    const el = track.current
-    const card = el?.children[n]
-    if (card)
-      el.scrollTo({
-        left: card.offsetLeft - el.firstElementChild.offsetLeft,
-        behavior: 'smooth',
-      })
-  }
-
+/* Celular y tablet: el mismo carrusel de "Otras habitaciones" (se arrastra, con flechas y barra de progreso).
+   Cada tarjeta: foto con su número y, debajo, nombre y detalle. */
+function VenueSlide({ v, i, total, slide, cap, wasDragged }) {
   return (
-    <>
-      <div
-        ref={track}
-        className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-6 px-6 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        style={{ overscrollBehaviorX: 'contain' }}
-      >
-        {items}
+    <SiteLink
+      href={v.href}
+      draggable={false}
+      onClick={(e) => wasDragged.current && e.preventDefault()}
+      className={`group flex h-full shrink-0 select-none flex-col ${slide}`}
+    >
+      <div className="relative min-h-0 flex-1 overflow-hidden rounded-[24px] bg-ink md:rounded-[32px]">
+        <Img src={v.image} alt={v.alt} sizes="(min-width: 768px) 46vw, 78vw" className="pointer-events-none h-full w-full" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/25" />
+        {v.hours && <Hours hours={v.hours} className="right-0 p-5 md:p-7" />}
+        <span className="pointer-events-none absolute right-0 top-0 p-5 text-[11px] uppercase tabular-nums tracking-[0.18em] text-white md:p-7">
+          {pad(i + 1)} <span className="opacity-50">/ {pad(total)}</span>
+        </span>
       </div>
-
-      <div className="mt-6 flex items-center justify-between">
-        <div className="flex gap-2" aria-hidden>
-          {items.map((_, i) => (
-            <span
-              key={i}
-              className={`h-2 rounded-full transition-all duration-500 ease-out-expo ${i === at ? 'w-6 bg-ink' : 'w-2 bg-ink/25'}`}
-            />
-          ))}
+      <div className={`${cap} shrink-0 pt-4`}>
+        <div className="flex items-center justify-between gap-4">
+          <h3 className="truncate text-[clamp(1.4rem,6vw,2.25rem)] font-medium leading-[1.05] tracking-[-0.05em]">{v.name}</h3>
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-ink/25 transition-all duration-500 ease-out-expo group-hover:border-ink group-hover:bg-ink group-hover:text-bone">
+            <Chevron dir={1} />
+          </span>
         </div>
-        <div className="flex gap-3">
-          {[-1, 1].map((d) => (
-            <button
-              key={d}
-              type="button"
-              onClick={() => go(at + d)}
-              disabled={d < 0 ? at === 0 : at === items.length - 1}
-              aria-label={`${d < 0 ? 'Anterior' : 'Siguiente'} ${label}`.trim()}
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-ink/10 text-ink transition-opacity disabled:opacity-35"
-            >
-              <Chevron dir={d} />
-            </button>
-          ))}
-        </div>
+        <p className="mt-1 line-clamp-2 text-sm leading-[1.3] tracking-[-0.01em] text-ink/60">{v.detail}</p>
       </div>
-    </>
+    </SiteLink>
   )
 }
 
@@ -191,11 +175,20 @@ export default function Venues() {
             ))}
           </div>
         ) : (
-          <Carousel label="lugar">
-            {venues.items.map((v, i) => (
-              <Card key={v.name} v={v} i={i} desktop={false} className="aspect-[4/5] w-[84%] shrink-0 snap-start" />
-            ))}
-          </Carousel>
+          <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={inView}
+          transition={{ duration: 1, ease: EASE }}
+        >
+          <DragRail label="lugar">
+            {({ slide, cap, wasDragged }) =>
+              venues.items.map((v, i) => (
+                <VenueSlide key={v.name} v={v} i={i} total={venues.items.length} slide={slide} cap={cap} wasDragged={wasDragged} />
+              ))
+            }
+          </DragRail>
+        </motion.div>
         )}
       </motion.div>
     </section>

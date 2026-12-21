@@ -59,11 +59,12 @@ const PRESET = {
   },
   mobile: {
     hero: { left: 0, top: 0, width: 100, height: 100, borderRadius: 0, opacity: 1 },
-    main: { left: 4, top: 3, width: 92, height: 50, borderRadius: 28, opacity: 1 },
-    prev: { left: 4, top: 84, width: 22, height: 12, ...thumb, opacity: 1 },
-    next: { left: 74, top: 84, width: 22, height: 12, ...thumb, opacity: 1 },
-    out: { left: 4, top: 84, width: 22, height: 12, ...thumb, opacity: 0 },
-    wait: { left: 74, top: 84, width: 22, height: 12, ...thumb, opacity: 0 },
+    // Celular: foto arriba, texto al medio y una fila abajo: [miniatura] ‹ 01 / 05 › [miniatura]
+    main: { left: 4, top: 2.5, width: 92, height: 46, borderRadius: 28, opacity: 1 },
+    prev: { left: 4, top: 88.5, width: 15, height: 8.5, borderRadius: 14, opacity: 1 },
+    next: { left: 81, top: 88.5, width: 15, height: 8.5, borderRadius: 14, opacity: 1 },
+    out: { left: 4, top: 88.5, width: 15, height: 8.5, borderRadius: 14, opacity: 0 },
+    wait: { left: 81, top: 88.5, width: 15, height: 8.5, borderRadius: 14, opacity: 0 },
   },
 }
 // Distancia circular: después de la última vuelve la primera (y al revés)
@@ -234,7 +235,7 @@ function Rooms() {
         </div>
 
         {/* Texto de cada habitación: número, nombre, frase, ficha en 4 columnas, comodidades y botón */}
-        <div className="absolute bottom-[17%] left-[6%] right-[6%] top-[55%] lg:bottom-[20%] lg:left-[74%] lg:right-[3%] lg:top-[10%]">
+        <div className="absolute bottom-[14%] left-[6%] right-[6%] top-[51%] lg:bottom-[20%] lg:left-[74%] lg:right-[3%] lg:top-[10%]">
           {rooms.map((r, i) => {
             const d = offset(i, cur, n)
             const state = phase < 1 ? -1 : d === 0 ? 0 : d < 0 ? 1 : -1
@@ -262,10 +263,10 @@ function Rooms() {
                   {r.statement}
                 </Piece>
                 <Piece state={state} delay={base + 0.18} as="div" className="mt-3 lg:mt-6">
-                  <dl className="grid grid-cols-4 divide-x divide-ink/15 border-y border-ink/15 py-2.5 lg:py-3.5">
+                  <dl className="grid grid-cols-[repeat(4,auto)] justify-between divide-x divide-ink/15 border-y border-ink/15 py-2.5 lg:py-3.5">
                     {r.specs.map((s, k) => (
-                      <div key={s.label} className={`min-w-0 ${k === 0 ? 'pr-2' : 'px-2 lg:px-3'}`}>
-                        <dt className="truncate text-[9px] uppercase tracking-[0.12em] text-ink/55 lg:text-[10px]">{s.label}</dt>
+                      <div key={s.label} className={`min-w-0 ${k === 0 ? 'pr-3' : k === 3 ? 'pl-3' : 'px-3'}`}>
+                        <dt className="whitespace-nowrap text-[9px] uppercase tracking-[0.1em] text-ink/55 lg:text-[10px]">{s.label}</dt>
                         <dd className="mt-1 whitespace-nowrap text-base font-medium leading-none tracking-[-0.03em] lg:mt-1.5 lg:text-xl">{s.value}</dd>
                       </div>
                     ))}
@@ -301,7 +302,7 @@ function Rooms() {
 
         {/* Navegación: flechas y contador; en escritorio, además, la lista de todas las habitaciones */}
         <motion.div
-          className="absolute inset-x-0 bottom-[3.2%] z-20 flex justify-center lg:inset-x-auto lg:bottom-[3.4%] lg:left-[2.6%] lg:block lg:w-[clamp(13rem,20vw,17rem)]"
+          className="absolute inset-x-0 bottom-[3%] z-20 flex h-[8.5%] items-center justify-center lg:h-auto lg:inset-x-auto lg:bottom-[3.4%] lg:left-[2.6%] lg:block lg:w-[clamp(13rem,20vw,17rem)]"
           initial={false}
           animate={{ opacity: phase === 1 ? 1 : 0, y: phase === 1 ? 0 : 12 }}
           transition={{ duration: 0.6, ease: INOUT, delay: phase === 1 && fromCover ? 0.6 : 0 }}

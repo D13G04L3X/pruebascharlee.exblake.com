@@ -23,7 +23,8 @@ function Venue({ data, ready, dark = false, listId }) {
 
       <Slides items={data.panels} id="detalle" dark={dark} />
 
-      <Band dark={dark} id={listId} className="px-6 py-24 md:px-10 lg:py-36">
+      {/* z-[35]: por encima del footer (z-30), para que la foto que sigue al mouse no quede cortada en las últimas filas */}
+      <Band dark={dark} id={listId} z="z-[35]" className="px-6 py-24 md:px-10 lg:py-36">
         <Heading eyebrow={data.menu.eyebrow} title={data.menu.title} className="mb-12 lg:mb-20">
           <Pill href={data.cta.panel === false ? data.cta.button.href : '#reservar'} dark={dark}>
             {data.cta.button.label}

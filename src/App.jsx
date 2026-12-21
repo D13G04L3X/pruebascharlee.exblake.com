@@ -19,11 +19,9 @@ const Experiences = lazy(() => import('./pages/Experiences'))
 const Gallery = lazy(() => import('./pages/Gallery'))
 const About = lazy(() => import('./pages/About'))
 const Events = lazy(() => import('./pages/Events'))
-const Gym = lazy(() => import('./pages/Gym'))
 const Contact = lazy(() => import('./pages/Contact'))
 const DataPolicy = lazy(() => import('./pages/Legal').then((m) => ({ default: m.DataPolicy })))
 const PrivacyNotice = lazy(() => import('./pages/Legal').then((m) => ({ default: m.PrivacyNotice })))
-
 
 const scrollTo = (target, opts) => {
   if (window.lenis?.scrollTo) window.lenis.scrollTo(target, { force: true, ...opts })
@@ -87,7 +85,6 @@ const PAGES = [
   { path: '/galeria', render: (ready) => <Gallery ready={ready} /> },
   { path: '/hotel', render: (ready) => <About ready={ready} /> },
   { path: '/eventos', render: (ready) => <Events ready={ready} /> },
-  { path: '/gimnasio', render: (ready) => <Gym ready={ready} /> },
   { path: '/contacto', render: (ready) => <Contact ready={ready} /> },
   { path: '/tratamiento-de-datos', render: (ready) => <DataPolicy ready={ready} /> },
   { path: '/aviso-de-privacidad', render: (ready) => <PrivacyNotice ready={ready} /> },
@@ -154,13 +151,13 @@ export default function App() {
         <Curtain />
         <Nav ready={ready} />
         <Suspense fallback={null}>
-        <Routes>
-          {/* Solo las páginas activas (src/site.js); el resto redirige a HOME */}
-          {PAGES.filter((pg) => isEnabled(pg.path)).map((pg) => (
-            <Route key={pg.path} path={pg.path} element={pg.render(ready)} />
-          ))}
-          <Route path="*" element={<Navigate to={HOME} replace />} />
-        </Routes>
+          <Routes>
+            {/* Solo las páginas activas (src/site.js); el resto redirige a HOME */}
+            {PAGES.filter((pg) => isEnabled(pg.path)).map((pg) => (
+              <Route key={pg.path} path={pg.path} element={pg.render(ready)} />
+            ))}
+            <Route path="*" element={<Navigate to={HOME} replace />} />
+          </Routes>
         </Suspense>
       </BrowserRouter>
     </MotionConfig>

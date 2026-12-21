@@ -251,7 +251,8 @@ export default function Envy({ ready }) {
       <Intro {...intro} />
       <Spaces {...spaces} />
 
-      <section id="barra" className="relative z-20 bg-ink px-6 pb-12 text-bone md:px-10 lg:pb-16">
+      {/* z-[35]: por encima del footer (z-30), para que la foto que sigue al mouse no quede cortada en las últimas filas */}
+      <section id="barra" className="relative z-[35] bg-ink px-6 pb-12 text-bone md:px-10 lg:pb-16">
         <Heading eyebrow={menu.eyebrow} title={menu.title} className="mb-12 lg:mb-20">
           <Pill href={menu.button.href} dark>
             {menu.button.label}

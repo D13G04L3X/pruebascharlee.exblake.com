@@ -9,10 +9,13 @@ import { Chevron, EASE, INOUT, Img, Roll, SiteLink } from './ui'
    3. Barra final: © y derechos · crédito a ExBlake · volver arriba.
    Detrás de todo, el nombre del hotel enorme y tenue. */
 
+/* El recorte sigue la curva de la tarjeta ("round") y se quita al terminar: un inset() recto dejaba ver la
+   sombra en las cuatro esquinas redondeadas como cuñas oscuras */
 const frame = {
-  hide: { clipPath: 'inset(0% 100% 0% 0%)' },
+  hide: { clipPath: 'inset(0% 100% 0% 0% round 36px)' },
   show: {
-    clipPath: 'inset(0% 0% 0% 0%)',
+    clipPath: 'inset(0% 0% 0% 0% round 36px)',
+    transitionEnd: { clipPath: 'none' },
     transition: { duration: 1.2, ease: INOUT, delayChildren: 0.55, staggerChildren: 0.05 },
   },
 }
@@ -129,9 +132,7 @@ export default function Footer({ dark = false, bg }) {
     >
       <motion.div
         variants={frame}
-        className={`relative overflow-hidden rounded-[24px] bg-ink text-bone md:rounded-[36px] ${
-          dark ? 'shadow-[0_30px_80px_-20px_rgba(0,0,0,0.55)] ring-1 ring-bone/12' : 'shadow-[0_30px_80px_-30px_rgba(69,70,60,0.6)]'
-        }`}
+        className={`relative overflow-hidden rounded-[24px] bg-ink text-bone md:rounded-[36px] ${dark ? 'ring-1 ring-bone/12' : ''}`}
       >
         {/* 1 · Bloque superior con foto */}
         <div className="relative overflow-hidden">
@@ -141,13 +142,6 @@ export default function Footer({ dark = false, bg }) {
           </div>
           <div className="relative flex flex-col gap-8 px-5 pb-14 pt-8 max-md:items-center max-md:text-center md:px-10 md:pb-14 md:pt-10 lg:flex-row lg:items-end lg:justify-between lg:px-14 lg:pb-16 lg:pt-14">
             <div>
-              <Rev className="mb-5 flex items-center gap-2.5 text-[10px] uppercase tracking-[0.2em] text-bone/70 max-md:justify-center md:text-[11px]">
-                <span className="relative flex h-2 w-2 shrink-0">
-                  <span aria-hidden className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sage/70" />
-                  <span aria-hidden className="relative inline-flex h-2 w-2 rounded-full bg-sage" />
-                </span>
-                {footer.status}
-              </Rev>
               <Rev wrap="overflow-hidden pb-[0.12em]">
                 <h2 className="max-w-[12ch] max-md:mx-auto text-[clamp(2.4rem,11vw,6.5rem)] font-medium leading-[0.95] tracking-[-0.045em] lg:text-[clamp(3rem,6.5vw,6.5rem)]">
                   {footer.tagline}
@@ -173,15 +167,17 @@ export default function Footer({ dark = false, bg }) {
         {/* 2 · Columnas */}
         <div className="relative px-5 md:px-10 lg:px-14">
           <Rule />
-          <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-10 max-md:grid-cols-1 max-md:text-center md:py-14 lg:grid-cols-[1.3fr_1.5fr_0.9fr_1.1fr] lg:gap-10">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-10 max-md:grid-cols-1 max-md:text-center md:py-14 lg:grid-cols-[1.6fr_1.5fr_0.9fr_1.1fr] lg:gap-10">
             {/* El hotel */}
             <div className="col-span-2 max-md:col-span-1 lg:col-span-1">
               <Rev>
-                <SiteLink href="/" className="inline-block" aria-label="The Charlee, inicio">
+                {/* El logo tiene trazos muy finos ("THE" y "A joyful stay"): se muestra grande y con una sombra blanca
+                    de 0.35 px a la derecha y abajo que los engrosa apenas, para que no se pierdan sobre el fondo oscuro */}
+                <SiteLink href="/" className="inline-block lg:block" aria-label="The Charlee, inicio">
                   <img
                     src="/images/logos/charlee-footer.svg"
                     alt="The Charlee, a joyful stay"
-                    className="block h-10 w-auto brightness-0 invert md:h-12"
+                    className="block h-[68px] w-auto [filter:brightness(0)_invert(1)_drop-shadow(0.35px_0_0_#fff)_drop-shadow(0_0.35px_0_#fff)] md:h-20 lg:h-auto lg:w-full lg:max-w-[21rem]"
                   />
                 </SiteLink>
               </Rev>

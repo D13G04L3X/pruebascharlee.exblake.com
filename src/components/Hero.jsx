@@ -9,7 +9,13 @@ import { EASE, INOUT, Img, clamp01, ez, seg } from './ui'
    queda fijo y al hacer scroll las barras se retiran mientras la página sube por encima.
    Para que nada se trabe, todo lo animado es transform u opacidad (nada de blur ni de cambiar alturas). */
 
-const BAR = 0.22 // alto de cada barra en formato panorámico (fracción de media pantalla: 22% de 50% = 11%)
+// Alto de cada barra en formato panorámico, como fracción de media pantalla (0.22 = 11% de la pantalla).
+// En pantallas bajas (celulares pequeños) crece lo justo para que el crédito de arriba no quede pegado al menú.
+const barFor = () => {
+  if (typeof window === 'undefined') return 0.22
+  const navH = window.innerWidth >= 768 ? 64 : 56
+  return Math.min(0.32, Math.max(0.22, (navH + 52) / (window.innerHeight / 2)))
+}
 const OPEN = 1.4 // el obturador termina de abrirse
 
 const CLIP_MS = 6000 // cuánto dura cada toma del reel
@@ -138,12 +144,13 @@ export default function Hero({ ready }) {
 
   // Barras de cine: la entrada las lleva de pantalla negra (1) a formato panorámico (BAR) y ahí se quedan;
   // al hacer scroll se retiran y la página sigue. Todo con scaleY (sin cambiar alturas).
+  const [BAR] = useState(barFor)
   const shutter = useMotionValue(reduced ? BAR : 1)
   useEffect(() => {
     if (!play) return
     const c = animate(shutter, BAR, { duration: reduced ? 0 : OPEN, ease: INOUT })
     return () => c.stop()
-  }, [play, reduced, shutter])
+  }, [play, reduced, shutter, BAR])
   const leave = useTransform(p, (v) => seg(v, 0, 0.35, ez.p2io)) // 0 → 1 al hacer scroll
   const barScale = useTransform([shutter, leave], ([s, l]) => s * (1 - l))
   const creditsOpacity = useTransform(p, (v) => 1 - seg(v, 0, 0.15))
@@ -198,12 +205,16 @@ export default function Hero({ ready }) {
           style={{ scaleY: barScale, transformOrigin: 'bottom' }}
         />
         <motion.div style={{ opacity: creditsOpacity }}>
-          <div className="absolute inset-x-0 top-0 flex h-[11%] items-end justify-center">
-            <motion.p className="pb-[clamp(0.75rem,2.5vh,1.75rem)] text-[10px] uppercase tracking-[0.4em] text-white/70 md:text-[11px]" {...credit(OPEN - 0.5)}>
+          {/* Centrado en el espacio libre entre el menú y el borde de la barra */}
+          <div
+            className="absolute inset-x-0 flex items-center justify-center"
+            style={{ top: 'var(--nav-h)', height: `calc(${BAR * 50}% - var(--nav-h))` }}
+          >
+            <motion.p className="text-[10px] uppercase tracking-[0.4em] text-white/70 md:text-[11px]" {...credit(OPEN - 0.5)}>
               {hero.credits[0]}
             </motion.p>
           </div>
-          <div className="absolute inset-x-0 bottom-0 flex h-[11%] items-start justify-center">
+          <div className="absolute inset-x-0 bottom-0 flex items-start justify-center" style={{ height: `${BAR * 50}%` }}>
             <motion.p className="pt-[clamp(0.75rem,2.5vh,1.75rem)] text-[10px] uppercase tracking-[0.4em] text-white/70 md:text-[11px]" {...credit(OPEN - 0.3)}>
               {hero.credits[1]}
             </motion.p>
@@ -213,7 +224,7 @@ export default function Hero({ ready }) {
 
       {/* Pausa del video: centrado en la barra de abajo, a la derecha */}
       {(playing || paused) && (
-        <motion.div style={{ opacity: creditsOpacity }} className="absolute bottom-[calc(5.5%-1rem)] right-6 z-40 md:right-10">
+        <motion.div style={{ opacity: creditsOpacity, bottom: `calc(${BAR * 25}% - 1rem)` }} className="absolute right-6 z-40 md:right-10">
         <motion.button
           type="button"
           onClick={() => setPaused((x) => !x)}
