@@ -25,20 +25,6 @@
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Halo suave que late alrededor del botón principal (Reservar) para llamar la atención */
-  --animate-halo: halo 2.8s ease-out infinite;
-  @keyframes halo {
-    0% { box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4), 0 0 0 0 rgba(180, 104, 83, 0.55); }
-    70%, 100% { box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4), 0 0 0 16px rgba(180, 104, 83, 0); }
-  }
-
-  /* Versión discreta del halo para la barra flotante de reserva: más lenta y tenue */
-  --animate-halo-soft: halo-soft 3.6s ease-out infinite;
-  @keyframes halo-soft {
-    0% { box-shadow: 0 0 0 0 rgba(180, 104, 83, 0.5); }
-    60%, 100% { box-shadow: 0 0 0 9px rgba(180, 104, 83, 0); }
-  }
-
   /* La flecha avanza un poco cada pocos segundos, invitando a hacer clic */
   --animate-nudge: nudge 3.6s ease-in-out infinite;
   @keyframes nudge {
@@ -126,6 +112,35 @@ html.lenis, html.lenis body { height: auto; }
     position: absolute;
     border-radius: 9999px;
     background: currentColor;
+  }
+
+  /* Halo que late alrededor del botón principal (Reservar). Es una copia del botón detrás de él
+     que crece y se desvanece: solo transform y opacidad, así lo anima la GPU sin recalcular la página
+     (antes animaba box-shadow y Lighthouse lo marcaba como "animación no compuesta").
+     .halo-soft: versión discreta y más lenta para la barra flotante de reserva. */
+  .halo, .halo-soft { position: relative; isolation: isolate; }
+  .halo { box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4); }
+  .halo::after, .halo-soft::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: rgb(180 104 83 / 0.55);
+    opacity: 0;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .halo::after { animation: halo 2.8s ease-out infinite; }
+    .halo-soft::after { animation: halo-soft 3.6s ease-out infinite; }
+  }
+  @keyframes halo {
+    0% { transform: scale(1); opacity: 1; }
+    70%, 100% { transform: scale(1.12, 1.6); opacity: 0; }
+  }
+  @keyframes halo-soft {
+    0% { transform: scale(1); opacity: 0.9; }
+    60%, 100% { transform: scale(1.07, 1.4); opacity: 0; }
   }
 
   /* Grano sutil sobre los placeholders */

@@ -128,7 +128,7 @@ function VenueSlide({ v, i, total, slide, cap, wasDragged }) {
             <Chevron dir={1} />
           </span>
         </div>
-        <p className="mt-1 line-clamp-2 text-sm leading-[1.3] tracking-[-0.01em] text-ink/60">{v.detail}</p>
+        <p className="mt-1 line-clamp-2 text-sm leading-[1.3] tracking-[-0.01em] text-ink/80">{v.detail}</p>
       </div>
     </SiteLink>
   )

@@ -153,7 +153,7 @@ export default function Footer({ dark = false, bg }) {
             <Rev wrap="-m-12 overflow-hidden p-12 lg:-m-14 lg:mb-8 lg:p-14">
               <SiteLink
                 href={booking.href}
-                className="group inline-flex items-center gap-4 rounded-full bg-terracotta py-2 pl-6 pr-2 text-[12px] font-semibold uppercase tracking-[0.16em] text-bone transition-[background-color,transform] duration-300 motion-safe:animate-halo hover:scale-[1.03] hover:bg-terracotta-dark md:text-[13px]"
+                className="group inline-flex items-center gap-4 rounded-full bg-terracotta py-2 pl-6 pr-2 text-[12px] font-semibold uppercase tracking-[0.16em] text-bone transition-[background-color,transform] duration-300 halo hover:scale-[1.03] hover:bg-terracotta-dark md:text-[13px]"
               >
                 <Roll>{booking.label}</Roll>
                 <span className="flex h-10 w-10 items-center justify-center rounded-full bg-bone text-terracotta transition-transform duration-500 ease-out-expo group-hover:translate-x-1">
@@ -177,6 +177,8 @@ export default function Footer({ dark = false, bg }) {
                   <img
                     src="/images/logos/charlee-footer.svg"
                     alt="The Charlee, a joyful stay"
+                    width="367"
+                    height="87"
                     className="block h-[68px] w-auto [filter:brightness(0)_invert(1)_drop-shadow(0.35px_0_0_#fff)_drop-shadow(0_0.35px_0_#fff)] md:h-20 lg:h-auto lg:w-full lg:max-w-[21rem]"
                   />
                 </SiteLink>
@@ -250,13 +252,13 @@ export default function Footer({ dark = false, bg }) {
           </div>
         </div>
 
-        {/* Nombre del hotel enorme y tenue, al fondo */}
+        {/* Nombre del hotel enorme y tenue, al fondo. Es decoración: se dibuja con CSS (::before) para que
+            los lectores de pantalla y la revisión de contraste no lo tomen como texto */}
         <div
           aria-hidden
-          className="pointer-events-none -mt-[3vw] select-none overflow-hidden whitespace-nowrap px-5 text-center text-[14.5vw] font-semibold leading-[0.75] tracking-[-0.06em] text-bone/[0.05] md:px-10"
-        >
-          The Charlee
-        </div>
+          data-text="The Charlee"
+          className="pointer-events-none -mt-[3vw] select-none overflow-hidden whitespace-nowrap px-5 text-center text-[14.5vw] font-semibold leading-[0.75] tracking-[-0.06em] text-bone/[0.05] before:content-[attr(data-text)] md:px-10"
+        />
       </motion.div>
     </motion.footer>
   )

@@ -1,4 +1,5 @@
 // Todo el texto y las rutas de imágenes viven aquí.
+import { vid } from './medios'
 // Las fotos van en /public/images con estos nombres (jpg o webp, cambia la extensión aquí).
 const img = (name) => `/images/${name}.jpg`
 
@@ -20,16 +21,11 @@ export const nav = [
 
 export const hero = {
   image: img('hero'),
+  // Celular: primer cuadro del video vertical (index.html la pide antes de que cargue el JavaScript)
+  imageMobile: img('hero-movil'),
   // Reel del hotel: los clips pasan uno tras otro con fundido (en celular se usa la versión -movil.mp4).
-  // Cuando tengas el video completo del hotel, deja solo ese: ['/videos/hotel.mp4'].
-  video: [
-    '/videos/rooftop.mp4',
-    '/videos/restaurante.mp4',
-    '/videos/suite-charlee.mp4',
-    '/videos/penthouse.mp4',
-    '/videos/junior-suite.mp4',
-    '/videos/deluxe.mp4',
-  ],
+  // Video institucional del hotel (scripts/preparar-medios.mjs). Con un solo clip se repite en bucle.
+  video: [vid('/videos/institucional.mp4')],
   // Créditos que aparecen en las barras de cine durante la entrada
   credits: ['The Charlee Hotel presenta', 'Medellín, Colombia'],
   labels: ['Hotel de diseño', 'Parque Lleras', 'Medellín', 'Explorar'],
@@ -50,8 +46,8 @@ export const gallery = {
     { src: img('galeria-2'), alt: 'Lobby' },
     { src: img('galeria-3'), alt: 'Suite' },
     { src: img('galeria-4'), alt: 'Piscina' },
-    { src: img('galeria-5'), alt: 'Vista aérea' },
-    { src: img('galeria-6'), alt: 'El hotel de noche' },
+    { src: img('galeria-5'), alt: 'Medellín desde Envy Rooftop' },
+    { src: img('galeria-6'), alt: 'La barra del hotel de noche' },
   ],
 }
 
@@ -84,13 +80,13 @@ export const features = [
     title: 'Proporción antes que exceso.',
     text: 'Cada piso se abre hacia afuera. Balcones amplios, techos altos y una fachada que deja entrar el barrio sin perder la calma.',
     src: img('detalle-dia'),
-    alt: 'El edificio de día',
+    alt: 'Envy Rooftop de día',
   },
   {
     title: 'Cuando cae la tarde, cambia todo.',
     text: 'La luz baja por las montañas, el parque se enciende y el edificio se vuelve un mirador sobre la ciudad.',
     src: img('detalle-noche'),
-    alt: 'El edificio al atardecer',
+    alt: 'Real Eatery de noche',
   },
 ]
 
@@ -147,7 +143,7 @@ export const venues = {
       href: '/rooftop',
       image: img('pages/envy-1'),
       alt: 'Piscina y terraza de Envy Rooftop',
-      video: '/videos/rooftop.mp4',
+      video: vid('/videos/rooftop.mp4'),
     },
     {
       word: 'Come.',
@@ -156,7 +152,7 @@ export const venues = {
       href: '/restaurante',
       image: img('pages/resto-1'),
       alt: 'Real Eatery',
-      video: '/videos/restaurante.mp4',
+      video: vid('/videos/restaurante.mp4'),
     },
     {
       word: 'Entrena.',
@@ -171,7 +167,7 @@ export const venues = {
       href: 'https://ultragym.co/',
       image: img('pages/exp-6'),
       alt: 'Ultra Wellness Center, el gimnasio dentro de The Charlee',
-      video: null,
+      video: vid('/videos/gym.mp4'),
     },
   ],
 }
@@ -187,7 +183,7 @@ export const homeExperiences = {
 // Inicio: sección de eventos (la tarjeta que crece hasta llenar la pantalla)
 export const homeEvents = {
   image: img('pages/exp-7'),
-  alt: 'Salón de eventos de The Charlee con mesas montadas',
+  alt: 'Sala de reuniones de The Charlee',
   eyebrow: 'Eventos en The Charlee',
   chips: ['Bodas', 'Reuniones', 'Cenas', 'Fiestas'],
   title: 'Celébralo aquí.',
@@ -286,10 +282,10 @@ export const roomNotes = {
 
 // Una página por habitación en /habitaciones/<slug>.
 // Fotos: /public/images/rooms/<slug>-1.jpg … <slug>-<count>.jpg (la -1 es la portada).
-// video: nombre del archivo en /public/videos/<video>.mp4 (cuando subas los nuevos, pon el slug: king, doble…).
+// video: nombre del archivo en /public/videos/<video>.mp4 (cada habitación tiene el suyo con su slug).
 const room = (slug, video, count, data) => ({
   slug,
-  video: `/videos/${video}.mp4`,
+  video: vid(`/videos/${video}.mp4`),
   images: Array.from({ length: count }, (_, i) => ({
     src: `/images/rooms/${slug}-${i + 1}.jpg`,
     alt: `${data.name}, foto ${i + 1}`,
@@ -312,7 +308,7 @@ const specs = (size, beds) => [
 ]
 
 export const rooms = [
-  room('king', 'deluxe', 4, {
+  room('king', 'king', 4, {
     name: 'King',
     tagline: ['Una habitación para', 'una estancia prestigiosa.'],
     meta: ['45 m²', '2 huéspedes', '1 cama', '1 baño', 'WiFi gratis', 'Aire acondicionado', 'Maxi bar'],
@@ -322,7 +318,7 @@ export const rooms = [
     specs: specs('45 m²', '1'),
     features: [{ label: 'Internet', value: 'Alta velocidad' }, { label: 'Televisión', value: 'Pantalla plana' }, BALCON, UBICACION],
   }),
-  room('doble', 'junior-suite', 4, {
+  room('doble', 'doble', 4, {
     name: 'Doble',
     tagline: ['Una estancia diseñada', 'para compartir momentos.'],
     meta: ['45 m²', '2 huéspedes', '2 camas', '1 baño', 'WiFi gratis', 'Aire acondicionado', 'Maxi bar'],
@@ -332,7 +328,7 @@ export const rooms = [
     specs: specs('45 m²', '2'),
     features: [{ label: 'Internet', value: 'Alta velocidad' }, { label: 'Televisión', value: 'Pantalla plana' }, BALCON, UBICACION],
   }),
-  room('spice-bedrooms', 'suite-charlee', 4, {
+  room('spice-bedrooms', 'spice-bedrooms', 4, {
     name: 'Spice Bedrooms',
     tagline: ['Un espacio que fusiona', 'sabor y buen gusto.'],
     meta: ['54 m²', '2 huéspedes', '1 cama', '1 baño', 'WiFi gratis', 'Aire acondicionado', 'Maxi bar'],
@@ -342,7 +338,7 @@ export const rooms = [
     specs: specs('54 m²', '1'),
     features: [{ label: 'Teppanyaki grill', value: 'Privado' }, { label: 'Chef', value: 'Cocina japonesa' }, BALCON, UBICACION],
   }),
-  room('acqua', 'junior-suite', 4, {
+  room('acqua', 'acqua', 4, {
     name: 'Acqua',
     tagline: ['Una estancia llena de armonía,', 'calma y relajación.'],
     meta: ['60 m²', '2 huéspedes', '1 cama', '1 baño', 'WiFi gratis', 'Aire acondicionado', 'Maxi bar'],
@@ -352,7 +348,7 @@ export const rooms = [
     specs: specs('60 m²', '1'),
     features: [{ label: 'Jacuzzi', value: 'Hidromasaje' }, { label: 'Cromoterapia', value: 'Incluida' }, BALCON, UBICACION],
   }),
-  room('envy', 'penthouse', 4, {
+  room('envy', 'envy', 4, {
     name: 'Envy',
     tagline: ['Una estancia creada para', 'despertar tus sentidos.'],
     meta: ['100 m²', '2 huéspedes', '1 cama', '1 baño', 'WiFi gratis', 'Aire acondicionado', 'Maxi bar'],

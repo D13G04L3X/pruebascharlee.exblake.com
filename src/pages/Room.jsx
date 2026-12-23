@@ -153,7 +153,7 @@ function RoomHero({ room, ready }) {
             <motion.div className="mt-4 grid grid-cols-2 gap-2 sm:mt-5 sm:flex sm:items-center sm:gap-3 lg:mt-7" {...fade(0.7)}>
               <a
                 href={booking.href}
-                className="group relative inline-flex items-center justify-between min-w-0 gap-2 rounded-full bg-terracotta py-1.5 whitespace-nowrap pl-3 pr-1.5 text-[9px] font-semibold uppercase min-[380px]:pl-3.5 min-[380px]:text-[10px] tracking-[0.06em] sm:gap-4 sm:py-2 sm:pl-6 sm:pr-2 sm:text-[12px] sm:tracking-[0.16em] text-bone shadow-[0_12px_32px_rgba(0,0,0,0.4)] transition-[background-color,transform] duration-300 motion-safe:animate-halo hover:scale-[1.03] hover:bg-terracotta-dark md:text-[13px]"
+                className="group relative inline-flex items-center justify-between min-w-0 gap-2 rounded-full bg-terracotta py-1.5 whitespace-nowrap pl-3 pr-1.5 text-[9px] font-semibold uppercase min-[380px]:pl-3.5 min-[380px]:text-[10px] tracking-[0.06em] sm:gap-4 sm:py-2 sm:pl-6 sm:pr-2 sm:text-[12px] sm:tracking-[0.16em] text-bone shadow-[0_12px_32px_rgba(0,0,0,0.4)] transition-[background-color,transform] duration-300 halo hover:scale-[1.03] hover:bg-terracotta-dark md:text-[13px]"
               >
                 <Roll>{booking.label}</Roll>
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-bone text-terracotta sm:h-10 sm:w-10 transition-transform duration-500 ease-out-expo group-hover:translate-x-1">
@@ -263,7 +263,7 @@ function RoomGalleryDesktop({ room }) {
                     <br />
                     {room.name}.
                   </h2>
-                  <p className="mt-5 text-[11px] uppercase tracking-[0.18em] text-ink/60">Desliza y toca una foto para ampliarla</p>
+                  <p className="mt-5 text-[11px] uppercase tracking-[0.18em] text-ink/80">Desliza y toca una foto para ampliarla</p>
                 </div>
               </div>
               {room.images.map((im, i) => (
@@ -281,7 +281,7 @@ function RoomGalleryDesktop({ room }) {
                       className="h-full w-full transition-transform duration-[1.4s] ease-out-expo group-hover:scale-[1.06]"
                     />
                   </button>
-                  <figcaption className="mt-3 flex justify-between gap-4 text-[10px] uppercase tracking-[0.16em] text-ink/60">
+                  <figcaption className="mt-3 flex justify-between gap-4 text-[10px] uppercase tracking-[0.16em] text-ink/80">
                     <span>{im.alt}</span>
                     <span className="tabular-nums">{pad(i + 1)}</span>
                   </figcaption>
@@ -364,7 +364,7 @@ function RoomGalleryMobile({ room }) {
                     </svg>
                   </span>
                 </button>
-                <figcaption className="flex h-12 shrink-0 items-start justify-between gap-4 pt-3 text-[10px] uppercase tracking-[0.16em] text-ink/60">
+                <figcaption className="flex h-12 shrink-0 items-start justify-between gap-4 pt-3 text-[10px] uppercase tracking-[0.16em] text-ink/80">
                   <span className="truncate">{im.alt}</span>
                   <span className="tabular-nums">{pad(i + 1)}</span>
                 </figcaption>
@@ -377,7 +377,7 @@ function RoomGalleryMobile({ room }) {
           <div className="relative h-px w-full bg-ink/20">
             <motion.div style={{ scaleX: progress }} className="absolute inset-0 origin-left bg-ink" />
           </div>
-          <p className="mt-3 text-[10px] uppercase tracking-[0.18em] text-ink/50">Desliza y toca una foto para ampliarla</p>
+          <p className="mt-3 text-[10px] uppercase tracking-[0.18em] text-ink/80">Desliza y toca una foto para ampliarla</p>
         </div>
       </div>
 
@@ -451,7 +451,7 @@ function RoomInfo({ room }) {
                 delay={i * 0.05}
                 className="flex items-baseline justify-between gap-6 border-t border-ink/20 py-3.5 last:border-b lg:py-4"
               >
-                <dt className="flex items-center gap-2.5 text-[11px] uppercase tracking-[0.18em] text-ink/60">
+                <dt className="flex items-center gap-2.5 text-[11px] uppercase tracking-[0.18em] text-ink/80">
                   <span aria-hidden className={`h-1.5 w-1.5 rotate-45 ${i < room.specs.length ? 'bg-ink/25' : 'bg-terracotta'}`} />
                   {s.label}
                 </dt>
@@ -486,7 +486,7 @@ function RoomInfo({ room }) {
               delay={(i % 2) * 0.06 + Math.floor(i / 2) * 0.05}
               className="flex items-baseline gap-4 border-t border-ink/20 py-4 text-base tracking-[-0.02em] lg:text-xl"
             >
-              <span className="text-[10px] tabular-nums tracking-[0.16em] text-ink/50">{pad(i + 1)}</span>
+              <span className="text-[10px] tabular-nums tracking-[0.16em] text-ink/80">{pad(i + 1)}</span>
               {a}
             </FadeUp>
           ))}
@@ -508,7 +508,7 @@ function RoomInfo({ room }) {
               delay={i * 0.06}
               className="flex items-baseline gap-4 border-t border-ink/20 py-4 text-sm leading-[1.5] tracking-[-0.01em] last:border-b lg:text-lg lg:leading-[1.4]"
             >
-              <span className="text-[10px] tabular-nums tracking-[0.16em] text-ink/50">{pad(i + 1)}</span>
+              <span className="text-[10px] tabular-nums tracking-[0.16em] text-ink/80">{pad(i + 1)}</span>
               <span>
                 <Rich text={n} />
               </span>
@@ -657,12 +657,12 @@ function RoomSlide({ room, i, total, wasDragged, onButton }) {
             <Chevron dir={1} />
           </span>
         </div>
-        <p className="mt-1 truncate text-sm tracking-[-0.01em] text-ink/60">{room.tagline.join(' ')}</p>
+        <p className="mt-1 truncate text-sm tracking-[-0.01em] text-ink/80">{room.tagline.join(' ')}</p>
         {/* Columnas que reparten el ancho pero nunca quedan más angostas que su texto */}
         <dl className="mt-3 grid grid-cols-4 divide-x divide-ink/15 border-t border-ink/15 pt-3">
           {room.specs.map((s, k) => (
             <div key={s.label} className={`min-w-0 ${k === 0 ? 'pr-2' : k === 3 ? 'pl-2 md:pl-3' : 'px-2 md:px-3'}`}>
-              <dt className="truncate text-[9px] uppercase tracking-[0.06em] text-ink/50 xl:text-[10px] xl:tracking-[0.12em]">{s.label}</dt>
+              <dt className="truncate text-[9px] uppercase tracking-[0.06em] text-ink/80 xl:text-[10px] xl:tracking-[0.12em]">{s.label}</dt>
               <dd className="mt-1 truncate text-base font-medium leading-none tracking-[-0.03em] md:text-lg">{s.value}</dd>
             </div>
           ))}

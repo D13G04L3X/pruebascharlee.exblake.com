@@ -35,7 +35,7 @@ const PAGES = {
   '/experiencias': {
     title: `Experiencias en Medellín | ${SITE}`,
     description: 'Experiencias, planes y eventos para vivir Medellín desde The Charlee Hotel en El Poblado.',
-    image: '/_img/pages/exp-1-1600.webp',
+    image: '/_img/pages/exp-2-1600.webp',
   },
   '/eventos': {
     title: `Eventos corporativos y sociales en El Poblado | ${SITE}`,
@@ -63,7 +63,7 @@ const PAGES = {
     title: `El hotel: arte, diseño y hospitalidad | ${SITE}`,
     description:
       'Conoce The Charlee: hotel boutique de arte y diseño frente al Parque Lleras, en El Poblado, Medellín. Historia, servicios y ubicación.',
-    image: '/_img/pages/hotel-1-1600.webp',
+    image: '/_img/galeria-1-1600.webp',
   },
 }
 

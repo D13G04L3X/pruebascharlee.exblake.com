@@ -51,7 +51,7 @@ export default function Contact({ ready }) {
         <div className="grid w-full gap-12 lg:grid-cols-12 lg:gap-6">
           {/* Información */}
           <div className="lg:col-span-5">
-            <p className="flex items-center gap-3 text-[11px] uppercase tracking-[0.24em] text-ink/70">
+            <p className="flex items-center gap-3 text-[11px] uppercase tracking-[0.24em] text-ink/80">
               <motion.span
                 aria-hidden
                 className="h-px w-8 origin-left bg-sage-deep"
@@ -90,7 +90,7 @@ export default function Contact({ ready }) {
                     rel="noopener noreferrer"
                     className="group flex items-center justify-between gap-6 py-4 lg:py-5"
                   >
-                    <span className="text-[11px] uppercase tracking-[0.18em] text-ink/60">{c.label}</span>
+                    <span className="text-[11px] uppercase tracking-[0.18em] text-ink/80">{c.label}</span>
                     <span className="flex items-center gap-3 text-right text-lg font-medium tracking-[-0.03em] lg:text-xl">
                       <Roll>{c.value}</Roll>
                       <span className="transition-transform duration-500 ease-out-expo group-hover:translate-x-1">
@@ -153,7 +153,7 @@ export default function Contact({ ready }) {
             <motion.div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between" {...fade(1.35)}>
               <button
                 type="submit"
-                className="group inline-flex cursor-pointer items-center justify-between gap-4 rounded-full bg-terracotta py-2 pl-6 pr-2 text-[12px] font-semibold uppercase tracking-[0.16em] text-bone transition-colors motion-safe:animate-halo hover:bg-terracotta-dark"
+                className="group inline-flex cursor-pointer items-center justify-between gap-4 rounded-full bg-terracotta py-2 pl-6 pr-2 text-[12px] font-semibold uppercase tracking-[0.16em] text-bone transition-colors halo hover:bg-terracotta-dark"
               >
                 <Roll>Enviar por WhatsApp</Roll>
                 <span className="flex h-10 w-10 items-center justify-center rounded-full bg-bone text-terracotta transition-transform duration-500 ease-out-expo group-hover:translate-x-1">

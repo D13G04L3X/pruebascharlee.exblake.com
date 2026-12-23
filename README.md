@@ -19,7 +19,7 @@ Reglas para no romperlo:
 
 - `index.html` (raíz) es la plantilla de la app; `public/` solo guarda archivos que se copian tal cual (imágenes, videos, `robots.txt`).
 - **Fotos de máximo ~2400 px de ancho y pocos MB.** La web nunca usa más; una foto de 20 MB (hay varias) solo hace más lento el repo y cada publicación. `npm run imagenes` avisa cuáles pasan de 8 MB.
-- Si **reemplazas una foto o video**, súbelo con el mismo nombre solo si no importa que algunos visitantes vean el anterior hasta 1 hora; si importa, cámbiale el nombre y la ruta en `src/content.js`.
+- Puedes **reemplazar una foto o video con el mismo nombre**: `npm run imagenes` guarda una huella de cada archivo en `src/imagenes.json` y el sitio la agrega a la URL (`?v=…`). Si el archivo cambia, la URL cambia y nadie ve el anterior, aunque el servidor guarde fotos y videos en caché 30 días. Los videos se escriben en el código con `vid('/videos/…mp4')` (`src/medios.js`) para que lleven su huella.
 - Para probar antes de publicar: `npm run build` y luego `npm run preview`.
 - También se puede publicar sin cambios: **Actions → Publicar en el VPS → Run workflow**.
 - Es un sitio de pruebas (espejo de thecharlee.com): no se indexa en Google (`public/robots.txt` + cabecera `X-Robots-Tag`). No borres `public/robots.txt`: el deploy falla si falta.
@@ -36,14 +36,19 @@ En CloudPanel → Sites → pruebascharlee.exblake.com → **Vhost**, debajo de 
     try_files $uri $uri/ /index.html;
   }
 
-  # Fotos (originales y versiones optimizadas de /_img) y videos: caché de 1 hora
-  # (si no, quien ya visitó vería las fotos viejas para siempre)
-  location ~* ^/(images|_img|videos)/ {
-    expires 1h;
+  # Código del sitio: Vite le pone una huella al nombre (index-AbC123.js), así que nunca cambia → 1 año
+  location /assets/ {
+    expires 1y;
+  }
+
+  # Fotos, videos y fuentes: 30 días. Fotos y videos llevan ?v=<huella> en la URL, así que al
+  # reemplazar uno el navegador baja el nuevo (Lighthouse pide caché larga: con 1 hora la marcaba).
+  location ~* ^/(images|_img|videos|fonts)/ {
+    expires 30d;
   }
 ```
 
-> Si el Vhost del servidor todavía dice `^/(images|videos)/`, agrégale `_img` como arriba: sin eso, las versiones optimizadas se sirven con la caché por defecto de Nginx.
+> Dentro de estos `location` usa solo `expires`, no `add_header`: en Nginx un `add_header` dentro de un `location` anula los del sitio (se perdería `X-Robots-Tag`).
 
 ## Imágenes optimizadas (AVIF / WebP)
 

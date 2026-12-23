@@ -128,7 +128,7 @@ function BookButton({ href, children, short }) {
   return (
     <a
       href={href}
-      className="group flex shrink-0 items-center gap-1.5 rounded-full bg-terracotta px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-bone transition-colors motion-safe:animate-halo-soft hover:bg-terracotta-dark sm:px-5"
+      className="group flex shrink-0 items-center gap-1.5 rounded-full bg-terracotta px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-bone transition-colors halo-soft hover:bg-terracotta-dark sm:px-5"
     >
       {short ? (
         <>

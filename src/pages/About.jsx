@@ -113,7 +113,7 @@ function HotelHero({ ready, image, eyebrow, title, ctas, meta, tagline }) {
 
         {/* Bloque centrado en el espacio bajo el header */}
         <div className="absolute inset-x-0 bottom-0 top-(--nav-h) z-20 flex flex-col items-center justify-center px-6 pb-6 text-center md:px-10">
-          <motion.p className="label tracking-[0.24em] text-ink/70 lg:text-xs" style={{ opacity: uiOpacity }}>
+          <motion.p className="label tracking-[0.24em] text-ink/80 lg:text-xs" style={{ opacity: uiOpacity }}>
             <motion.span className="inline-block" {...enter(0.15)}>
               {eyebrow} {brand}
             </motion.span>
@@ -141,7 +141,7 @@ function HotelHero({ ready, image, eyebrow, title, ctas, meta, tagline }) {
               {/* Principal: terracota con halo que late, como el de Reservar en las habitaciones */}
               <a
                 href={ctas[0].href}
-                className="group inline-flex items-center gap-3 rounded-full bg-terracotta py-1.5 pl-5 pr-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-bone shadow-[0_12px_32px_rgba(0,0,0,0.25)] transition-[background-color,transform] duration-300 motion-safe:animate-halo hover:scale-[1.03] hover:bg-terracotta-dark lg:py-2 lg:pl-6 lg:pr-2 lg:text-[12px]"
+                className="group inline-flex items-center gap-3 rounded-full bg-terracotta py-1.5 pl-5 pr-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-bone shadow-[0_12px_32px_rgba(0,0,0,0.25)] transition-[background-color,transform] duration-300 halo hover:scale-[1.03] hover:bg-terracotta-dark lg:py-2 lg:pl-6 lg:pr-2 lg:text-[12px]"
               >
                 <Roll>{ctas[0].label}</Roll>
                 <span className="flex h-8 w-8 rotate-90 items-center justify-center rounded-full bg-bone text-terracotta transition-transform duration-500 ease-out-expo group-hover:translate-x-0.5 lg:h-9 lg:w-9">
@@ -158,7 +158,7 @@ function HotelHero({ ready, image, eyebrow, title, ctas, meta, tagline }) {
                 </span>
               </SiteLink>
             </motion.div>
-            <motion.ul className="mt-6 flex flex-wrap justify-center gap-x-3 gap-y-1 text-[10px] uppercase tracking-[0.18em] text-ink/60 lg:text-[11px]" {...enter(0.75)}>
+            <motion.ul className="mt-6 flex flex-wrap justify-center gap-x-3 gap-y-1 text-[10px] uppercase tracking-[0.18em] text-ink/80 lg:text-[11px]" {...enter(0.75)}>
               {meta.map((m, i) => (
                 <li key={m} className="flex items-center gap-3">
                   {i > 0 && <span aria-hidden className="h-1 w-1 rounded-full bg-sage" />}
@@ -199,7 +199,7 @@ function Corners({ id, eyebrow, title, images }) {
     <Band id={id} className="px-6 pb-28 pt-24 md:px-10 lg:pb-40 lg:pt-36">
       <div className="mb-10 flex flex-col gap-6 lg:mb-16 lg:flex-row lg:items-end lg:justify-between">
         <Heading eyebrow={`${eyebrow} (${pad(n)})`} title={title} />
-        <FadeUp as="p" className="max-w-xs text-sm leading-[1.5] text-ink/70 lg:text-base">
+        <FadeUp as="p" className="max-w-xs text-sm leading-[1.5] text-ink/80 lg:text-base">
           Arte, materiales y luz natural en cada rincón. Recorre las fotos y toca una para verla en grande.
         </FadeUp>
       </div>
@@ -383,7 +383,7 @@ function Offer({ title, intro, items }) {
     <Band id="oferta" className="px-6 pb-24 md:px-10 lg:pb-36">
       <FadeUp className="mx-auto max-w-5xl rounded-[28px] border border-ink/25 px-6 py-10 text-center md:rounded-[36px] md:px-12 lg:py-14">
         <h2 className="text-[clamp(1.9rem,7vw,3.25rem)] leading-[1.05] lg:text-[3.4vw]">{title}</h2>
-        <p className="mx-auto mt-5 max-w-2xl text-[11px] uppercase leading-[1.7] tracking-[0.18em] text-ink/70 md:text-xs">{intro}</p>
+        <p className="mx-auto mt-5 max-w-2xl text-[11px] uppercase leading-[1.7] tracking-[0.18em] text-ink/80 md:text-xs">{intro}</p>
       </FadeUp>
       <div className="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4 lg:gap-x-10">
         {items.map((it, i) => (
@@ -418,11 +418,11 @@ function Location({ data }) {
             {data.items.map((it, i) => (
               <FadeUp key={it.name} delay={i * 0.05} className="flex items-baseline justify-between gap-6 border-t border-ink/20 py-4 last:border-b">
                 <dt className="text-base font-medium tracking-[-0.03em] lg:text-xl">{it.name}</dt>
-                <dd className="text-right text-[11px] uppercase tracking-[0.18em] text-ink/60">{it.value}</dd>
+                <dd className="text-right text-[11px] uppercase tracking-[0.18em] text-ink/80">{it.value}</dd>
               </FadeUp>
             ))}
           </dl>
-          <FadeUp as="p" className="mt-8 text-[11px] uppercase tracking-[0.18em] text-ink/60">
+          <FadeUp as="p" className="mt-8 text-[11px] uppercase tracking-[0.18em] text-ink/80">
             {data.address}
           </FadeUp>
         </div>

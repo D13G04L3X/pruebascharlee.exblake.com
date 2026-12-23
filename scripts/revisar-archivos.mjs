@@ -37,7 +37,10 @@ const server = await createServer({ configFile: false, logLevel: 'silent', serve
 try {
   for (const archivo of ['/src/content.js']) {
     const recorrer = (v) => {
-      if (typeof v === 'string') RUTA.test(v) && usadas.set(v, archivo.slice(1))
+      if (typeof v === 'string') {
+        const ruta = v.split('?')[0] // sin la huella "?v=…"
+        if (RUTA.test(ruta)) usadas.set(ruta, archivo.slice(1))
+      }
       else if (v && typeof v === 'object') Object.values(v).forEach(recorrer)
     }
     recorrer(await server.ssrLoadModule(archivo))

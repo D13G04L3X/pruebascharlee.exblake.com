@@ -221,6 +221,8 @@ export default function Nav({ ready }) {
             <img
               src="/images/logos/charlee-header.svg"
               alt={brand}
+              width="363"
+              height="55"
               className={`block h-5 w-auto brightness-0 md:h-6 ${look === 'solid' ? '' : 'invert'}`}
             />
           </SiteLink>

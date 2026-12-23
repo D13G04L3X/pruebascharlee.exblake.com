@@ -256,7 +256,7 @@ export function Timeline({ id, eyebrow, title, items }) {
     <section id={id} className="relative z-20 bg-bone px-3 pt-3 md:px-5 md:pt-5 lg:px-8 lg:pt-8">
       <div className="overflow-hidden rounded-[28px] bg-olive py-16 text-bone md:rounded-[36px] lg:py-24">
         <div className="px-6 md:px-10">
-          <span className="label tracking-[0.24em] text-bone/85 lg:text-xs">{eyebrow}</span>
+          <span className="label tracking-[0.24em] text-bone lg:text-xs">{eyebrow}</span>
           <FadeUp as="h2" className="mt-5 text-[clamp(2.1rem,9.5vw,4rem)] leading-[0.98] lg:text-[5vw]">
             {title[0]}
             <br />
@@ -292,7 +292,7 @@ export function Packages({ id, eyebrow, title, note, items }) {
   return (
     <Band id={id} className="px-6 py-24 md:px-10 lg:py-36">
       <Heading eyebrow={eyebrow} title={title} className="mb-10 lg:mb-16">
-        <FadeUp as="p" className="max-w-xs text-sm leading-[1.5] text-ink/70 lg:text-base">
+        <FadeUp as="p" className="max-w-xs text-sm leading-[1.5] text-ink/80 lg:text-base">
           {note}
         </FadeUp>
       </Heading>
@@ -307,7 +307,7 @@ export function Packages({ id, eyebrow, title, note, items }) {
           >
             <div>
               <div className="flex items-center justify-between gap-4 text-[11px] uppercase tracking-[0.18em]">
-                <span className={p.featured ? 'text-bone/70' : 'text-ink/60'}>{pad(i + 1)}</span>
+                <span className={p.featured ? 'text-bone/70' : 'text-ink/80'}>{pad(i + 1)}</span>
                 {p.featured && <span className="rounded-full bg-terracotta px-3 py-1.5 text-bone">El más pedido</span>}
               </div>
               <h3 className="mt-10 font-display text-[clamp(2rem,8vw,3rem)] leading-[1] lg:text-[2.8vw]">{p.name}</h3>

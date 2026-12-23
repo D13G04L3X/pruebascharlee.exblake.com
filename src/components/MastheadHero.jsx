@@ -58,7 +58,7 @@ function Buttons({ ctas, fade, center = false }) {
       {primary && (
         <SiteLink
           href={primary.href}
-          className="group inline-flex items-center justify-between gap-4 rounded-full bg-terracotta py-2 pl-6 pr-2 text-[12px] font-semibold uppercase tracking-[0.16em] text-bone transition-[background-color,transform] duration-300 motion-safe:animate-halo hover:scale-[1.02] hover:bg-terracotta-dark"
+          className="group inline-flex items-center justify-between gap-4 rounded-full bg-terracotta py-2 pl-6 pr-2 text-[12px] font-semibold uppercase tracking-[0.16em] text-bone transition-[background-color,transform] duration-300 halo hover:scale-[1.02] hover:bg-terracotta-dark"
         >
           <Roll>{primary.label}</Roll>
           <span className="flex h-9 w-9 items-center justify-center rounded-full bg-bone text-terracotta transition-transform duration-500 ease-out-expo group-hover:translate-x-1">

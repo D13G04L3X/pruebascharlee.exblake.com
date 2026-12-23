@@ -1,0 +1,19 @@
+# The Charlee Hotel
+
+> Hotel boutique de arte y diseño frente al Parque Lleras, en El Poblado, Medellín (Colombia). Habitaciones y suites con balcón, el restaurante Real Eatery, Envy Rooftop con piscina y vista a la ciudad, gimnasio, espacios para eventos y experiencias.
+
+- Dirección: Calle 9A #37-16, El Poblado, Medellín, Antioquia, Colombia
+- Teléfono y WhatsApp: +57 316 2445492
+- Correo: info@thecharlee.com
+
+## Páginas
+
+- [Inicio](/): presentación del hotel, habitaciones, restaurante, rooftop y experiencias.
+- [Habitaciones](/habitaciones): King, Doble, Acqua (con jacuzzi), Envy (penthouse) y Spice Bedrooms (con teppanyaki).
+- [Real Eatery](/restaurante): restaurante de cocina internacional con esencia local, desayunos, almuerzos, cenas y cocteles.
+- [Envy Rooftop](/rooftop): bar en la terraza con piscina, cocteles de autor y DJ.
+- [Experiencias](/experiencias): planes para vivir Medellín desde el hotel.
+- [Eventos](/eventos): espacios para reuniones, lanzamientos, cenas y celebraciones.
+- [El hotel](/hotel): historia, servicios y ubicación.
+- [Galería](/galeria): fotos del hotel.
+- [Contacto](/contacto): reservas y canales de atención.

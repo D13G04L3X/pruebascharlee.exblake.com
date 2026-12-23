@@ -79,11 +79,11 @@ function ExperienceSlide({ x, i, total, slide, cap, wasDragged }) {
             <Chevron dir={1} />
           </span>
         </div>
-        <p className="mt-1 truncate text-sm tracking-[-0.01em] text-ink/60">{x.kicker}</p>
+        <p className="mt-1 truncate text-sm tracking-[-0.01em] text-ink/80">{x.kicker}</p>
         <dl className="mt-3 grid grid-cols-2 divide-x divide-ink/15 border-t border-ink/15 pt-3">
           {specs.map((s, k) => (
             <div key={s.label} className={`min-w-0 ${k === 0 ? 'pr-3' : 'pl-3'}`}>
-              <dt className="truncate text-[9px] uppercase tracking-[0.12em] text-ink/50">{s.label}</dt>
+              <dt className="truncate text-[9px] uppercase tracking-[0.12em] text-ink/80">{s.label}</dt>
               <dd className="mt-1 truncate text-base font-medium leading-none tracking-[-0.03em] md:text-lg">{s.value}</dd>
             </div>
           ))}

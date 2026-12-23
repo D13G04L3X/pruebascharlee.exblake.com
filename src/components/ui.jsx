@@ -53,20 +53,28 @@ export function responsive(src) {
   const m = imagenes[src]
   if (!m) return null
   const base = src.replace(/^\/images\//, '/_img/').replace(/\.[^.]+$/, '')
-  const set = (fmt) => m.anchos.map((w) => `${base}-${w}.${fmt} ${w}w`).join(', ')
-  return { avif: set('avif'), webp: set('webp'), w: m.w, h: m.h }
+  // ?v=: huella de la foto. El servidor guarda las fotos en caché mucho tiempo; si se reemplaza una
+  // con el mismo nombre, la huella cambia y el navegador baja la nueva.
+  const v = m.v ? `?v=${m.v}` : ''
+  const set = (fmt) => m.anchos.map((w) => `${base}-${w}.${fmt}${v} ${w}w`).join(', ')
+  return { avif: set('avif'), webp: set('webp'), w: m.w, h: m.h, src: src + v }
 }
 
 /* Foto optimizada: AVIF → WebP → original, en el ancho que necesita la pantalla.
-   `sizes` dice qué tan ancha se ve la foto (por defecto, todo el ancho de la pantalla). */
-export function Picture({ src, alt = '', sizes = '100vw', className = '', ...rest }) {
+   `sizes` dice qué tan ancha se ve la foto (por defecto, todo el ancho de la pantalla).
+   `mobileSrc`: otra foto (p. ej. vertical) para pantallas de celular. */
+export const MOBILE = '(max-width: 767px)'
+export function Picture({ src, mobileSrc, alt = '', sizes = '100vw', className = '', ...rest }) {
   const r = responsive(src)
+  const mr = mobileSrc ? responsive(mobileSrc) : null
   if (!r) return <img src={src} alt={alt} className={className} {...rest} />
   return (
     <picture>
+      {mr && <source media={MOBILE} type="image/avif" srcSet={mr.avif} sizes={sizes} />}
+      {mr && <source media={MOBILE} type="image/webp" srcSet={mr.webp} sizes={sizes} />}
       <source type="image/avif" srcSet={r.avif} sizes={sizes} />
       <source type="image/webp" srcSet={r.webp} sizes={sizes} />
-      <img src={src} alt={alt} width={r.w} height={r.h} className={className} {...rest} />
+      <img src={r.src} alt={alt} width={r.w} height={r.h} className={className} {...rest} />
     </picture>
   )
 }
@@ -84,7 +92,7 @@ export function useHeroVideo(video, start = true) {
     if (!video || !start) return
     if (navigator.connection?.saveData) return
     const mobile = window.matchMedia('(max-width: 767px)').matches
-    const pick = () => setSrc(mobile ? video.replace(/\.mp4$/, '-movil.mp4') : video)
+    const pick = () => setSrc(mobile ? video.replace(/\.mp4(?=\?|$)/, '-movil.mp4') : video)
     const idle = window.requestIdleCallback
     const id = idle ? idle(pick, { timeout: 1500 }) : setTimeout(pick, 300)
     return () => (idle ? window.cancelIdleCallback(id) : clearTimeout(id))
@@ -98,7 +106,7 @@ export function useHeroVideo(video, start = true) {
 
 /* Imagen con placeholder: si el archivo aún no existe en /public/images,
    muestra un bloque tonal con la ruta que hay que reemplazar. */
-export function Img({ src, alt = '', className = '', dark = false, eager = false, sizes = '100vw', onLoad }) {
+export function Img({ src, mobileSrc, alt = '', className = '', dark = false, eager = false, fetchPriority, sizes = '100vw', onLoad }) {
   const [failed, setFailed] = useState(false)
   const hash = [...src].reduce((a, c) => a + c.charCodeAt(0), 0)
   const [from, to] = dark ? TONES[5] : TONES[hash % 5]
@@ -116,6 +124,8 @@ export function Img({ src, alt = '', className = '', dark = false, eager = false
       ) : (
         <Picture
           src={src}
+          mobileSrc={mobileSrc}
+          fetchPriority={fetchPriority}
           alt={alt}
           sizes={sizes}
           loading={eager ? 'eager' : 'lazy'}

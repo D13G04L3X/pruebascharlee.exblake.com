@@ -15,7 +15,7 @@ import { Chevron, EASE, FadeUp, Img, Roll, SiteLink, Veil, clamp01, ez, pad, seg
    flotante, foto ampliada y footer. */
 
 const BTN_PRIMARY =
-  'group inline-flex items-center justify-between gap-3 rounded-full bg-terracotta py-1.5 pl-5 pr-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-bone transition-[background-color,transform] duration-300 motion-safe:animate-halo hover:scale-[1.02] hover:bg-terracotta-dark md:py-2 md:pl-6 md:pr-2 md:text-[12px]'
+  'group inline-flex items-center justify-between gap-3 rounded-full bg-terracotta py-1.5 pl-5 pr-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-bone transition-[background-color,transform] duration-300 halo hover:scale-[1.02] hover:bg-terracotta-dark md:py-2 md:pl-6 md:pr-2 md:text-[12px]'
 const BTN_GHOST =
   'group inline-flex items-center justify-between gap-3 rounded-full border border-bone/40 bg-white/5 py-1.5 pl-5 pr-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-bone backdrop-blur-md transition-colors hover:border-bone hover:bg-bone hover:text-ink md:py-2 md:pl-6 md:pr-2 md:text-[12px]'
 

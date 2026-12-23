@@ -8,7 +8,7 @@ import { EASE, FadeUp, Img, Magnetic, Rich, Roll, SiteLink, Veil, clamp01, ez, l
 
 const tone = (dark) => (dark ? 'bg-ink text-bone' : 'bg-bone text-ink')
 const line = (dark) => (dark ? 'border-bone/20' : 'border-ink/20')
-const soft = (dark) => (dark ? 'text-bone/60' : 'text-ink/60')
+const soft = (dark) => (dark ? 'text-bone/60' : 'text-ink/80')
 
 /* Primera sección tras la portada: sube con nubes y velo de su color. */
 export function Rise({ dark = false, id, className = '', children }) {
@@ -169,7 +169,7 @@ export function Bento({ id, eyebrow, title, images }) {
   return (
     <section id={id} className="relative z-20 bg-bone px-6 py-24 text-ink md:px-10 lg:py-36">
       <Heading eyebrow={`${eyebrow} (${pad(n)})`} title={title} className="mb-10 lg:mb-16">
-        <FadeUp as="p" className="max-w-xs text-sm leading-[1.5] text-ink/70 lg:text-base">
+        <FadeUp as="p" className="max-w-xs text-sm leading-[1.5] text-ink/80 lg:text-base">
           Toca una foto para verla en grande.
         </FadeUp>
       </Heading>

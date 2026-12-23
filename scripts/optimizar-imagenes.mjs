@@ -84,7 +84,7 @@ async function procesar(archivo) {
       generadas++
     }
   }
-  manifiesto[`/images/${rel}`] = { w: ancho, h: alto, anchos }
+  manifiesto[`/images/${rel}`] = { w: ancho, h: alto, anchos, v: huella.slice(0, 8) }
   huellas[rel] = huella
   listas++
   if (pendientes.length) {
@@ -106,6 +106,18 @@ if (existsSync(DESTINO)) {
   for (const f of listar(DESTINO)) if (!esperados.has(f)) rmSync(f)
 }
 writeFileSync(HUELLAS, JSON.stringify(huellas))
+
+// Videos: solo su huella (contenido del de escritorio + el -movil). El sitio la agrega a la URL (?v=…)
+// para que el servidor pueda guardarlos en caché mucho tiempo sin que nadie vea un video viejo.
+const VIDEOS = 'public/videos'
+if (existsSync(VIDEOS)) {
+  for (const f of readdirSync(VIDEOS).filter((f) => /\.mp4$/i.test(f) && !/-movil\.mp4$/i.test(f)).sort()) {
+    const h = createHash('sha1').update(readFileSync(join(VIDEOS, f)))
+    const movil = join(VIDEOS, f.replace(/\.mp4$/i, '-movil.mp4'))
+    if (existsSync(movil)) h.update(readFileSync(movil))
+    manifiesto[`/videos/${f}`] = { v: h.digest('hex').slice(0, 8) }
+  }
+}
 
 // Mismo orden siempre (el procesamiento en paralelo termina en desorden)
 const ordenado = Object.fromEntries(Object.keys(manifiesto).sort().map((k) => [k, manifiesto[k]]))

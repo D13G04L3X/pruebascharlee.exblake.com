@@ -17,7 +17,7 @@ import { Chevron, EASE, FadeUp, Img, Rich, Roll, SiteLink, Veil, clamp01, ez, pa
 const ROTATE_MS = 5500
 
 const BTN =
-  'group inline-flex items-center justify-between gap-3 rounded-full bg-terracotta py-1.5 pl-5 pr-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-bone transition-[background-color,transform] duration-300 motion-safe:animate-halo hover:scale-[1.02] hover:bg-terracotta-dark md:py-2 md:pl-6 md:pr-2 md:text-[12px]'
+  'group inline-flex items-center justify-between gap-3 rounded-full bg-terracotta py-1.5 pl-5 pr-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-bone transition-[background-color,transform] duration-300 halo hover:scale-[1.02] hover:bg-terracotta-dark md:py-2 md:pl-6 md:pr-2 md:text-[12px]'
 
 const lowest = (options) => options.reduce((a, o) => (parseInt(o.price.replace(/\./g, ''), 10) < parseInt(a.price.replace(/\./g, ''), 10) ? o : a)).price
 
@@ -151,7 +151,7 @@ function ExpHero({ ready, eyebrow, title, text, items }) {
 const THEMES = [
   {
     section: 'bg-bone text-ink',
-    muted: 'text-ink/70',
+    muted: 'text-ink/80',
     soft: 'text-ink/55',
     rule: 'bg-ink/30',
     chip: 'border-ink/20 bg-white/50',
@@ -161,7 +161,7 @@ const THEMES = [
     track: 'bg-ink/8',
     knob: 'bg-ink',
     on: 'text-bone',
-    off: 'text-ink/60 hover:text-ink',
+    off: 'text-ink/80 hover:text-ink',
     badge: 'bg-sage-deep text-bone',
   },
   {

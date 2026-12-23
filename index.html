@@ -10,8 +10,9 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/images/logos/charlee-icono-32.png" />
     <link rel="apple-touch-icon" href="/images/logos/charlee-icono-180.png" />
 
-    <!-- Fuente de los títulos: se pide de una vez (antes se descubría tarde, al leer el CSS) -->
-    <link rel="preload" href="/fonts/MilanesaSerif-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Fuente de los títulos: se pide de una vez (antes se descubría tarde, al leer el CSS).
+         En el inicio no: la portada no tiene títulos a la vista y la fuente le quitaba ancho de banda a la foto. -->
+    <script>if(location.pathname!=='/'){var f=document.createElement('link');f.rel='preload';f.href='/fonts/MilanesaSerif-Regular.woff2';f.as='font';f.type='font/woff2';f.crossOrigin='';document.head.appendChild(f)}</script>
 
     <!-- Vista previa al compartir el enlace (WhatsApp, Facebook, X). Cada página la ajusta en src/seo.js -->
     <meta property="og:type" content="website" />

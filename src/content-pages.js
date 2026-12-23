@@ -2,6 +2,8 @@
 // experiencias, el hotel y galería. Se reexporta desde content.js.
 // Fotos en /public/images/pages (temporales). Platos, horarios, cifras y
 // distancias son DE EJEMPLO: reemplázalos por los reales.
+import { vid } from './medios'
+
 const img = (name) => `/images/${name}.jpg`
 const pg = (name, alt) => ({ src: img(`pages/${name}`), alt })
 
@@ -11,7 +13,7 @@ export const restaurant = {
   hero: {
     layout: 'cabecera', // portada con el nombre centrado sobre el video (ver MastheadHero)
     image: img('pages/resto-1'),
-    video: '/videos/restaurante.mp4',
+    video: vid('/videos/restaurante.mp4'),
     eyebrow: 'Restaurante en The Charlee',
     title: ['Real', 'Eatery.'],
     ctas: [
@@ -86,8 +88,8 @@ export const restaurant = {
     title: ['Un día en', 'Real Eatery.'],
     images: [
       pg('resto-1', 'El salón'),
-      pg('resto-2', 'El pase'),
-      pg('resto-9', 'La terraza'),
+      pg('resto-2', 'El salón de día'),
+      pg('resto-9', 'El salón del árbol'),
       pg('resto-3', 'La barra de noche'),
       pg('resto-8', 'La cocina'),
       pg('resto-10', 'Café de la mañana'),
@@ -112,7 +114,7 @@ export const envy = {
   // Portada: nombre centrado sobre el video
   hero: {
     image: img('pages/envy-1'),
-    video: '/videos/rooftop.mp4',
+    video: vid('/videos/rooftop.mp4'),
     eyebrow: 'The Charlee · Rooftop',
     title: 'Envy',
     sub: 'Rooftop',
@@ -140,7 +142,7 @@ export const envy = {
       {
         title: 'Coctelería',
         text: 'Coctelería elaborada con ingredientes seleccionados y un enfoque preciso en sabor y balance.',
-        image: pg('envy-3', 'Coctel de autor en Envy'),
+        image: pg('envy-3', 'La barra de Envy'),
         cta: { label: 'Reservar una mesa', href: '#contacto' },
       },
       {
@@ -260,10 +262,10 @@ export const aboutPage = {
     { value: 42, label: 'Habitaciones' },
     { value: 2, label: 'Calles de Provenza' },
   ],
-  // Banner (en el sitio actual es un video): cuando subas el video a public/videos, escribe su ruta en "video" y aparece el botón de play
+  // Banner con video: el botón de play aparece porque "video" tiene ruta
   banner: {
-    image: pg('hotel-4', 'Entrada de The Charlee Hotel'),
-    video: null,
+    image: pg('hotel-4', 'The Charlee Hotel'),
+    video: vid('/videos/institucional.mp4'),
     title: 'The Charlee Hotel en Medellín',
     sub: 'A joyful stay',
   },
@@ -304,12 +306,12 @@ export const aboutPage = {
     eyebrow: 'El edificio',
     title: ['Rincones de', 'The Charlee.'],
     images: [
-      pg('hotel-1', 'Fachada y piscina'),
-      pg('hotel-5', 'Pasillo'),
-      pg('hotel-3', 'Obra en el lobby'),
-      pg('hotel-8', 'Lounge'),
-      pg('hotel-6', 'El letrero'),
-      pg('hotel-2', 'Galería'),
+      pg('hotel-1', 'Fachada de The Charlee'),
+      pg('hotel-5', 'Pasillo de las habitaciones'),
+      pg('hotel-3', 'El mezzanine de noche'),
+      pg('hotel-8', 'Lounge del mezzanine'),
+      pg('hotel-6', 'El letrero de la fachada'),
+      pg('hotel-2', 'El mezzanine'),
     ],
   },
   links: {
@@ -331,34 +333,34 @@ export const galleryPage = {
   intro: 'Espacios, habitaciones, mesa y rooftop. Filtra por lo que quieras ver y toca cualquier foto para ampliarla.',
   filters: ['Todo', 'Hotel', 'Habitaciones', 'Rooftop', 'Restaurante', 'Experiencias'],
   items: [
-    g('hero', 'Balcones del hotel', 'Hotel'),
+    g('hero', 'The Charlee Hotel', 'Hotel'),
     g('rooms/spice-bedrooms-1', 'Spice Bedrooms', 'Habitaciones'),
     g('pages/envy-1', 'Piscina del rooftop', 'Rooftop'),
-    g('pages/resto-2', 'El pase de Real Eatery', 'Restaurante'),
-    g('pages/hotel-2', 'Galería de arte', 'Hotel'),
+    g('pages/resto-2', 'El salón de Real Eatery', 'Restaurante'),
+    g('pages/hotel-2', 'El mezzanine', 'Hotel'),
     g('rooms/envy-3', 'Habitación Envy', 'Habitaciones'),
     g('pages/envy-4', 'Coctel de autor', 'Rooftop'),
-    g('pages/exp-2', 'Spa & masajes', 'Experiencias'),
+    g('pages/exp-2', 'Jacuzzi con vista a la ciudad', 'Experiencias'),
     g('pages/resto-1', 'El salón del restaurante', 'Restaurante'),
     g('rooms/doble-1', 'Habitación Doble', 'Habitaciones'),
-    g('pages/hotel-4', 'Patio interior', 'Hotel'),
-    g('pages/envy-9', 'Terraza al atardecer', 'Rooftop'),
+    g('pages/hotel-4', 'The Charlee Hotel', 'Hotel'),
+    g('pages/envy-9', 'La piscina de Envy', 'Rooftop'),
     g('pages/resto-4', 'Salmón a la brasa', 'Restaurante'),
     g('rooms/king-1', 'Habitación King', 'Habitaciones'),
     g('pages/exp-5', 'Cena privada', 'Experiencias'),
     g('pages/envy-2', 'La barra de Envy', 'Rooftop'),
-    g('pages/hotel-5', 'Pasillo', 'Hotel'),
+    g('pages/hotel-5', 'Pasillo de las habitaciones', 'Hotel'),
     g('rooms/spice-bedrooms-4', 'Detalle de la Spice Bedrooms', 'Habitaciones'),
-    g('pages/resto-9', 'La terraza', 'Restaurante'),
-    g('pages/envy-5', 'Noche de DJ', 'Rooftop'),
+    g('pages/resto-9', 'El salón del árbol', 'Restaurante'),
+    g('pages/envy-5', 'La cabina de DJ', 'Rooftop'),
     g('pages/exp-4', 'Medellín desde arriba', 'Experiencias'),
     g('rooms/envy-1', 'Suite Envy', 'Habitaciones'),
-    g('pages/hotel-8', 'Lounge', 'Hotel'),
+    g('pages/hotel-8', 'Lounge del mezzanine', 'Hotel'),
     g('pages/resto-7', 'Desayuno', 'Restaurante'),
-    g('pages/envy-6', 'Hora azul en la piscina', 'Rooftop'),
-    g('pages/exp-7', 'Salón de eventos', 'Experiencias'),
+    g('pages/envy-6', 'La piscina del rooftop', 'Rooftop'),
+    g('pages/exp-7', 'Sala de reuniones', 'Experiencias'),
     g('rooms/doble-4', 'Baño de la Habitación Doble', 'Habitaciones'),
-    g('pages/hotel-7', 'Salón del hotel', 'Hotel'),
+    g('pages/hotel-7', 'La barra del hotel', 'Hotel'),
   ],
 }
 
@@ -399,7 +401,7 @@ export const eventsPage = {
         text: 'Luz natural, techos altos y montaje flexible: el espacio favorito para **conferencias, talleres y cenas de empresa**.',
         capacity: [80, 50, 60, 100],
         image: img('pages/exp-7'),
-        alt: 'Salón con mesas redondas y lámparas de cristal',
+        alt: 'Sala de reuniones con mesa larga y vista a los árboles',
       },
       {
         id: 'salon-lleras',
@@ -409,7 +411,7 @@ export const eventsPage = {
         text: 'Privado y silencioso, con pantalla, sonido y **videoconferencia**. Ideal para **juntas directivas** y capacitaciones.',
         capacity: [40, 24, 30, 50],
         image: img('pages/hotel-7'),
-        alt: 'Salón privado en madera con luz cálida',
+        alt: 'Barra en madera con luz cálida',
       },
       {
         id: 'real-eatery',
@@ -419,7 +421,7 @@ export const eventsPage = {
         text: 'El restaurante completo para ti: **cenas privadas**, desayunos de trabajo y celebraciones con ==menú de autor==.',
         capacity: [null, null, 90, 140],
         image: img('pages/resto-1'),
-        alt: 'Salón del restaurante con techos altos',
+        alt: 'Salón del restaurante',
       },
       {
         id: 'envy-rooftop',
@@ -429,7 +431,7 @@ export const eventsPage = {
         text: 'Piscina, DJ y la ciudad de fondo. El lugar para **lanzamientos, fiestas y cócteles** al atardecer.',
         capacity: [null, null, 80, 180],
         image: img('pages/envy-9'),
-        alt: 'Terraza con mesas al atardecer',
+        alt: 'Piscina y terraza de Envy Rooftop',
       },
     ],
   },

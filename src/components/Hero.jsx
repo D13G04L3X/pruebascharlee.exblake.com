@@ -29,7 +29,7 @@ const NOISE =
 function HeroReel({ clips, start, paused, onLive }) {
   const srcs = useMemo(() => {
     const mobile = window.matchMedia('(max-width: 767px)').matches
-    return clips.map((c) => (mobile ? c.replace(/\.mp4$/, '-movil.mp4') : c))
+    return clips.map((c) => (mobile ? c.replace(/\.mp4(?=\?|$)/, '-movil.mp4') : c))
   }, [clips])
   const n = srcs.length
   const a = useRef(null)
@@ -174,7 +174,7 @@ export default function Hero({ ready }) {
           animate={{ scale: play ? 1 : 1.2 }}
           transition={{ duration: reduced ? 2.2 : 3.6, ease: EASE }}
         >
-          <Img src={hero.image} alt="The Charlee, Medellín" dark eager className="h-full w-full" onLoad={() => setLoaded(true)} />
+          <Img src={hero.image} mobileSrc={hero.imageMobile} alt="The Charlee, Medellín" dark eager fetchPriority="high" className="h-full w-full" onLoad={() => setLoaded(true)} />
           <HeroReel clips={clips} start={play} paused={paused} onLive={setPlaying} />
         </motion.div>
         {/* Sale de la oscuridad (opacidad de una capa negra: no cuesta nada al navegador) */}

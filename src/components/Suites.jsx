@@ -324,7 +324,7 @@ function Rooms() {
                     <span className="w-5 text-[10px] tabular-nums tracking-[0.12em]">{pad(i + 1)}</span>
                     <span className={`h-px bg-current transition-all duration-500 ease-out-expo ${on ? 'w-5' : 'w-0 group-hover:w-2.5'}`} />
                     <span className="flex-1 truncate text-[15px] font-medium tracking-[-0.02em] xl:text-base">{r.name}</span>
-                    <span className="text-[10px] uppercase tracking-[0.12em] text-ink/60">{r.specs[0].value}</span>
+                    <span className="text-[10px] uppercase tracking-[0.12em] text-ink/80">{r.specs[0].value}</span>
                   </button>
                 </li>
               )
