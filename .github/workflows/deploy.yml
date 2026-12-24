@@ -121,6 +121,12 @@ jobs:
             [ "$i" -lt 5 ] && { echo "  Reintento en $((i * 20)) s…"; sleep $((i * 20)); }
           done
           if [ -z "$ok" ]; then
+            # Diagnóstico: ¿llega a la web (443) pero no a SSH (22)? ¿en qué salto de la red se pierde?
+            for p in 443 22; do
+              if nc -z -w 10 "$VPS_HOST" "$p" 2>/dev/null; then echo "::warning::Diagnóstico: puerto $p ABIERTO desde GitHub ($IP)"; else echo "::warning::Diagnóstico: puerto $p SIN RESPUESTA desde GitHub ($IP)"; fi
+            done
+            ruta=$(sudo traceroute -n -T -p 22 -q 1 -w 2 -m 25 "$VPS_HOST" 2>&1 | tail -n +2 | awk '{printf "%s %s | ", $1, $2}')
+            echo "::warning::Diagnóstico: ruta hacia el puerto 22: $ruta"
             echo "::error::No se pudo conectar al VPS por SSH (puerto 22) en 5 intentos. El servidor está apagado o, lo más común, su firewall o fail2ban bloquea la IP de GitHub ($IP). Revisa CloudPanel → Security (y en el VPS: fail2ban-client status sshd). Luego: Actions → Re-run jobs."
             exit 1
           fi
