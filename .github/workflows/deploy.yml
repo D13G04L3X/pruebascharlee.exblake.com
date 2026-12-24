@@ -22,9 +22,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40 # tope de seguridad; cada paso lento tiene su propio límite
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -40,7 +40,7 @@ jobs:
       # Versiones AVIF/WebP de las fotos: se guardan entre publicaciones para no regenerarlas todas cada vez.
       # Se recupera la más reciente; el script solo procesa las fotos nuevas o cambiadas.
       - name: Recuperar imágenes optimizadas
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: |
             public/_img
@@ -58,7 +58,7 @@ jobs:
       # "always()": se guarda aunque el paso anterior haya fallado o se haya cortado por tiempo
       - name: Guardar imágenes optimizadas
         if: always() && steps.imagenes.outcome != 'skipped'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v5
         with:
           path: |
             public/_img
@@ -97,14 +97,60 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
           printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
 
+      # Antes de subir: ¿se puede entrar al servidor y hay espacio? Reintenta si la red falla un momento,
+      # y si no se puede, dice POR QUÉ (red/firewall, llave o huella del servidor) en vez de un "exit code 255".
+      - name: Probar la conexión con el servidor
+        timeout-minutes: 8
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+        run: |
+          IP=$(curl -fsS -4 --max-time 10 https://ifconfig.me || echo "desconocida")
+          echo "IP de este servidor de GitHub: $IP"
+          SSH="ssh -i $HOME/.ssh/deploy_key -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=20"
+          ok=""
+          for i in 1 2 3 4 5; do
+            if salida=$($SSH "$VPS_USER@$VPS_HOST" 'df -Pk "$HOME" | tail -1' 2>&1); then ok=1; break; fi
+            echo "Intento $i/5 falló: $salida"
+            case "$salida" in
+              *"Host key verification failed"*|*"REMOTE HOST IDENTIFICATION HAS CHANGED"*)
+                echo "::error::La huella del servidor no coincide con VPS_KNOWN_HOSTS (¿se reinstaló el VPS?). Vuelve a correr deploy/setup-vps.sh y actualiza el secreto VPS_KNOWN_HOSTS."; exit 1 ;;
+              *"Permission denied"*)
+                echo "::error::El servidor rechazó la llave. Revisa el secreto VPS_SSH_KEY y que la llave siga en /home/$VPS_USER/.ssh/authorized_keys (deploy/setup-vps.sh la vuelve a poner)."; exit 1 ;;
+            esac
+            [ "$i" -lt 5 ] && { echo "  Reintento en $((i * 20)) s…"; sleep $((i * 20)); }
+          done
+          if [ -z "$ok" ]; then
+            echo "::error::No se pudo conectar al VPS por SSH (puerto 22) en 5 intentos. El servidor está apagado o, lo más común, su firewall o fail2ban bloquea la IP de GitHub ($IP). Revisa CloudPanel → Security (y en el VPS: fail2ban-client status sshd). Luego: Actions → Re-run jobs."
+            exit 1
+          fi
+          libre_kb=$(echo "$salida" | awk '{print $4}')
+          necesario_kb=$(du -sk "$SALIDA" | cut -f1)
+          echo "Conexión OK. Espacio libre en el servidor: $((libre_kb / 1024)) MB; el sitio ocupa $((necesario_kb / 1024)) MB."
+          # --delay-updates necesita espacio para la copia nueva de los archivos que cambian (peor caso: todo el sitio)
+          if [ "$libre_kb" -lt "$necesario_kb" ]; then
+            echo "::error::No hay espacio suficiente en el VPS para publicar. Libera espacio en el servidor."; exit 1
+          fi
+
       # --delete-after borra del servidor lo que ya no existe en el sitio; --delay-updates cambia todo al final, de golpe.
       # --chmod: permisos de lectura correctos aunque el archivo venga raro desde Windows.
+      # Si la conexión se corta a mitad, reintenta: rsync continúa y solo manda lo que falta.
       - name: Subir al servidor
-        timeout-minutes: 10
+        timeout-minutes: 20
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
         run: |
-          rsync -az --delete-after --delay-updates --chmod=D755,F644 \
-            -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o ConnectTimeout=20" \
-            "$SALIDA/" "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}:/home/${{ secrets.VPS_USER }}/htdocs/$DOMINIO/"
+          for i in 1 2 3; do
+            rsync -az --delete-after --delay-updates --chmod=D755,F644 \
+              -e "ssh -i $HOME/.ssh/deploy_key -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=30 -o ServerAliveInterval=15 -o ServerAliveCountMax=4" \
+              "$SALIDA/" "$VPS_USER@$VPS_HOST:/home/$VPS_USER/htdocs/$DOMINIO/" && exit 0
+            codigo=$?
+            echo "::warning::La subida falló (rsync código $codigo), intento $i/3."
+            [ "$i" -lt 3 ] && sleep $((i * 30))
+          done
+          echo "::error::No se pudo subir el sitio después de 3 intentos (rsync código $codigo; 255 = falló la conexión SSH). El sitio anterior sigue publicado."
+          exit 1
 
       # Comprueba lo que ve un visitante: portada, una ruta interna (necesita el ajuste del Vhost), el JS y el CSS
       - name: Comprobar que el sitio responde
